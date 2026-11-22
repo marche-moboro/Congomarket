@@ -409,3 +409,81 @@ function initHomeSidebarSwipe() {
 window.initHomeSidebarSwipe = initHomeSidebarSwipe;
 
 
+
+
+// ================================================================
+// DÉFILEMENT AUTOMATIQUE — remplace les boutons « Voir plus »
+// Dès qu'un bouton « Voir plus » arrive près du bas de l'écran (≈ 1 écran avant),
+// on déclenche son action automatiquement : la suite se charge toute seule.
+// Le bouton reste en place comme filet de sécurité (affiche « Chargement… » ;
+// si rien ne se passe en 4 s, il redevient « Voir plus » et se touche à la main).
+// Aucune liste n'est modifiée : ça marche pour tous les « Voir plus » du site.
+// ================================================================
+(function () {
+  'use strict';
+  if (!('IntersectionObserver' in window) || !('MutationObserver' in window)) return;   // ancien navigateur : les boutons restent
+
+  var LABEL = /^\s*voir plus\b/i;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var btn = e.target;
+      io.unobserve(btn);
+      if (!btn.isConnected || btn.dataset.autoBusy === '1') return;
+      btn.dataset.autoBusy = '1';
+      btn.textContent = '⏳ Chargement…';
+      var before = document.getElementsByTagName('*').length;
+      try { btn.click(); } catch (err) { console.warn('auto-scroll:', err); }
+      // Surveille le résultat pendant 4 s :
+      //  - bouton retiré (cas général)  → rien à faire, le nouveau bouton sera pris en charge ;
+      //  - bouton resté mais du contenu a été ajouté (ex. accueil) → on le réarme pour le lot suivant ;
+      //  - rien ne se passe (échec / réseau) → on rend le bouton « Voir plus » pour un clic manuel.
+      var t0 = Date.now();
+      (function check() {
+        if (!btn.isConnected) return;
+        if (document.getElementsByTagName('*').length !== before) {
+          btn.dataset.autoBusy = '0';
+          btn.textContent = '⏳ Chargement…';
+          io.observe(btn);
+          return;
+        }
+        if (Date.now() - t0 > 4000) {
+          btn.dataset.autoBusy = '0'; btn.dataset.autoGiveUp = '1';
+          btn.textContent = 'Voir plus'; btn.style.cssText = btn.dataset.autoOrigStyle || '';
+          return;
+        }
+        setTimeout(check, 250);
+      })();
+    });
+  }, { rootMargin: '0px 0px 600px 0px' });
+
+  function arm(btn) {
+    if (btn.dataset.autoArmed || btn.dataset.autoGiveUp) return;
+    if (!LABEL.test(btn.textContent || '')) return;
+    if (!btn.getAttribute('onclick')) return;
+    btn.dataset.autoArmed = '1';
+    btn.dataset.autoOrigStyle = btn.getAttribute('style') || '';
+    // Apparence : simple indicateur discret au lieu d'un gros bouton
+    btn.style.cssText = 'background:none;border:none;color:#888;font-size:13px;font-weight:600;padding:12px 0;cursor:pointer;width:100%;';
+    btn.textContent = '⏳ Chargement…';
+    io.observe(btn);
+  }
+
+  function scan(root) {
+    if (!root || root.nodeType !== 1) return;
+    if (root.tagName === 'BUTTON') { arm(root); return; }
+    var list = root.querySelectorAll ? root.querySelectorAll('button[onclick]') : [];
+    for (var i = 0; i < list.length; i++) arm(list[i]);
+  }
+
+  function start() {
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var added = muts[i].addedNodes;
+        for (var j = 0; j < added.length; j++) scan(added[j]);
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+    scan(document.body);
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();

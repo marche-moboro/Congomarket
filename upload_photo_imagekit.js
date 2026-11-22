@@ -280,7 +280,7 @@ if (Array.isArray(sellers)) {
     return 0;
   }
 }
-window.uploadPhoto = uploadPhoto
+window.uploadPhoto = uploadPhoto;
 
 // ================================================================
 // Anciennes photos : leur URL contient « c-maintain_ratio » qui RECADRE

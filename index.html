@@ -3966,7 +3966,7 @@ function filterFournisseursExport(query) {
 
 let _fournAll  = [];
 let _fournPage = 0;
-const FOURN_PER_PAGE = 8;
+const FOURN_PER_PAGE = 20;
 
 function renderFournisseursExport(list) {
   _fournAll  = list || [];
@@ -4237,7 +4237,7 @@ window.addEventListener('DOMContentLoaded', async () => {
 // ================================================================
 let _allPromosAll  = [];
 let _allPromosPage = 0;
-const ALL_PROMOS_PER_PAGE = 8;
+const ALL_PROMOS_PER_PAGE = 20;
 
 async function loadAllPromos() {
   try {
@@ -5530,7 +5530,7 @@ async function saveLivreurGrille() {
   let _lbPushed = 0;            // entrées d'historique ajoutées par la page produit
   let _lbToken = 0;
   let _lbSimilar = { list: [], shown: 0 };
-  const LB_SIMILAR_STEP = 12;
+  const LB_SIMILAR_STEP = 20;
   const LB_PRODUCT_SELECT = 'id, name, price, description, image, seller_id, is_active, created_at, qte_min, prix_min, qte_max, prix_max, taille, couleur, matiere, seller_category, sellers(id, full_name, phone, quartier, ville, is_blocked, is_active, account_type, stars, badge)';
 
   function _lbEl(id) { return document.getElementById(id); }

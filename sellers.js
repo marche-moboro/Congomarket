@@ -349,7 +349,7 @@ window.closeProductReviewsListModal = closeProductReviewsListModal;
 // ================================================================
 // PRODUITS SIMILAIRES — tous vendeurs confondus, priorité au nom, pagination 15
 // ================================================================
-const SIMILAR_PER_PAGE = 15;
+const SIMILAR_PER_PAGE = 20;
 const _similarProductsState = {}; // elementId -> { list, page, hideLabel }
 
 async function loadSimilarProducts(productId, category, elementId, productName, hideLabel) {
@@ -607,7 +607,7 @@ let _sellersCatId = '';
 let _productsAll      = [];
 let _productsPage     = 0;
 let _sidebarContext   = 'home'; // 'home' | 'category' — contexte de la sidebar partagée
-const PRODUCTS_PER_PAGE = 8;
+const PRODUCTS_PER_PAGE = 20;
 
 async function loadSellers(catId, append = false) {
   const list = document.getElementById('sellerList');
@@ -1215,7 +1215,7 @@ function _computeHomeFeedCategoryIds() {
 // tous les téléphones ensemble, toutes les robes ensemble, etc.
 // À l'intérieur d'une section : vendeurs positionnés par l'admin d'abord,
 // puis publication la plus récente.
-const HOME_BATCH_SIZE      = 16;    // produits affichés par chargement (2 colonnes x 8 lignes)
+const HOME_BATCH_SIZE      = 20;    // produits affichés par chargement (2 colonnes x 10 lignes)
 const HOME_PRIORITY_PER_BATCH = 4;  // produits mis en avant par l'admin dans chaque chargement
 const HOME_MAX_PER_CAT     = 2;     // max de produits d'une même catégorie par chargement
 const HOME_FETCH_BATCH     = 1000;  // taille d'une requête Supabase
@@ -2452,7 +2452,7 @@ window.openMainCategory = openMainCategory;
 // Liste des vendeurs Boutique & Vendeur : photo, nom, description, étoiles, avis
 // ================================================================
 let _vendeursAll = [], _vendeursReviews = {}, _vendeursShown = 0;
-const VENDEURS_PER_PAGE = 15;
+const VENDEURS_PER_PAGE = 20;
 
 async function openVendeursPage() {
   showPage('vendeursPage');

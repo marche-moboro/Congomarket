@@ -6,7 +6,7 @@ let searchTimeout       = null;
 let _searchResults      = null;
 let _searchSellersPage  = 0;
 let _searchProductsPage = 0;
-const SEARCH_PER_PAGE   = 5;
+const SEARCH_PER_PAGE   = 20;
 
 // ================================================================
 // Recherche principale
