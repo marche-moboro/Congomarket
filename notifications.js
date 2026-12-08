@@ -347,12 +347,12 @@
       if (res.error) throw res.error;
       const data = res.data || [];
       const t = $('newsTitle'); if (t) t.textContent = '🆕 Nouveautés' + (data.length ? ' (' + data.length + ')' : '');
-      if (!data.length) { list.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:30px;color:#888;">Aucune nouveauté pour le moment.</p>'; return; }
+      if (!data.length) { list.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:30px;color:#6b7785;">Aucune nouveauté pour le moment.</p>'; return; }
       list.innerHTML = data.map((p) => _productCardHtml(p, true)).join('');
       data.forEach((p) => { if (typeof loadProductReviewsSummary === 'function') loadProductReviewsSummary(p.id); });
     } catch (e) {
       console.warn('notifOpenNews:', e);
-      list.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:30px;color:#888;">Erreur de chargement.</p>';
+      list.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:30px;color:#6b7785;">Erreur de chargement.</p>';
     }
   };
   window.notifOpenProduct = function (id) {
@@ -416,7 +416,7 @@
     d.id = id;
     d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:19000;display:flex;justify-content:center;padding:0 10px calc(env(safe-area-inset-bottom,0px) + 74px);pointer-events:none;';
     d.innerHTML = '<div style="pointer-events:auto;position:relative;width:100%;max-width:440px;background:#fff;border:1px solid #e5e5e5;border-radius:16px !important;box-shadow:0 6px 28px rgba(0,0,0,.28) !important;padding:16px 16px 14px;">' +
-      '<button type="button" aria-label="Fermer" data-x style="position:absolute;top:6px;right:8px;width:34px;height:34px;border:none;background:transparent;font-size:20px;line-height:1;color:#666;cursor:pointer;">✕</button>' +
+      '<button type="button" aria-label="Fermer" data-x style="position:absolute;top:6px;right:8px;width:34px;height:34px;border:none;background:transparent;font-size:20px;line-height:1;color:#55616d;cursor:pointer;">✕</button>' +
       html + '</div>';
     document.body.appendChild(d);
     return d;
@@ -426,9 +426,9 @@
     if (ssGet(SS_NOTIF_CLOSED) || hasAccount() || !supported()) return;
     if (Notification.permission !== 'default') return;
     const d = gateShell('mbrNotifGate',
-      '<div style="font-size:16px;font-weight:700;color:#222;margin:0 28px 6px 0;">🔔 Activer les alertes</div>' +
-      '<div style="font-size:13.5px;color:#555;line-height:1.5;margin-bottom:12px;">Soyez prévenu des nouveaux produits et des promotions, gratuitement.</div>' +
-      '<button type="button" data-ok style="width:100%;background:#1677FF;color:#fff;border:none;padding:13px;border-radius:12px !important;font-weight:700;font-size:15px;cursor:pointer;">Activer</button>');
+      '<div style="font-size:16px;font-weight:700;color:#16222c;margin:0 28px 6px 0;">🔔 Activer les alertes</div>' +
+      '<div style="font-size:13.5px;color:#44505c;line-height:1.5;margin-bottom:12px;">Soyez prévenu des nouveaux produits et des promotions, gratuitement.</div>' +
+      '<button type="button" data-ok style="width:100%;background:#0288c5;color:#fff;border:none;padding:13px;border-radius:12px !important;font-weight:700;font-size:15px;cursor:pointer;">Activer</button>');
     const close = () => { ssSet(SS_NOTIF_CLOSED, '1'); d.remove(); gateAfterNotif(); };
     d.querySelector('[data-x]').onclick = close;
     d.querySelector('[data-ok]').onclick = async () => {
@@ -448,11 +448,11 @@
     if (p.get('produit') || p.get('inscription')) return;
     if ($('mbrNotifGate')) { _accWaiting = true; return; }      // on attend la fermeture de la 1re fenêtre
     const d = gateShell('mbrAccGate',
-      '<div style="font-size:16px;font-weight:700;color:#222;margin:0 28px 10px 0;">Créer mon compte</div>' +
-      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;"><div style="flex:1;font-size:14px;color:#333;font-weight:600;">🛒 Vendeur / Service</div>' +
-      '<button type="button" data-v style="background:#52c41a;color:#fff;border:none;padding:10px 22px;border-radius:10px !important;font-weight:700;font-size:14px;cursor:pointer;">Créer</button></div>' +
-      '<div style="display:flex;align-items:center;gap:10px;"><div style="flex:1;font-size:14px;color:#333;font-weight:600;">🛵 Taxi / Transport</div>' +
-      '<button type="button" data-t style="background:#faad14;color:#fff;border:none;padding:10px 22px;border-radius:10px !important;font-weight:700;font-size:14px;cursor:pointer;">Créer</button></div>');
+      '<div style="font-size:16px;font-weight:700;color:#16222c;margin:0 28px 10px 0;">Créer mon compte</div>' +
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;"><div style="flex:1;font-size:14px;color:#26313b;font-weight:600;">🛒 Vendeur / Service</div>' +
+      '<button type="button" data-v style="background:#2e9e5b;color:#fff;border:none;padding:10px 22px;border-radius:10px !important;font-weight:700;font-size:14px;cursor:pointer;">Créer</button></div>' +
+      '<div style="display:flex;align-items:center;gap:10px;"><div style="flex:1;font-size:14px;color:#26313b;font-weight:600;">🛵 Taxi / Transport</div>' +
+      '<button type="button" data-t style="background:#f2a900;color:#fff;border:none;padding:10px 22px;border-radius:10px !important;font-weight:700;font-size:14px;cursor:pointer;">Créer</button></div>');
     const close = () => { ssSet(SS_ACC_CLOSED, '1'); d.remove(); };
     d.querySelector('[data-x]').onclick = close;
     d.querySelector('[data-v]').onclick = () => { close(); if (typeof openVendeurFormDirect === 'function') openVendeurFormDirect(); };

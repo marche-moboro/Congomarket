@@ -24,10 +24,11 @@
 <meta name="twitter:description" content="Achetez et vendez près de chez vous. Inscription 100% gratuite au Congo.">
 <meta name="twitter:image" content="https://marche-moboro.github.io/Congomarket/icon-512.png">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="icons.js"></script>
   <link rel="stylesheet" href="style.css">
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#1677FF">
+  <meta name="theme-color" content="#0288c5">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Moboro">
@@ -45,8 +46,8 @@
 }
 
 body {
-  background: #f5f7fb;
-  color: #1a1a1a;
+  background: #f3f6f9;
+  color: #16222c;
   overflow-x: hidden;
   padding-bottom: 120px;
 }
@@ -56,7 +57,7 @@ body {
 
 /* ==================== HEADER ==================== */
 header {
-  background: linear-gradient(135deg, #1677FF, #0d5bd1);
+  background: linear-gradient(135deg, #0288c5, #016a9b);
   color: white;
   padding: 10px 15px 8px;
   position: sticky;
@@ -126,7 +127,7 @@ header p { font-size: 12px; opacity: .80; }
 /* ==================== SEARCH ==================== */
 .search-box {
   padding: 0 15px 10px;
-  background: linear-gradient(135deg, #1677FF, #0d5bd1);
+  background: linear-gradient(135deg, #0288c5, #016a9b);
   position: sticky;
   top: 58px;
   z-index: 999;
@@ -255,7 +256,7 @@ header p { font-size: 12px; opacity: .80; }
 .section-label {
   font-size: 13px;
   font-weight: 600;
-  color: #888;
+  color: #6b7785;
   padding: 12px 15px 6px;
   text-transform: uppercase;
   letter-spacing: .5px;
@@ -287,10 +288,10 @@ header p { font-size: 12px; opacity: .80; }
   align-items: center;
   justify-content: center;
 }
-.big-btn { font-size: 12px; padding: 11px 8px; background: #1677FF; color: white; border-radius: 13px; }
-.promo-btn { background: linear-gradient(135deg, #ff4d4f, #d42020); color: white; }
-.register-cat-btn { background: linear-gradient(135deg, #52c41a, #389e0d); color: white; }
-.login-cat-btn { background: #f0f0f0; color: #333; }
+.big-btn { font-size: 12px; padding: 11px 8px; background: #0288c5; color: white; border-radius: 13px; }
+.promo-btn { background: linear-gradient(135deg, #d64545, #c53030); color: white; }
+.register-cat-btn { background: linear-gradient(135deg, #2e9e5b, #23804a); color: white; }
+.login-cat-btn { background: #edf0f4; color: #26313b; }
 
 /* Select ville compact */
 #searchVilleFilter {
@@ -303,12 +304,12 @@ header p { font-size: 12px; opacity: .80; }
   padding: 9px 14px;
   font-size: 13px;
   font-weight: 500;
-  color: #333;
+  color: #26313b;
   cursor: pointer;
-  border-bottom: 1px solid #f5f5f5;
+  border-bottom: 1px solid #f1f4f7;
   transition: background .15s;
 }
-.ville-opt:active, .ville-opt:hover { background: #f0f7ff; color: #1677FF; }
+.ville-opt:active, .ville-opt:hover { background: #eef7fc; color: #0288c5; }
 
 /* ==================== SELLERS ==================== */
 .sellers-page, .products-page, .register-page { padding: 15px; display: block; }
@@ -332,19 +333,19 @@ header p { font-size: 12px; opacity: .80; }
 .seller-image { width: 85px; height: 85px; object-fit: cover; border-radius: 12px; flex-shrink: 0; }
 .seller-info { flex: 1; min-width: 0; }
 .seller-info h3 { font-size: 14px; font-weight: 700; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.seller-location { font-size: 11px; color: #1677FF; margin-bottom: 3px; }
-.seller-desc { font-size: 11px; color: #666; line-height: 1.3; margin-bottom: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.seller-location { font-size: 11px; color: #0288c5; margin-bottom: 3px; }
+.seller-desc { font-size: 11px; color: #55616d; line-height: 1.3; margin-bottom: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 .seller-actions { display: flex; gap: 6px; padding: 0 10px 10px; }
 
 .view-btn {
-  flex: 1; background: #1677FF; color: white;
+  flex: 1; background: #0288c5; color: white;
   border: none; padding: 9px 6px; border-radius: 10px;
   font-weight: 600; font-size: 12px; cursor: pointer;
 }
 
 .promo-btn {
-  background: linear-gradient(135deg, #ff4d4f, #d42020) !important;
+  background: linear-gradient(135deg, #d64545, #c53030) !important;
 }
 
 .contact-btn {
@@ -364,14 +365,14 @@ header p { font-size: 12px; opacity: .80; }
   box-shadow: 0 4px 14px rgba(0,0,0,.08);
 }
 
-.product-card img { width: 100%; height: 280px; object-fit: contain; background: #f9f9f9; }
+.product-card img { width: 100%; height: 280px; object-fit: contain; background: #f8fafc; }
 .product-content { padding: 14px; }
 .product-content h3 { font-size: 17px; margin-bottom: 5px; }
-.product-desc { font-size: 13px; color: #666; margin-bottom: 8px; line-height: 1.5; }
-.product-price { font-size: 21px; font-weight: 700; color: #1677FF; margin-bottom: 11px; }
+.product-desc { font-size: 13px; color: #55616d; margin-bottom: 8px; line-height: 1.5; }
+.product-price { font-size: 21px; font-weight: 700; color: #0288c5; margin-bottom: 11px; }
 
 .add-btn {
-  width: 100%; background: #1677FF; color: white;
+  width: 100%; background: #0288c5; color: white;
   border: none; padding: 13px; border-radius: 12px;
   font-size: 14px; font-weight: 700; cursor: pointer;
 }
@@ -397,14 +398,14 @@ header p { font-size: 12px; opacity: .80; }
 
 .cart-circle {
   width: 44px; height: 44px; border-radius: 50%;
-  background: #1677FF;
+  background: #0288c5;
   display: flex; align-items: center; justify-content: center;
   color: white; font-size: 20px; position: relative;
 }
 
 .cart-count {
   position: absolute; top: -4px; right: -4px;
-  background: #FFD700; color: black;
+  background: #e8a317; color: black;
   width: 19px; height: 19px; border-radius: 50%;
   font-size: 11px; display: flex; align-items: center; justify-content: center;
   font-weight: 700;
@@ -412,10 +413,10 @@ header p { font-size: 12px; opacity: .80; }
 
 .cart-preview { font-size: 13px; }
 .cart-preview strong { display: block; font-size: 14px; }
-.cart-preview span { color: #1677FF; font-weight: 600; }
+.cart-preview span { color: #0288c5; font-weight: 600; }
 
 .pay-btn {
-  background: #FFD700; border: none;
+  background: #e8a317; border: none;
   padding: 12px 20px; border-radius: 12px;
   font-weight: 700; font-size: 14px; cursor: pointer;
 }
@@ -439,23 +440,23 @@ header p { font-size: 12px; opacity: .80; }
 .modal-content h2 { font-size: 22px; margin-bottom: 10px; }
 
 .notice {
-  background: #eef5ff; padding: 11px;
+  background: #e8f5fb; padding: 11px;
   border-radius: 12px; font-size: 13px;
   line-height: 1.5; margin-bottom: 14px;
 }
 
 .cart-item {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 11px 12px; background: #f5f7fb;
+  padding: 11px 12px; background: #f3f6f9;
   border-radius: 12px; margin-bottom: 8px;
 }
 
 .cart-item-info { font-size: 13px; line-height: 1.6; }
 .cart-item-info strong { display: block; font-size: 14px; }
-.cart-subtotal { color: #1677FF; font-weight: 600; }
+.cart-subtotal { color: #0288c5; font-weight: 600; }
 
 .remove-btn {
-  background: #ff4d4f; color: white;
+  background: #d64545; color: white;
   border: none; padding: 6px 10px;
   border-radius: 8px; font-size: 12px; cursor: pointer;
 }
@@ -463,12 +464,12 @@ header p { font-size: 12px; opacity: .80; }
 .total {
   font-size: 22px; font-weight: 700;
   text-align: center; margin: 14px 0;
-  color: #1677FF;
+  color: #0288c5;
 }
 
 .modal input {
   width: 100%; padding: 12px 14px;
-  border-radius: 12px; border: 1px solid #ddd;
+  border-radius: 12px; border: 1px solid #d5dce3;
   margin-bottom: 10px; font-size: 14px; outline: none;
 }
 
@@ -481,7 +482,7 @@ header p { font-size: 12px; opacity: .80; }
 }
 
 .close-modal-btn {
-  width: 100%; background: #f0f0f0; border: none;
+  width: 100%; background: #edf0f4; border: none;
   padding: 13px; border-radius: 14px;
   font-weight: 600; cursor: pointer; margin-top: 8px;
 }
@@ -503,12 +504,12 @@ header p { font-size: 12px; opacity: .80; }
 }
 .help-step-num {
   flex-shrink: 0; width: 28px; height: 28px;
-  background: #1677FF; color: white; border-radius: 50%;
+  background: #0288c5; color: white; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-weight: 700; font-size: 13px;
 }
-.help-step strong { display: block; font-size: 14.5px; margin-bottom: 3px; color: #222; }
-.help-step p { font-size: 13px; color: #666; line-height: 1.5; margin: 0; }
+.help-step strong { display: block; font-size: 14.5px; margin-bottom: 3px; color: #16222c; }
+.help-step p { font-size: 13px; color: #55616d; line-height: 1.5; margin: 0; }
 
 .tutorial-slide {
   position: absolute; inset: 0;
@@ -520,24 +521,24 @@ header p { font-size: 12px; opacity: .80; }
 }
 .tutorial-slide.active { opacity: 1; pointer-events: auto; }
 .tutorial-slide .emoji { font-size: 46px; margin: 10px 0 14px; }
-.tutorial-slide h2 { font-size: 19px; color: #222; margin-bottom: 8px; }
-.tutorial-slide p { font-size: 13.5px; color: #666; line-height: 1.55; max-width: 320px; }
+.tutorial-slide h2 { font-size: 19px; color: #16222c; margin-bottom: 8px; }
+.tutorial-slide p { font-size: 13.5px; color: #55616d; line-height: 1.55; max-width: 320px; }
 .tutorial-dot {
   width: 8px; height: 8px; border-radius: 50%;
-  background: #e0e0e0; transition: all .2s ease;
+  background: #dde3e9; transition: all .2s ease;
 }
-.tutorial-dot.active { background: #1677FF; width: 22px; border-radius: 4px; }
+.tutorial-dot.active { background: #0288c5; width: 22px; border-radius: 4px; }
 
 /* ---- Mini-reproductions visuelles des vraies pages du site ---- */
 .tutorial-mockup {
   width: 100%; max-width: 300px;
-  background: #f5f7fb; border: 1px solid #e5e8f0;
+  background: #f3f6f9; border: 1px solid #e3e8ee;
   border-radius: 16px; padding: 14px;
   margin: 14px 0 6px;
   box-shadow: 0 3px 10px rgba(0,0,0,.06);
 }
 .tutorial-mockup-caption {
-  font-size: 11px; color: #999; margin-top: 8px; font-style: italic;
+  font-size: 11px; color: #8b95a1; margin-top: 8px; font-style: italic;
 }
 .tm-btn {
   display: block; width: 100%; padding: 10px 14px;
@@ -549,8 +550,8 @@ header p { font-size: 12px; opacity: .80; }
 .tm-row .tm-btn { margin-bottom: 0; }
 .tm-input {
   width: 100%; padding: 9px 12px; border-radius: 20px;
-  border: 1px solid #ddd; background: white; font-size: 12px;
-  color: #999; text-align: left; margin-bottom: 8px; box-sizing: border-box;
+  border: 1px solid #d5dce3; background: white; font-size: 12px;
+  color: #8b95a1; text-align: left; margin-bottom: 8px; box-sizing: border-box;
 }
 .tm-search-icon { margin-right: 4px; }
 .tm-card {
@@ -558,8 +559,8 @@ header p { font-size: 12px; opacity: .80; }
   box-shadow: 0 2px 6px rgba(0,0,0,.06); text-align: left;
 }
 .tm-card img { width: 100%; height: 70px; object-fit: cover; border-radius: 8px; margin-bottom: 6px; }
-.tm-card-price { color: #ff4d4f; font-weight: 700; font-size: 12px; }
-.tm-card-name { font-size: 12px; color: #333; font-weight: 600; }
+.tm-card-price { color: #d64545; font-weight: 700; font-size: 12px; }
+.tm-card-name { font-size: 12px; color: #26313b; font-weight: 600; }
 .tm-icon-btn {
   width: 34px; height: 34px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
@@ -567,42 +568,42 @@ header p { font-size: 12px; opacity: .80; }
 }
 .tm-section-header {
   display: flex; justify-content: space-between; align-items: center;
-  font-size: 11.5px; font-weight: 700; color: #666;
+  font-size: 11.5px; font-weight: 700; color: #55616d;
   text-transform: uppercase; padding: 6px 2px; letter-spacing: .3px;
 }
 .tm-sidebar-item {
   display: block; width: 100%; text-align: left;
-  padding: 5px 6px; font-size: 11.5px; color: #333;
+  padding: 5px 6px; font-size: 11.5px; color: #26313b;
   border-radius: 6px;
 }
-.tm-sidebar-item.tm-active { background: #f0f7ff; color: #1677FF; font-weight: 700; }
-.tm-stars { color: #FFD700; font-size: 14px; letter-spacing: 1px; }
+.tm-sidebar-item.tm-active { background: #eef7fc; color: #0288c5; font-weight: 700; }
+.tm-stars { color: #e8a317; font-size: 14px; letter-spacing: 1px; }
 
 .form-card input,
 .form-card select,
 .form-card textarea {
   width: 100%; padding: 13px 14px;
-  border-radius: 12px; border: 1.5px solid #e8e8e8;
+  border-radius: 12px; border: 1.5px solid #e3e8ee;
   margin-bottom: 10px; font-size: 14px; outline: none;
   transition: border-color .2s;
-  background: #fafafa;
+  background: #f8fafc;
 }
 
 .form-card input:focus,
 .form-card select:focus,
-.form-card textarea:focus { border-color: #1677FF; background: white; }
+.form-card textarea:focus { border-color: #0288c5; background: white; }
 
 .form-card textarea { min-height: 100px; resize: none; }
 
 .primary-btn {
-  width: 100%; background: #1677FF; color: white;
+  width: 100%; background: #0288c5; color: white;
   border: none; padding: 14px; border-radius: 14px;
   font-size: 15px; font-weight: 700; cursor: pointer;
   margin-top: 4px;
 }
 
 .secondary-btn {
-  width: 100%; background: #f0f0f0; border: none;
+  width: 100%; background: #edf0f4; border: none;
   padding: 14px; border-radius: 14px;
   font-size: 15px; font-weight: 600; cursor: pointer;
   margin-top: 8px;
@@ -618,7 +619,7 @@ header p { font-size: 12px; opacity: .80; }
 }
 
 .danger-btn {
-  width: 100%; background: #ff4d4f; color: white;
+  width: 100%; background: #d64545; color: white;
   border: none; padding: 14px; border-radius: 14px;
   font-size: 15px; font-weight: 700; cursor: pointer;
   margin-top: 8px;
@@ -632,16 +633,16 @@ header p { font-size: 12px; opacity: .80; }
 }
 
 .success-box {
-  background: #f6ffed; border: 1px solid #b7eb8f;
+  background: #edf8f1; border: 1px solid #a9dcbc;
   padding: 13px; border-radius: 13px;
   font-size: 13px; line-height: 1.6; margin-bottom: 14px;
 }
 
 .code-box {
-  background: #eef5ff; padding: 14px;
+  background: #e8f5fb; padding: 14px;
   border-radius: 13px; font-weight: 700;
   font-size: 20px; text-align: center;
-  color: #1677FF; margin-bottom: 14px;
+  color: #0288c5; margin-bottom: 14px;
   letter-spacing: 2px;
 }
 
@@ -659,10 +660,10 @@ header p { font-size: 12px; opacity: .80; }
 
 .dash-btn:active { transform: scale(.97); }
 .dash-btn .icon { font-size: 24px; display: block; margin-bottom: 5px; }
-.dash-btn.blue { background: #1677FF; color: white; }
-.dash-btn.green { background: #52c41a; color: white; }
-.dash-btn.orange { background: #fa8c16; color: white; }
-.dash-btn.red { background: #ff4d4f; color: white; }
+.dash-btn.blue { background: #0288c5; color: white; }
+.dash-btn.green { background: #2e9e5b; color: white; }
+.dash-btn.orange { background: #e8890c; color: white; }
+.dash-btn.red { background: #d64545; color: white; }
 .dash-btn.full { grid-column: 1/3; }
 
 .seller-profile-header {
@@ -674,7 +675,7 @@ header p { font-size: 12px; opacity: .80; }
 
 .seller-avatar {
   width: 64px; height: 64px; border-radius: 50%;
-  object-fit: cover; border: 3px solid #1677FF;
+  object-fit: cover; border: 3px solid #0288c5;
 }
 
 /* ==================== PROMOS ==================== */
@@ -687,13 +688,13 @@ header p { font-size: 12px; opacity: .80; }
 .promo-card img { width: 100%; height: 200px; object-fit: cover; }
 .promo-content { padding: 14px; }
 .promo-content h3 { font-size: 17px; margin-bottom: 4px; }
-.promo-seller { font-size: 12px; color: #888; margin-bottom: 10px; }
+.promo-seller { font-size: 12px; color: #6b7785; margin-bottom: 10px; }
 
 .promo-prices-display { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-.old-price { text-decoration: line-through; color: #999; font-size: 14px; }
-.new-price { color: #ff4d4f; font-weight: 700; font-size: 20px; }
+.old-price { text-decoration: line-through; color: #8b95a1; font-size: 14px; }
+.new-price { color: #d64545; font-weight: 700; font-size: 20px; }
 .discount {
-  background: #ff4d4f; color: white;
+  background: #d64545; color: white;
   padding: 3px 8px; border-radius: 8px;
   font-size: 12px; font-weight: 700;
 }
@@ -727,11 +728,11 @@ header p { font-size: 12px; opacity: .80; }
 
 .my-product-info { flex: 1; }
 .my-product-info strong { display: block; font-size: 14px; margin-bottom: 3px; }
-.my-product-info span { display: block; font-size: 13px; color: #1677FF; font-weight: 600; margin-bottom: 8px; }
+.my-product-info span { display: block; font-size: 13px; color: #0288c5; font-weight: 600; margin-bottom: 8px; }
 
 .delete-btn {
-  background: #fff0f0; color: #ff4d4f;
-  border: 1px solid #ffccc7; padding: 6px 10px;
+  background: #fdf0f0; color: #d64545;
+  border: 1px solid #f6cfcf; padding: 6px 10px;
   border-radius: 8px; font-size: 12px; cursor: pointer;
   font-weight: 600;
 }
@@ -745,14 +746,14 @@ header p { font-size: 12px; opacity: .80; }
 
 .promo-select-card img { width: 100%; height: 140px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
 .promo-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
-.price-input-group label { font-size: 12px; color: #888; display: block; margin-bottom: 4px; }
+.price-input-group label { font-size: 12px; color: #6b7785; display: block; margin-bottom: 4px; }
 .price-input-group input {
   width: 100%; padding: 10px; border-radius: 10px;
-  border: 1.5px solid #e8e8e8; font-size: 14px; outline: none;
+  border: 1.5px solid #e3e8ee; font-size: 14px; outline: none;
 }
 
 .promo-transfer-btn {
-  width: 100%; background: #fa8c16; color: white;
+  width: 100%; background: #e8890c; color: white;
   border: none; padding: 12px; border-radius: 12px;
   font-weight: 700; cursor: pointer;
 }
@@ -771,15 +772,15 @@ header p { font-size: 12px; opacity: .80; }
   box-shadow: 0 3px 10px rgba(0,0,0,.07);
 }
 
-.stat-card .stat-number { font-size: 28px; font-weight: 700; color: #1677FF; }
-.stat-card .stat-label { font-size: 12px; color: #888; margin-top: 3px; }
+.stat-card .stat-number { font-size: 28px; font-weight: 700; color: #0288c5; }
+.stat-card .stat-label { font-size: 12px; color: #6b7785; margin-top: 3px; }
 
 .admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .admin-table th {
-  background: #f5f7fb; padding: 10px 8px;
-  text-align: left; font-size: 12px; color: #888;
+  background: #f3f6f9; padding: 10px 8px;
+  text-align: left; font-size: 12px; color: #6b7785;
 }
-.admin-table td { padding: 10px 8px; border-bottom: 1px solid #f0f0f0; }
+.admin-table td { padding: 10px 8px; border-bottom: 1px solid #edf0f4; }
 
 .position-item {
   display: flex; align-items: center; gap: 10px;
@@ -788,11 +789,11 @@ header p { font-size: 12px; opacity: .80; }
   box-shadow: 0 2px 8px rgba(0,0,0,.06);
 }
 
-.pos-number { font-weight: 700; color: #1677FF; width: 30px; }
+.pos-number { font-weight: 700; color: #0288c5; width: 30px; }
 .pos-name { flex: 1; font-size: 14px; }
 .pos-controls { display: flex; gap: 5px; }
 .pos-controls button {
-  background: #f0f0f0; border: none;
+  background: #edf0f4; border: none;
   padding: 5px 10px; border-radius: 8px;
   cursor: pointer; font-size: 12px;
 }
@@ -813,12 +814,12 @@ header p { font-size: 12px; opacity: .80; }
 
 .confirm-content p { font-size: 15px; margin-bottom: 18px; line-height: 1.5; }
 .confirm-btns { display: flex; gap: 10px; }
-.confirm-yes { flex: 1; background: #1677FF; color: white; border: none; padding: 12px; border-radius: 11px; font-weight: 700; cursor: pointer; }
-.confirm-no { flex: 1; background: #f0f0f0; border: none; padding: 12px; border-radius: 11px; font-weight: 600; cursor: pointer; }
+.confirm-yes { flex: 1; background: #0288c5; color: white; border: none; padding: 12px; border-radius: 11px; font-weight: 700; cursor: pointer; }
+.confirm-no { flex: 1; background: #edf0f4; border: none; padding: 12px; border-radius: 11px; font-weight: 600; cursor: pointer; }
 
 /* ==================== FOOTER ==================== */
 .footer-bar {
-    background: #1a1a1a; color: white;
+    background: #16222c; color: white;
   padding: 24px 15px 100px;
   text-align: center;
 }
@@ -832,13 +833,13 @@ header p { font-size: 12px; opacity: .80; }
 }
 
 .footer-bar p { font-size: 13px; color: rgba(255,255,255,.6); }
-.footer-bar .footer-thanks { font-size: 15px; font-weight: 600; color: #FFD700; margin-top: 6px; }
+.footer-bar .footer-thanks { font-size: 15px; font-weight: 600; color: #e8a317; margin-top: 6px; }
 
 /* ==================== TOAST ==================== */
 .toast {
   position: fixed; bottom: 90px; left: 50%;
   transform: translateX(-50%);
-  background: #1a1a1a; color: white;
+  background: #16222c; color: white;
   padding: 11px 18px; border-radius: 12px;
   font-size: 14px; opacity: 0; pointer-events: none;
   transition: .3s; z-index: 9999;
@@ -846,9 +847,9 @@ header p { font-size: 12px; opacity: .80; }
 }
 
 .toast.show { opacity: 1; bottom: 110px; }
-.toast.success { background: #52c41a; }
-.toast.error { background: #ff4d4f; }
-.toast.info { background: #1677FF; }
+.toast.success { background: #2e9e5b; }
+.toast.error { background: #d64545; }
+.toast.info { background: #0288c5; }
 
 /* ==================== TERMS PAGE ==================== */
 .terms-content {
@@ -860,20 +861,20 @@ header p { font-size: 12px; opacity: .80; }
   margin-bottom: 14px;
 }
 
-.terms-content h3 { font-size: 16px; margin: 14px 0 6px; color: #1677FF; }
+.terms-content h3 { font-size: 16px; margin: 14px 0 6px; color: #0288c5; }
 
 /* ==================== LOADING ==================== */
 .loading {
   text-align: center; padding: 30px;
-  color: #888; font-size: 14px;
+  color: #6b7785; font-size: 14px;
 }
 
 .loading::before {
   content: '';
   display: block;
   width: 32px; height: 32px;
-  border: 3px solid #eee;
-  border-top-color: #1677FF;
+  border: 3px solid #e8ecf0;
+  border-top-color: #0288c5;
   border-radius: 50%;
   animation: spin .8s linear infinite;
   margin: 0 auto 10px;
@@ -936,7 +937,7 @@ header p { font-size: 12px; opacity: .80; }
 
 <div id="appLoader" style="position:fixed;inset:0;background:#fff;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;">
   <img src="icon-192.png" alt="Marché Moboro" style="width:64px;height:64px;border-radius:16px;">
-  <div class="app-loader-spinner" style="width:32px;height:32px;border:3px solid #e6f0ff;border-top-color:#1677FF;border-radius:50%;animation:appLoaderSpin 0.8s linear infinite;"></div>
+  <div class="app-loader-spinner" style="width:32px;height:32px;border:3px solid #e8f5fb;border-top-color:#0288c5;border-radius:50%;animation:appLoaderSpin 0.8s linear infinite;"></div>
 </div>
 <style>@keyframes appLoaderSpin { to { transform: rotate(360deg); } }</style>
 <!-- ========== HEADER ========== -->
@@ -951,13 +952,13 @@ header p { font-size: 12px; opacity: .80; }
     </div>
   </div>
 </header>
-<div id="installBanner" style="display:none;background:#1677FF;color:#fff;padding:10px 14px;align-items:center;justify-content:space-between;gap:10px;">
+<div id="installBanner" style="display:none;background:#0288c5;color:#fff;padding:10px 14px;align-items:center;justify-content:space-between;gap:10px;">
   <div style="display:flex;align-items:center;gap:10px;min-width:0;">
     <img src="icon-192.png" style="width:32px;height:32px;border-radius:8px;flex-shrink:0;" alt="">
     <span style="font-size:13px;font-weight:600;">Installez l'application Marché Moboro</span>
   </div>
   <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
-    <button id="installBannerBtn" onclick="installApp()" style="background:#fff;color:#1677FF;border:none;border-radius:20px;padding:6px 14px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;">Installer</button>
+    <button id="installBannerBtn" onclick="installApp()" style="background:#fff;color:#0288c5;border:none;border-radius:20px;padding:6px 14px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;">Installer</button>
     <button onclick="dismissInstallBanner()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;line-height:1;padding:0 4px;">✕</button>
   </div>
 </div>
@@ -1045,7 +1046,7 @@ header p { font-size: 12px; opacity: .80; }
     </div>
   </div>
 
-  <a id="a2hsSidebarBtn" href="#" class="cat-sidebar-contact-btn" style="background:#1677FF;border:none;cursor:pointer;" onclick="handleA2HSClick(event)">
+  <a id="a2hsSidebarBtn" href="#" class="cat-sidebar-contact-btn" style="background:#0288c5;border:none;cursor:pointer;" onclick="handleA2HSClick(event)">
     📲 Télécharger l'application
   </a>
 </div>
@@ -1054,7 +1055,7 @@ header p { font-size: 12px; opacity: .80; }
   <div onclick="event.stopPropagation()" style="position:relative;width:100%;max-width:420px;background:#fff;border-radius:18px;overflow:hidden;max-height:90vh;display:flex;flex-direction:column;">
     <button onclick="closeAdminPromo()" style="position:absolute;top:8px;right:8px;z-index:1;width:32px;height:32px;border-radius:50%;border:none;background:rgba(0,0,0,.55);color:#fff;font-size:16px;font-weight:700;cursor:pointer;">✕</button>
     <img id="adminPromoImage" src="" style="width:100%;max-height:60vh;object-fit:cover;display:none;">
-    <div id="adminPromoText" style="padding:18px;font-size:15px;line-height:1.6;color:#1a1a1a;white-space:pre-wrap;"></div>
+    <div id="adminPromoText" style="padding:18px;font-size:15px;line-height:1.6;color:#16222c;white-space:pre-wrap;"></div>
   </div>
 </div>
 
@@ -1097,17 +1098,17 @@ header p { font-size: 12px; opacity: .80; }
       <div><div class="section-title">❓ Aide Moboro</div></div>
     </div>
     <div class="form-card">
-      <div style="background:#f0f7ff;border:1px solid #d6e8ff;border-radius:14px;padding:14px;margin-bottom:18px;">
-        <strong style="color:#1677FF;font-size:14px;">🇨🇬 Marché Moboro</strong>
-        <p style="font-size:13px;color:#555;line-height:1.6;margin:6px 0 0;">
+      <div style="background:#eef7fc;border:1px solid #d3ecf8;border-radius:14px;padding:14px;margin-bottom:18px;">
+        <strong style="color:#0288c5;font-size:14px;">🇨🇬 Marché Moboro</strong>
+        <p style="font-size:13px;color:#44505c;line-height:1.6;margin:6px 0 0;">
           Le plus grand marché local-digital du Congo. Achetez et vendez facilement depuis chez vous— boutiquier, grossistes et services —
           commande par WhatsApp ou appel directe, 0% de commission.
         </p>
       </div>
-      <p style="text-align:center;color:#666;font-size:14px;margin-bottom:18px;">Tutoriel:</p>
-      <button class="primary-btn" style="background:linear-gradient(135deg,#1677FF,#0d5bd1);" onclick="openTutorialOverlay('vendeur')">🛒 Créer mon compte vendeur</button>
-      <button class="primary-btn" style="margin-top:10px;background:linear-gradient(135deg,#52c41a,#389e0d);" onclick="openTutorialOverlay('acheteur')">Comment acheter</button>
-      <button class="primary-btn" style="margin-top:10px;background:linear-gradient(135deg,#fa8c16,#d46b08);" onclick="openTutorialOverlay('livreur')">🛵 Créé mon compte Taxi</button>
+      <p style="text-align:center;color:#55616d;font-size:14px;margin-bottom:18px;">Tutoriel:</p>
+      <button class="primary-btn" style="background:linear-gradient(135deg,#0288c5,#016a9b);" onclick="openTutorialOverlay('vendeur')">🛒 Créer mon compte vendeur</button>
+      <button class="primary-btn" style="margin-top:10px;background:linear-gradient(135deg,#2e9e5b,#23804a);" onclick="openTutorialOverlay('acheteur')">Comment acheter</button>
+      <button class="primary-btn" style="margin-top:10px;background:linear-gradient(135deg,#f0950f, #de8008);" onclick="openTutorialOverlay('livreur')">🛵 Créé mon compte Taxi</button>
       <a href="https://wa.me/242050672009" target="_blank" class="green-btn" style="margin-top:16px;">💬 Contacter le support</a>
     </div>
   </div>
@@ -1120,8 +1121,8 @@ header p { font-size: 12px; opacity: .80; }
   <div style="padding:14px 20px 22px;">
     <div id="tutorialDots" style="display:flex;justify-content:center;gap:6px;margin-bottom:14px;"></div>
     <div style="display:flex;gap:10px;">
-      <button id="tutorialPrevBtn" onclick="prevTutorialSlide()" style="flex:1;background:#f0f0f0;color:#555;border:none;padding:14px;border-radius:14px;font-weight:600;font-size:14px;cursor:pointer;">Précédent</button>
-      <button id="tutorialNextBtn" onclick="nextTutorialSlide()" style="flex:2;background:#1677FF;color:white;border:none;padding:14px;border-radius:14px;font-weight:700;font-size:14px;cursor:pointer;">Suiv</button>
+      <button id="tutorialPrevBtn" onclick="prevTutorialSlide()" style="flex:1;background:#edf0f4;color:#44505c;border:none;padding:14px;border-radius:14px;font-weight:600;font-size:14px;cursor:pointer;">Précédent</button>
+      <button id="tutorialNextBtn" onclick="nextTutorialSlide()" style="flex:2;background:#0288c5;color:white;border:none;padding:14px;border-radius:14px;font-weight:700;font-size:14px;cursor:pointer;">Suiv</button>
     </div>
   </div>
 </div>
@@ -1137,8 +1138,8 @@ header p { font-size: 12px; opacity: .80; }
  <div class="home-section-header">
    <span class="home-section-title">🛍️ Boutiques &amp; Vendeurs</span>
    <div class="home-section-actions">
-     <button class="home-pill-btn" style="background:linear-gradient(135deg,#ff4d4f,#d42020);" onclick="loadAllPromos()">🔥 Promos</button>
-     <button class="home-pill-btn" style="background:linear-gradient(135deg,#fa8c16,#d46b08);" onclick="openContactDelivery()">🛵 Taxi</button>
+     <button class="home-pill-btn" style="background:linear-gradient(135deg,#d64545,#c53030);" onclick="loadAllPromos()">🔥 Promos</button>
+     <button class="home-pill-btn" style="background:linear-gradient(135deg,#f0950f, #de8008);" onclick="openContactDelivery()">🛵 Taxi</button>
    </div>
  </div>
   <div id="homeProductsGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 15px 74px;"></div>
@@ -1167,7 +1168,7 @@ header p { font-size: 12px; opacity: .80; }
 
 <!-- ========== ARBRE DE CATÉGORIES (tout à plat) ========== -->
 <div class="page" id="categoryTreePage">
-  <div style="background:#f5f7fb;padding:12px 15px 0;">
+  <div style="background:#f3f6f9;padding:12px 15px 0;">
     <div class="page-header" style="margin-bottom:12px;">
       <button class="back-btn" onclick="goHome()">←</button>
       <div class="section-title" id="categoryTreeTitle">Catégories</div>
@@ -1178,7 +1179,7 @@ header p { font-size: 12px; opacity: .80; }
 
 <!-- ========== SELLERS PAGE ========== -->
 <div class="page" id="sellersPage">
-  <div style="background:#f5f7fb;padding:12px 15px 0;">
+  <div style="background:#f3f6f9;padding:12px 15px 0;">
     <div class="page-header" style="margin-bottom:12px;">
       <button class="back-btn" onclick="goBack()">←</button>
       <div class="section-title" id="categoryTitle">Vendeurs</div>
@@ -1189,7 +1190,7 @@ header p { font-size: 12px; opacity: .80; }
 
 <!-- ========== PRODUCTS PAGE ========== -->
 <div class="page" id="productsPage">
-  <div style="background:#f5f7fb;padding:12px 15px 0;">
+  <div style="background:#f3f6f9;padding:12px 15px 0;">
     <div class="page-header" style="margin-bottom:12px;">
       <button class="back-btn" onclick="goBack()">←</button>
       <div>
@@ -1242,7 +1243,7 @@ header p { font-size: 12px; opacity: .80; }
       <div><div class="section-title">Conditions — Fournisseur Export</div></div>
     </div>
     <div class="form-card">
-      <div class="info-box" style="background:#f0fff4;">
+      <div class="info-box" style="background:#edf8f1;">
         <strong>🌍 Compte Fournisseur Export</strong><br><br>
         Vendez vos produits exclusivement aux grossistes & importateurs de Marché Moboro.<br>
         Visibilité ciblée, aucune commission.
@@ -1259,7 +1260,7 @@ header p { font-size: 12px; opacity: .80; }
         <h3>4. Commission</h3>
         <p>Marché Moboro ne prend <strong>aucune commission</strong> sur vos ventes.</p>
       </div>
-      <button class="primary-btn" style="background:linear-gradient(135deg,#13c2c2,#08979c);" onclick="acceptFournisseurExportTerms()">✅ Accepter et s'inscrire</button>
+      <button class="primary-btn" style="background:linear-gradient(135deg,#0e9aa7,#0b7c86);" onclick="acceptFournisseurExportTerms()">✅ Accepter et s'inscrire</button>
       <button class="secondary-btn" onclick="goHome()">✕ Refuser</button>
     </div>
   </div>
@@ -1277,7 +1278,7 @@ header p { font-size: 12px; opacity: .80; }
       <input type="text" id="exportFullName" placeholder="Nom de la boutique *">
       <div style="display:flex;gap:8px;margin-bottom:10px;">
 <select id="exportCountryCode"
- style="width:145px;padding:13px 10px;border-radius:12px;border:1.5px solid #e8e8e8;font-size:13px;outline:none;background:#fafafa;">
+ style="width:145px;padding:13px 10px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:13px;outline:none;background:#f8fafc;">
     <optgroup label="🌍 Afrique Centrale">
       <option value="242" selected>🇨🇬 +242 Congo</option>
       <option value="243">🇨🇩 +243 RD Congo</option>
@@ -1392,7 +1393,7 @@ header p { font-size: 12px; opacity: .80; }
       <option value="64">🇳🇿 +64 Nouvelle-Zélande</option>
     </optgroup>
   </select>
-  <input type="tel" id="exportPhone" placeholder="Numéro de service *" style="flex:1;padding:13px 14px;border-radius:12px;border:1.5px solid #e8e8e8;font-size:14px;outline:none;background:#fafafa;">
+  <input type="tel" id="exportPhone" placeholder="Numéro de service *" style="flex:1;padding:13px 14px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:14px;outline:none;background:#f8fafc;">
 </div>
       <input type="text" id="exportQuartier" placeholder="Quartier / Zone *">
       <input type="text" id="exportAddress" placeholder="Adresse complète *">
@@ -1401,14 +1402,14 @@ header p { font-size: 12px; opacity: .80; }
       <input type="text" id="exportCategory" placeholder="Vos produits sur le marché *">
       <textarea id="exportDescription" placeholder="Description de votre activité & produits proposés *"></textarea>
       <div style="margin-bottom:12px;">
-        <label style="font-size:13px;color:#555;font-weight:600;display:block;margin-bottom:8px;">📸 Photo / Logo</label>
-        <label for="exportPhotoFile" style="display:flex;align-items:center;gap:6px;background:#f0fff4;border:2px dashed #13c2c2;padding:12px;border-radius:12px;cursor:pointer;color:#08979c;font-weight:600;font-size:13px;justify-content:center;">
+        <label style="font-size:13px;color:#44505c;font-weight:600;display:block;margin-bottom:8px;">📸 Photo / Logo</label>
+        <label for="exportPhotoFile" style="display:flex;align-items:center;gap:6px;background:#edf8f1;border:2px dashed #0e9aa7;padding:12px;border-radius:12px;cursor:pointer;color:#0b7c86;font-weight:600;font-size:13px;justify-content:center;">
           🖼️ Choisir une photo
         </label>
         <input type="file" id="exportPhotoFile" accept="image/*" style="display:none;" onchange="previewExportPhoto(this)">
-        <img src="" id="exportPhotoPreview" style="display:none;width:80px;height:80px;border-radius:50%;object-fit:cover;margin-top:8px;border:3px solid #13c2c2;">
+        <img src="" id="exportPhotoPreview" style="display:none;width:80px;height:80px;border-radius:50%;object-fit:cover;margin-top:8px;border:3px solid #0e9aa7;">
       </div>
-      <button class="primary-btn" style="background:linear-gradient(135deg,#13c2c2,#08979c);" onclick="registerFournisseurExport()">Continuer →</button>
+      <button class="primary-btn" style="background:linear-gradient(135deg,#0e9aa7,#0b7c86);" onclick="registerFournisseurExport()">Continuer →</button>
       <button class="secondary-btn" onclick="goHome()">Annuler</button>
     </div>
   </div>
@@ -1425,7 +1426,7 @@ header p { font-size: 12px; opacity: .80; }
       <div class="info-box">Votre PIN sécurise votre compte. Minimum 4 chiffres.</div>
       <input type="password" id="exportPinInput" placeholder="Votre PIN (minimum 4 chiffres)" maxlength="6" inputmode="numeric">
       <input type="password" id="exportPinConfirmInput" placeholder="Confirmer votre PIN" maxlength="6" inputmode="numeric">
-      <button class="primary-btn" style="background:linear-gradient(135deg,#13c2c2,#08979c);" onclick="validateFournisseurExportPin()">✅ Créer mon compte</button>
+      <button class="primary-btn" style="background:linear-gradient(135deg,#0e9aa7,#0b7c86);" onclick="validateFournisseurExportPin()">✅ Créer mon compte</button>
     </div>
   </div>
 </div>
@@ -1485,7 +1486,7 @@ header p { font-size: 12px; opacity: .80; }
       <div><div class="section-title">🔑 Connexion</div></div>
     </div>
     <div class="form-card">
-      <p style="font-size:13px;color:#888;margin-bottom:12px;text-align:center;">
+      <p style="font-size:13px;color:#6b7785;margin-bottom:12px;text-align:center;">
         Entrez votre code et PIN — vendeur
       </p>
       <input type="text" id="loginCode" placeholder="Code (ex: MBR0001A)" style="text-transform:uppercase;">
@@ -1509,8 +1510,8 @@ header p { font-size: 12px; opacity: .80; }
       <img class="seller-avatar" id="dashPhoto" src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=200" alt="Photo" style="cursor:pointer;" onclick="openProfile()">
       <div>
         <div style="font-size:17px;font-weight:700;" id="dashSellerName">Nom vendeur</div>
-        <div style="font-size:13px;color:#1677FF;font-weight:600;" id="dashSellerCode">Code</div>
-        <div style="font-size:12px;color:#888;" id="dashSellerCategory">Catégorie</div>
+        <div style="font-size:13px;color:#0288c5;font-weight:600;" id="dashSellerCode">Code</div>
+        <div style="font-size:12px;color:#6b7785;" id="dashSellerCategory">Catégorie</div>
         <div id="dashAbonnementBanniere" style="margin:10px 0;"></div>
       </div>
     </div>
@@ -1531,17 +1532,17 @@ header p { font-size: 12px; opacity: .80; }
       <button class="dash-btn" onclick="viewMyStats()">
        <span class="icon">📊</span>Mes statistiques
       </button>
-      <button class="dash-btn" style="background:#fa8c16;color:white;" onclick="openContactDelivery()">
+      <button class="dash-btn" style="background:#e8890c;color:white;" onclick="openContactDelivery()">
         <span class="icon">🛵</span>Taxi
       </button>
       <div id="btnFournisseursExportIndep" style="display:none;grid-column:1/3;">
-        <button class="dash-btn full" style="background:linear-gradient(135deg,#13c2c2,#08979c);color:white;" onclick="openFournisseurExportCountries()">
+        <button class="dash-btn full" style="background:linear-gradient(135deg,#0e9aa7,#0b7c86);color:white;" onclick="openFournisseurExportCountries()">
           <span class="icon">🌍</span>Fournisseurs Export
         </button>
       </div>
       <!-- Alerte abonnement -->
       <div id="subscriptionAlert"
-        style="display:none;background:#fff4d9;border:1px solid #ffd666;
+        style="display:none;background:#fff4d9;border:1px solid #f7dc8a;
                padding:14px;border-radius:14px;margin-bottom:2px;
                font-size:14px;line-height:1.6;text-align:center;
                grid-column:1/3;">
@@ -1558,9 +1559,9 @@ header p { font-size: 12px; opacity: .80; }
       <div><div class="section-title" id="pubSectionChoiceTitle">Choisir une section</div></div>
     </div>
     <div class="form-card">
-      <button class="primary-btn" style="background:linear-gradient(135deg,#52c41a,#389e0d);" onclick="choosePubSection('B2')">🛍️ Boutiques &amp; Vendeurs</button>
-      <button class="primary-btn" style="margin-top:10px;background:linear-gradient(135deg,#1677FF,#0d5bd1);" onclick="choosePubSection('A')">🏭 Grossiste</button>
-      <button class="primary-btn" style="margin-top:10px;background:linear-gradient(135deg,#fa8c16,#d46b08);" onclick="choosePubSection('B1')">⭐ Service</button>
+      <button class="primary-btn" style="background:linear-gradient(135deg,#2e9e5b,#23804a);" onclick="choosePubSection('B2')">🛍️ Boutiques &amp; Vendeurs</button>
+      <button class="primary-btn" style="margin-top:10px;background:linear-gradient(135deg,#0288c5,#016a9b);" onclick="choosePubSection('A')">🏭 Grossiste</button>
+      <button class="primary-btn" style="margin-top:10px;background:linear-gradient(135deg,#f0950f, #de8008);" onclick="choosePubSection('B1')">⭐ Service</button>
       <button class="secondary-btn" style="margin-top:10px;" onclick="goBackToDashboard()">Annuler</button>
     </div>
   </div>
@@ -1576,30 +1577,30 @@ header p { font-size: 12px; opacity: .80; }
     <div class="form-card">
       <div style="text-align:center;margin-bottom:16px;">
         <img id="profilePhoto" src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=200"
-          style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #1677FF;">
+          style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #0288c5;">
         <br>
         <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;">
-          <label for="profilePhotoGallery" style="display:inline-flex;align-items:center;gap:5px;background:#f0f7ff;border:2px dashed #1677FF;padding:8px 12px;border-radius:12px;cursor:pointer;font-weight:600;color:#1677FF;font-size:12px;">
+          <label for="profilePhotoGallery" style="display:inline-flex;align-items:center;gap:5px;background:#eef7fc;border:2px dashed #0288c5;padding:8px 12px;border-radius:12px;cursor:pointer;font-weight:600;color:#0288c5;font-size:12px;">
             🖼️ Galerie
           </label>
           <input type="file" id="profilePhotoGallery" accept="image/*" style="display:none;" onchange="previewProfilePhoto(this)">
-          <label for="profilePhotoCamera" style="display:inline-flex;align-items:center;gap:5px;background:#f0fff4;border:2px dashed #52c41a;padding:8px 12px;border-radius:12px;cursor:pointer;font-weight:600;color:#52c41a;font-size:12px;">
+          <label for="profilePhotoCamera" style="display:inline-flex;align-items:center;gap:5px;background:#edf8f1;border:2px dashed #2e9e5b;padding:8px 12px;border-radius:12px;cursor:pointer;font-weight:600;color:#2e9e5b;font-size:12px;">
             📷 Caméra
           </label>
           <input type="file" id="profilePhotoCamera" accept="image/*" capture="user" style="display:none;" onchange="previewProfilePhoto(this)">
         </div>
       </div>
       <div class="code-box" id="profileCode" style="font-size:18px;"></div>
-      <div class="info-box" style="background:#f9f9f9;">
+      <div class="info-box" style="background:#f8fafc;">
         <strong>Nom :</strong> <span id="profileName"></span><br>
-        <strong>Téléphone :</strong> <span id="profilePhone"></span><br>
+        <span id="profilePhoneRow"><strong>Téléphone :</strong> <span id="profilePhone"></span><br></span>
         <strong>Quartier :</strong> <span id="profileQuartier"></span><br>
         <strong>Ville :</strong> <span id="profileVille"></span><br>
         <strong>Catégorie :</strong> <span id="profileCategory"></span><br>
         <strong>Description :</strong> <span id="profileDescription"></span>
       </div>
 <button class="primary-btn" onclick="openEditProfile()">✏️ Modifier mon profil</button>
-      <button class="primary-btn" style="background:#fa8c16;" onclick="showPage('changePinPage')">🔑 Modifier mon PIN</button>
+      <button class="primary-btn" style="background:#e8890c;" onclick="showPage('changePinPage')">🔑 Modifier mon PIN</button>
       <a href="https://wa.me/242050672009" target="_blank" class="green-btn">Contacter l'agence</a>
       <button class="primary-btn danger-btn" style="margin-top:10px;" onclick="logoutSeller()">Se déconnecter</button>
     </div>
@@ -1618,7 +1619,7 @@ header p { font-size: 12px; opacity: .80; }
       <input type="password" id="currentPinInput" placeholder="PIN actuel" maxlength="6" inputmode="numeric">
       <input type="password" id="newPinInput" placeholder="Nouveau PIN (4-6 chiffres)" maxlength="6" inputmode="numeric">
       <input type="password" id="newPinConfirm" placeholder="Confirmer le PIN" maxlength="6" inputmode="numeric">
-      <div id="changePinError" style="color:#ff4d4f;font-size:13px;margin-bottom:10px;display:none;"></div>
+      <div id="changePinError" style="color:#d64545;font-size:13px;margin-bottom:10px;display:none;"></div>
       <button class="primary-btn" onclick="saveNewPin()">💾 Enregistrer le PIN</button>
       <button class="secondary-btn" onclick="showPage('profilePage')">Annuler</button>
     </div>
@@ -1634,6 +1635,7 @@ header p { font-size: 12px; opacity: .80; }
     <div class="form-card">
       <input type="text" id="editFullName" placeholder="Nom de la boutique *">
       <input type="tel" id="editPhone" placeholder="Numéro de service *">
+      <div id="editPhoneNote" style="display:none;font-size:12px;color:#6b7785;">Le numéro de contact est géré par Marché Moboro.</div>
       <input type="text" id="editQuartier" placeholder="Quartier *">
       <input type="text" id="editAddress" placeholder="Adresse *">
       <input type="text" id="editVille" placeholder="Ville *">
@@ -1654,18 +1656,18 @@ header p { font-size: 12px; opacity: .80; }
     <div class="form-card">
       <!-- 1. Photo (en premier) -->
       <div style="margin-bottom:12px;">
-        <label style="font-size:13px;color:#555;font-weight:600;display:block;margin-bottom:8px;">📸 Photo *</label>
+        <label style="font-size:13px;color:#44505c;font-weight:600;display:block;margin-bottom:8px;">📸 Photo *</label>
 
         <div id="pubPhotosPreview" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;"></div>
         <div id="aiStatus" style="display:none;"></div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;" id="pubPhotoButtons">
-          <label for="pubGallery" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#f0f7ff;border:2px dashed #1677FF;padding:14px;border-radius:14px;cursor:pointer;color:#1677FF;font-weight:600;font-size:13px;">
+          <label for="pubGallery" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#eef7fc;border:2px dashed #0288c5;padding:14px;border-radius:14px;cursor:pointer;color:#0288c5;font-weight:600;font-size:13px;">
             🖼️ Galerie
           </label>
           <input type="file" id="pubGallery" accept="image/*" style="display:none;" onchange="addPubPhotos(this, 'gallery')">
 
-          <label for="pubCamera" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#f0fff4;border:2px dashed #52c41a;padding:14px;border-radius:14px;cursor:pointer;color:#52c41a;font-weight:600;font-size:13px;">
+          <label for="pubCamera" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#edf8f1;border:2px dashed #2e9e5b;padding:14px;border-radius:14px;cursor:pointer;color:#2e9e5b;font-weight:600;font-size:13px;">
             📷 Caméra
           </label>
           <input type="file" id="pubCamera" accept="image/*" capture="environment" style="display:none;" onchange="addPubPhotos(this, 'camera')">
@@ -1673,20 +1675,20 @@ header p { font-size: 12px; opacity: .80; }
       </div>
 
       <!-- 2. Nom du produit -->
-      <label style="font-size:13px;color:#555;font-weight:600;margin-bottom:4px;display:block;">✏️ Nom du produit *</label>
+      <label style="font-size:13px;color:#44505c;font-weight:600;margin-bottom:4px;display:block;">✏️ Nom du produit *</label>
       <input type="text" id="pubName" placeholder="Nom du produit *" oninput="updatePubPreview(); if (window.assistantOnNameTyping) assistantOnNameTyping();">
       <div id="aiChips" style="display:none;margin:6px 0;"></div>
 
       <!-- 3. Prix : au clic, 2 choix (Saisir le prix / Prix négociable) -->
-      <label style="font-size:13px;color:#555;font-weight:600;margin-top:10px;display:block;">💰 Prix *</label>
+      <label style="font-size:13px;color:#44505c;font-weight:600;margin-top:10px;display:block;">💰 Prix *</label>
       <div id="pubPricePicker" style="margin-bottom:10px;">
-        <button type="button" id="pubPriceDisplay" onclick="togglePriceChoices('pub')" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #e8e8e8;font-size:14px;background:#fafafa;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;">
-          <span id="pubPriceDisplayLabel" style="color:#888;">Choisir le prix *</span>
-          <span id="pubPriceArrow" style="font-weight:900;color:#1677FF;transition:transform .2s;flex-shrink:0;">›</span>
+        <button type="button" id="pubPriceDisplay" onclick="togglePriceChoices('pub')" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:14px;background:#f8fafc;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;">
+          <span id="pubPriceDisplayLabel" style="color:#6b7785;">Choisir le prix *</span>
+          <span id="pubPriceArrow" style="font-weight:900;color:#0288c5;transition:transform .2s;flex-shrink:0;">›</span>
         </button>
-        <div id="pubPriceChoices" style="display:none;margin-top:6px;border:1.5px solid #e8e8e8;border-radius:12px;overflow:hidden;background:#fff;">
-          <button type="button" onclick="setPriceMode('pub','amount')" style="display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid #f0f0f0;padding:13px 14px;font-size:14px;font-weight:600;color:#333;cursor:pointer;">✏️ Saisir le prix</button>
-          <button type="button" onclick="setPriceMode('pub','negotiable')" style="display:block;width:100%;text-align:left;background:none;border:none;padding:13px 14px;font-size:14px;font-weight:600;color:#333;cursor:pointer;">🤝 Prix négociable</button>
+        <div id="pubPriceChoices" style="display:none;margin-top:6px;border:1.5px solid #e3e8ee;border-radius:12px;overflow:hidden;background:#fff;">
+          <button type="button" onclick="setPriceMode('pub','amount')" style="display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid #edf0f4;padding:13px 14px;font-size:14px;font-weight:600;color:#26313b;cursor:pointer;">✏️ Saisir le prix</button>
+          <button type="button" onclick="setPriceMode('pub','negotiable')" style="display:block;width:100%;text-align:left;background:none;border:none;padding:13px 14px;font-size:14px;font-weight:600;color:#26313b;cursor:pointer;">🤝 Prix négociable</button>
         </div>
         <input type="number" id="pubPrice" placeholder="Prix unitaire (FCFA) *" min="0" style="display:none;margin-top:6px;margin-bottom:0;" oninput="updatePubPreview()">
         <input type="hidden" id="pubPriceMode" value="">
@@ -1694,7 +1696,7 @@ header p { font-size: 12px; opacity: .80; }
 
       <!-- Champs quantité — affichés uniquement pour grossistes/fournisseurs -->
       <div id="pubQteSection" style="display:none;">
-        <label style="font-size:13px;color:#555;font-weight:600;margin:8px 0 4px;display:block;">📦 Tarifs par quantité</label>
+        <label style="font-size:13px;color:#44505c;font-weight:600;margin:8px 0 4px;display:block;">📦 Tarifs par quantité</label>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <input type="number" id="pubQteMin" placeholder="Qté minimum" min="1">
           <input type="number" id="pubPrixMin" placeholder="Prix qté min (FCFA)" min="0">
@@ -1708,21 +1710,21 @@ header p { font-size: 12px; opacity: .80; }
       <!-- Catégorie de publication (dépend de la section choisie juste avant) -->
       <div id="pubCategorySection" style="margin:10px 0;">
         <input type="hidden" id="pubOwnCategory" value="">
-        <button type="button" id="pubOwnCategoryDisplay" onclick="_togglePubCategoryList()" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #e8e8e8;font-size:14px;background:#fafafa;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <span id="pubOwnCategoryLabel" style="color:#888;">Choisir une catégorie (facultatif)</span>
-          <span id="pubOwnCategoryArrow" style="font-weight:900;color:#1677FF;transition:transform .2s;flex-shrink:0;">›</span>
+        <button type="button" id="pubOwnCategoryDisplay" onclick="_togglePubCategoryList()" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:14px;background:#f8fafc;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span id="pubOwnCategoryLabel" style="color:#6b7785;">Choisir une catégorie (facultatif)</span>
+          <span id="pubOwnCategoryArrow" style="font-weight:900;color:#0288c5;transition:transform .2s;flex-shrink:0;">›</span>
         </button>
-        <div id="pubCategoryPicker" style="display:none;margin-top:6px;border:1.5px solid #e8e8e8;border-radius:12px;padding:4px 10px;max-height:320px;overflow-y:auto;background:#fff;"></div>
+        <div id="pubCategoryPicker" style="display:none;margin-top:6px;border:1.5px solid #e3e8ee;border-radius:12px;padding:4px 10px;max-height:320px;overflow-y:auto;background:#fff;"></div>
       </div>
 
-      <label style="font-size:13px;color:#555;font-weight:600;margin:8px 0 4px;display:block;">📋 Spécifications (optionnel)</label>
+      <label style="font-size:13px;color:#44505c;font-weight:600;margin:8px 0 4px;display:block;">📋 Spécifications (optionnel)</label>
       <input type="text" id="pubTaille" placeholder="Taille (ex: S, M, L)">
       <input type="text" id="pubMatiere" placeholder="Matière (ex: Coton, Cuir)" style="margin-top:8px;">
 
       <textarea id="pubDescription" placeholder="Description du produit" style="margin-top:8px;"></textarea>
 
       <!-- Aperçu -->
-      <div id="pubTitlePreview" style="font-size:12px;color:#1677FF;font-weight:600;margin:10px 0;padding:8px 10px;background:#f5f7fb;border-radius:8px;display:none;"></div>
+      <div id="pubTitlePreview" style="font-size:12px;color:#0288c5;font-weight:600;margin:10px 0;padding:8px 10px;background:#f3f6f9;border-radius:8px;display:none;"></div>
 
       <button class="primary-btn" onclick="publishProduct()">📤 Publier</button>
       <button class="secondary-btn" onclick="goBackToDashboard()">Annuler</button>
@@ -1754,15 +1756,15 @@ header p { font-size: 12px; opacity: .80; }
       <input type="hidden" id="editProductCategory">
       <input type="text" id="editPubName" placeholder="Nom du produit *">
 
-      <label style="font-size:13px;color:#555;font-weight:600;margin-top:4px;display:block;">💰 Prix *</label>
+      <label style="font-size:13px;color:#44505c;font-weight:600;margin-top:4px;display:block;">💰 Prix *</label>
       <div id="editPubPricePicker" style="margin-bottom:10px;">
-        <button type="button" id="editPubPriceDisplay" onclick="togglePriceChoices('editPub')" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #e8e8e8;font-size:14px;background:#fafafa;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;">
-          <span id="editPubPriceDisplayLabel" style="color:#888;">Choisir le prix *</span>
-          <span id="editPubPriceArrow" style="font-weight:900;color:#1677FF;transition:transform .2s;flex-shrink:0;">›</span>
+        <button type="button" id="editPubPriceDisplay" onclick="togglePriceChoices('editPub')" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:14px;background:#f8fafc;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;">
+          <span id="editPubPriceDisplayLabel" style="color:#6b7785;">Choisir le prix *</span>
+          <span id="editPubPriceArrow" style="font-weight:900;color:#0288c5;transition:transform .2s;flex-shrink:0;">›</span>
         </button>
-        <div id="editPubPriceChoices" style="display:none;margin-top:6px;border:1.5px solid #e8e8e8;border-radius:12px;overflow:hidden;background:#fff;">
-          <button type="button" onclick="setPriceMode('editPub','amount')" style="display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid #f0f0f0;padding:13px 14px;font-size:14px;font-weight:600;color:#333;cursor:pointer;">✏️ Saisir le prix</button>
-          <button type="button" onclick="setPriceMode('editPub','negotiable')" style="display:block;width:100%;text-align:left;background:none;border:none;padding:13px 14px;font-size:14px;font-weight:600;color:#333;cursor:pointer;">🤝 Prix négociable</button>
+        <div id="editPubPriceChoices" style="display:none;margin-top:6px;border:1.5px solid #e3e8ee;border-radius:12px;overflow:hidden;background:#fff;">
+          <button type="button" onclick="setPriceMode('editPub','amount')" style="display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid #edf0f4;padding:13px 14px;font-size:14px;font-weight:600;color:#26313b;cursor:pointer;">✏️ Saisir le prix</button>
+          <button type="button" onclick="setPriceMode('editPub','negotiable')" style="display:block;width:100%;text-align:left;background:none;border:none;padding:13px 14px;font-size:14px;font-weight:600;color:#26313b;cursor:pointer;">🤝 Prix négociable</button>
         </div>
         <input type="number" id="editPubPrice" placeholder="Prix unitaire (FCFA) *" min="0" style="display:none;margin-top:6px;margin-bottom:0;">
         <input type="hidden" id="editPubPriceMode" value="">
@@ -1770,7 +1772,7 @@ header p { font-size: 12px; opacity: .80; }
 
       <!-- Champs quantité — affichés uniquement pour grossistes/fournisseurs -->
       <div id="editQteSection" style="display:none;">
-        <label style="font-size:13px;color:#555;font-weight:600;margin:8px 0 4px;display:block;">📦 Tarifs par quantité</label>
+        <label style="font-size:13px;color:#44505c;font-weight:600;margin:8px 0 4px;display:block;">📦 Tarifs par quantité</label>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <input type="number" id="editPubQteMin" placeholder="Qté minimum" min="1">
           <input type="number" id="editPubPrixMin" placeholder="Prix qté min (FCFA)" min="0">
@@ -1782,7 +1784,7 @@ header p { font-size: 12px; opacity: .80; }
       </div>
 
     <!-- Spécifications produit — optionnel -->
-      <label style="font-size:13px;color:#555;font-weight:600;margin:8px 0 4px;display:block;">📋 Spécifications (optionnel)</label>
+      <label style="font-size:13px;color:#44505c;font-weight:600;margin:8px 0 4px;display:block;">📋 Spécifications (optionnel)</label>
       <input type="text" id="editPubTaille" placeholder="Taille (ex: S, M, L)">
       <input type="text" id="editPubMatiere" placeholder="Matière (ex: Coton, Cuir)" style="margin-top:8px;">
 
@@ -1859,16 +1861,16 @@ header p { font-size: 12px; opacity: .80; }
   <div class="register-page">
     <div class="page-header">
       <button class="back-btn" onclick="goHome()">←</button>
-      <div><div class="section-title">👑 Espace VIP Moboro</div></div>
+      <div><div class="section-title">🌍 Gestion fournisseur</div></div>
     </div>
     <div class="form-card">
       <div style="text-align:center;margin-bottom:16px;">
         <div style="font-size:42px;">👑</div>
-        <p style="font-size:13px;color:#888;">Accès réservé aux gestionnaires VIP</p>
+        <p style="font-size:13px;color:#6b7785;">Accès réservé aux gestionnaires</p>
       </div>
-      <input type="text" id="vipManagerCode" placeholder="Code gestionnaire VIP *" style="text-transform:uppercase;">
+      <input type="text" id="vipManagerCode" placeholder="Code gestionnaire *" style="text-transform:uppercase;">
       <input type="password" id="vipManagerPin" placeholder="PIN *" maxlength="8">
-      <button class="primary-btn" style="background:#722ed1;" onclick="vipManagerLogin()">🔐 Connexion espace VIP</button>
+      <button class="primary-btn" style="background:#6b4fbb;" onclick="vipManagerLogin()">🔐 Connexion gestion</button>
       <button class="secondary-btn" onclick="goHome()">Annuler</button>
     </div>
   </div>
@@ -1878,52 +1880,52 @@ header p { font-size: 12px; opacity: .80; }
 <div class="page" id="adminDashboard">
   <div class="register-page">
     <div class="page-header">
-      <div><div class="section-title">👑 Espace VIP</div></div>
+      <div><div class="section-title">🌍 Gestion fournisseur</div></div>
       <button class="secondary-btn" onclick="goHome()">🌐 Ouvrir le site</button>
     </div>
 
     <div style="text-align:center;padding:10px 0 16px;">
       <div style="font-size:36px;">👑</div>
-      <div style="font-size:16px;font-weight:700;color:#722ed1;">Gestion des comptes VIP</div>
-      <div style="font-size:12px;color:#888;margin-top:4px;" id="vipManagerWelcome">Marché Moboro</div>
+      <div style="font-size:16px;font-weight:700;color:#6b4fbb;">Gestion des comptes fournisseurs</div>
+      <div style="font-size:12px;color:#6b7785;margin-top:4px;" id="vipManagerWelcome">Marché Moboro</div>
     </div>
 
     <!-- Compte : ouvre la liste des comptes -->
-    <div style="background:#f9f0ff;border:1px solid #d3adf7;padding:14px;border-radius:14px;margin-bottom:14px;">
-      <div style="font-size:13px;font-weight:700;color:#722ed1;margin-bottom:10px;">📋 Comptes</div>
+    <div style="background:#f4f0fb;border:1px solid #cbbcec;padding:14px;border-radius:14px;margin-bottom:14px;">
+      <div style="font-size:13px;font-weight:700;color:#6b4fbb;margin-bottom:10px;">📋 Comptes</div>
       <div class="dash-grid">
-        <button class="dash-btn" style="background:#1677FF;color:white;font-size:12px;line-height:1.4;" onclick="openVIPList('grossiste')">
-          <span class="icon">🏭</span>Importateur &amp;<br>Grossiste VIP
+        <button class="dash-btn" style="background:#0288c5;color:white;font-size:12px;line-height:1.4;" onclick="openVIPList('fournisseur')">
+          <span class="icon">🌍</span>Fournisseurs<br>étrangers
         </button>
-        <button class="dash-btn" style="background:#722ed1;color:white;font-size:12px;line-height:1.4;" onclick="openVIPList('vendeur')">
-          <span class="icon">🛍️</span>Vendeur VIP
+        <button class="dash-btn" style="background:#2e9e5b;color:white;font-size:12px;line-height:1.4;" onclick="mbrGestCreate()">
+          <span class="icon">➕</span>Créer un<br>fournisseur
         </button>
       </div>
     </div>
 
 <!-- Contacter un livreur -->
     <!-- Actions rapides -->
-    <div style="background:#fff7e6;border:1px solid #ffd591;padding:14px;border-radius:14px;margin-bottom:14px;">
+    <div style="display:none;background:#fff6e6;border:1px solid #f8d49a;padding:14px;border-radius:14px;margin-bottom:14px;">
       <div class="dash-grid">
-        <button class="dash-btn" style="background:#fa8c16;color:white;" onclick="openContactDelivery()">
+        <button class="dash-btn" style="background:#e8890c;color:white;" onclick="openContactDelivery()">
           <span class="icon">🚚</span>Contacter un livreur
         </button>
-        <button class="dash-btn" style="background:#ff4d4f;color:white;" onclick="openDeleteVIPSearch()">
+        <button class="dash-btn" style="background:#d64545;color:white;" onclick="openDeleteVIPSearch()">
           <span class="icon">🗑️</span>Supprimer un compte VIP
         </button>
       </div>
     </div>
 
     <!-- Modifier PIN -->
-    <div style="background:#fff7e6;border:1px solid #ffd591;padding:14px;border-radius:14px;margin-bottom:14px;">
-      <div style="font-size:13px;font-weight:700;color:#d46b08;margin-bottom:10px;">🔑 Modifier mon PIN</div>
+    <div style="background:#fff6e6;border:1px solid #f8d49a;padding:14px;border-radius:14px;margin-bottom:14px;">
+      <div style="font-size:13px;font-weight:700;color:#b4690a;margin-bottom:10px;">🔑 Modifier mon PIN</div>
       <input type="password" id="vipMgrOldPin" placeholder="Ancien PIN" maxlength="8"
-        style="width:100%;padding:10px;border:1px solid #e0e0e0;border-radius:10px;margin-bottom:8px;font-size:14px;box-sizing:border-box;">
+        style="width:100%;padding:10px;border:1px solid #dde3e9;border-radius:10px;margin-bottom:8px;font-size:14px;box-sizing:border-box;">
       <input type="password" id="vipMgrNewPin" placeholder="Nouveau PIN" maxlength="8"
-        style="width:100%;padding:10px;border:1px solid #e0e0e0;border-radius:10px;margin-bottom:8px;font-size:14px;box-sizing:border-box;">
+        style="width:100%;padding:10px;border:1px solid #dde3e9;border-radius:10px;margin-bottom:8px;font-size:14px;box-sizing:border-box;">
       <input type="password" id="vipMgrConfirmPin" placeholder="Confirmer nouveau PIN" maxlength="8"
-        style="width:100%;padding:10px;border:1px solid #e0e0e0;border-radius:10px;margin-bottom:10px;font-size:14px;box-sizing:border-box;">
-      <button class="primary-btn" style="background:#d46b08;" onclick="changeVIPManagerPin()">🔑 Modifier le PIN</button>
+        style="width:100%;padding:10px;border:1px solid #dde3e9;border-radius:10px;margin-bottom:10px;font-size:14px;box-sizing:border-box;">
+      <button class="primary-btn" style="background:#b4690a;" onclick="changeVIPManagerPin()">🔑 Modifier le PIN</button>
     </div>
 
     <button class="secondary-btn" style="margin-top:4px;" onclick="vipManagerLogout()">Se déconnecter</button>
@@ -1956,8 +1958,8 @@ header p { font-size: 12px; opacity: .80; }
         src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=200" alt="Photo">
       <div>
         <div style="font-size:17px;font-weight:700;" id="vipClientName">—</div>
-        <div style="font-size:13px;color:#722ed1;font-weight:700;" id="vipClientCode">—</div>
-        <div style="font-size:12px;color:#888;" id="vipClientCategory">—</div>
+        <div style="font-size:13px;color:#6b4fbb;font-weight:700;" id="vipClientCode">—</div>
+        <div style="font-size:12px;color:#6b7785;" id="vipClientCategory">—</div>
         <div id="vipAbonnementBanniere" style="margin:10px 0;"></div>
       </div>
     </div>
@@ -1972,18 +1974,18 @@ header p { font-size: 12px; opacity: .80; }
       <button class="dash-btn" onclick="viewMyStats()">
         <span class="icon">📊</span>Statistiques
       </button>
-     <button class="dash-btn" style="background:#722ed1;color:white;position:relative;" onclick="viewMyOrders()">
+     <button class="dash-btn" style="background:#6b4fbb;color:white;position:relative;" onclick="viewMyOrders()">
         <span class="icon">📦</span>Mes commandes
-        <span class="orders-notif-badge" style="display:none;position:absolute;top:6px;right:10px;background:#ff4d4f;color:white;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;align-items:center;justify-content:center;padding:0 4px;"></span>
+        <span class="orders-notif-badge" style="display:none;position:absolute;top:6px;right:10px;background:#d64545;color:white;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;align-items:center;justify-content:center;padding:0 4px;"></span>
       </button>
-      <button class="dash-btn" style="background:#13c2c2;color:white;" onclick="subscribeSellerPush(currentSeller.id)">
+      <button class="dash-btn" style="background:#0e9aa7;color:white;" onclick="subscribeSellerPush(currentSeller.id)">
         <span class="icon">🔔</span>Activer les notifications
       </button>
-      <button class="dash-btn" style="background:#fa8c16;color:white;" onclick="openContactDelivery()">
+      <button class="dash-btn" style="background:#e8890c;color:white;" onclick="openContactDelivery()">
         <span class="icon">🚚</span>Contacter un livreur
       </button>
       <div id="btnFournisseursExport" style="display:none;grid-column:1/3;">
-        <button class="dash-btn full" style="background:linear-gradient(135deg,#13c2c2,#08979c);color:white;" onclick="openFournisseurExportCountries()">
+        <button class="dash-btn full" style="background:linear-gradient(135deg,#0e9aa7,#0b7c86);color:white;" onclick="openFournisseurExportCountries()">
           <span class="icon">🌍</span>Fournisseurs Importateur 
         </button>
       </div>
@@ -2008,7 +2010,7 @@ header p { font-size: 12px; opacity: .80; }
       <input type="text" id="vipRegFullName" placeholder="Nom de la boutique *">
       <div style="display:flex;gap:8px;margin-bottom:10px;">
   <select id="vipRegCountryCode"
-   style="width:145px;padding:13px 10px;border-radius:12px;border:1.5px solid #e8e8e8;font-size:13px;outline:none;background:#fafafa;">
+   style="width:145px;padding:13px 10px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:13px;outline:none;background:#f8fafc;">
     <optgroup label="🌍 Afrique Centrale">
       <option value="242" selected>🇨🇬 +242 Congo</option>
       <option value="243">🇨🇩 +243 RD Congo</option>
@@ -2123,11 +2125,11 @@ header p { font-size: 12px; opacity: .80; }
       <option value="64">🇳🇿 +64 Nouvelle-Zélande</option>
     </optgroup>
   </select>
-  <input type="tel" id="vipRegPhone" placeholder="Numéro de service *" style="flex:1;padding:13px 14px;border-radius:12px;border:1.5px solid #e8e8e8;font-size:14px;outline:none;background:#fafafa;">
+  <input type="tel" id="vipRegPhone" placeholder="Numéro de service *" style="flex:1;padding:13px 14px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:14px;outline:none;background:#f8fafc;">
 </div>
       <input type="text" id="vipRegQuartier" placeholder="Quartier *">
       <input type="text" id="vipRegAddress" placeholder="Adresse *">
-      <select id="vipRegVille" style="width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #e8e8e8;margin-bottom:10px;font-size:14px;outline:none;background:#fafafa;">
+      <select id="vipRegVille" style="width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #e3e8ee;margin-bottom:10px;font-size:14px;outline:none;background:#f8fafc;">
         <option value="">Choisir votre ville *</option>
         <option value="Brazzaville">Brazzaville</option>
         <option value="Pointe-Noire">Pointe-Noire</option>
@@ -2152,8 +2154,8 @@ header p { font-size: 12px; opacity: .80; }
       <textarea id="vipRegDescription" placeholder="Description de l'activité *"></textarea>
       <input type="password" id="vipRegPin" placeholder="PIN du compte (4-6 chiffres) *" maxlength="6" inputmode="numeric">
       <div class="info-box" style="font-size:12px;">⚠️ Notez le code et le PIN — à communiquer au client.</div>
-      <button class="primary-btn" style="background:#722ed1;" onclick="submitVIPRegistration()">👑 Créer le compte VIP</button>
-      <div id="vipRegResult" style="display:none;margin-top:12px;background:#f9f0ff;border:1px solid #d3adf7;padding:14px;border-radius:12px;font-size:14px;line-height:1.8;"></div>
+      <button class="primary-btn" style="background:#6b4fbb;" onclick="submitVIPRegistration()">👑 Créer le compte VIP</button>
+      <div id="vipRegResult" style="display:none;margin-top:12px;background:#f4f0fb;border:1px solid #cbbcec;padding:14px;border-radius:12px;font-size:14px;line-height:1.8;"></div>
       <button class="secondary-btn" style="margin-top:10px;" onclick="showPage('adminDashboard')">Annuler</button>
     </div>
   </div>
@@ -2171,8 +2173,8 @@ header p { font-size: 12px; opacity: .80; }
         src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=200" alt="Photo">
       <div>
         <div style="font-size:17px;font-weight:700;" id="fournisseurName">—</div>
-        <div style="font-size:13px;color:#13c2c2;font-weight:700;" id="fournisseurCode">—</div>
-        <div style="font-size:12px;color:#888;" id="fournisseurCategory">—</div>
+        <div style="font-size:13px;color:#0e9aa7;font-weight:700;" id="fournisseurCode">—</div>
+        <div style="font-size:12px;color:#6b7785;" id="fournisseurCategory">—</div>
         <div id="fournisseurAbonnementBanniere" style="margin:10px 0;"></div>
       </div>
     </div>
@@ -2192,11 +2194,11 @@ header p { font-size: 12px; opacity: .80; }
       <button class="dash-btn" onclick="viewMyStats()">
        <span class="icon">📊</span>Statistiques
       </button>
-     <button class="dash-btn" style="background:#722ed1;color:white;position:relative;" onclick="viewMyOrders()">
+     <button class="dash-btn" style="background:#6b4fbb;color:white;position:relative;" onclick="viewMyOrders()">
         <span class="icon">📦</span>Mes commandes
-        <span class="orders-notif-badge" style="display:none;position:absolute;top:6px;right:10px;background:#ff4d4f;color:white;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;align-items:center;justify-content:center;padding:0 4px;"></span>
+        <span class="orders-notif-badge" style="display:none;position:absolute;top:6px;right:10px;background:#d64545;color:white;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;align-items:center;justify-content:center;padding:0 4px;"></span>
       </button>
-      <button class="dash-btn" style="background:#13c2c2;color:white;" onclick="subscribeSellerPush(currentSeller.id)">
+      <button class="dash-btn" style="background:#0e9aa7;color:white;" onclick="subscribeSellerPush(currentSeller.id)">
         <span class="icon">🔔</span>Activer les notifications
       </button>
       <button class="dash-btn full" onclick="openProfile()">
@@ -2220,7 +2222,7 @@ header p { font-size: 12px; opacity: .80; }
       <div id="vipSellerLoginBadge" style="text-align:center;margin-bottom:14px;font-size:32px;"></div>
       <input type="text" id="vipSellerCode" placeholder="Code vendeur VIP (ex: MBR0001A)" style="text-transform:uppercase;">
       <input type="password" id="vipSellerPin" placeholder="PIN" maxlength="6" inputmode="numeric">
-      <button class="primary-btn" style="background:#722ed1;" onclick="vipSellerLogin()">🔐 Se connecter</button>
+      <button class="primary-btn" style="background:#6b4fbb;" onclick="vipSellerLogin()">🔐 Se connecter</button>
       <button class="secondary-btn" onclick="showPage('adminDashboard')">Annuler</button>
     </div>
   </div>
@@ -2234,8 +2236,8 @@ header p { font-size: 12px; opacity: .80; }
       <div><div class="section-title">Type de compte</div></div>
     </div>
     <div class="form-card">
-      <button class="primary-btn" style="background:linear-gradient(135deg,#1677FF,#0d5bd1);" onclick="openIndependantVenteService()">🛒 Vendeur, Grossiste &amp; Service</button>
-      <button class="primary-btn" style="margin-top:10px;background:linear-gradient(135deg,#fa8c16,#d46b08);" onclick="openDeliveryAgentRegister()">🛵 Transport</button>
+      <button class="primary-btn" style="background:linear-gradient(135deg,#0288c5,#016a9b);" onclick="openIndependantVenteService()">🛒 Vendeur, Grossiste &amp; Service</button>
+      <button class="primary-btn" style="margin-top:10px;background:linear-gradient(135deg,#f0950f, #de8008);" onclick="openDeliveryAgentRegister()">🛵 Transport</button>
       <button class="secondary-btn" style="margin-top:10px;" onclick="goHome()">Annuler</button>
     </div>
   </div>
@@ -2288,7 +2290,7 @@ header p { font-size: 12px; opacity: .80; }
       <input type="text" id="indepFullName" placeholder="Nom de la boutique *">
       <div style="display:flex;gap:8px;margin-bottom:10px;">
   <select id="indepCountryCode"
-   style="width:145px;padding:13px 10px;border-radius:12px;border:1.5px solid #e8e8e8;font-size:13px;outline:none;background:#fafafa;">
+   style="width:145px;padding:13px 10px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:13px;outline:none;background:#f8fafc;">
     <optgroup label="🌍 Afrique Centrale">
       <option value="242" selected>🇨🇬 +242 Congo</option>
       <option value="243">🇨🇩 +243 RD Congo</option>
@@ -2403,11 +2405,11 @@ header p { font-size: 12px; opacity: .80; }
       <option value="64">🇳🇿 +64 Nouvelle-Zélande</option>
     </optgroup>
   </select>
-  <input type="tel" id="indepPhone" placeholder="Numéro de service *" style="flex:1;padding:13px 14px;border-radius:12px;border:1.5px solid #e8e8e8;font-size:14px;outline:none;background:#fafafa;">
+  <input type="tel" id="indepPhone" placeholder="Numéro de service *" style="flex:1;padding:13px 14px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:14px;outline:none;background:#f8fafc;">
 </div>
       <input type="text" id="indepQuartier" placeholder="Quartier *">
       <input type="text" id="indepAddress" placeholder="Adresse *">
-      <select id="indepVille" style="width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #e8e8e8;margin-bottom:10px;font-size:14px;outline:none;background:#fafafa;">
+      <select id="indepVille" style="width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #e3e8ee;margin-bottom:10px;font-size:14px;outline:none;background:#f8fafc;">
         <option value="">Choisir votre ville *</option>
         <option value="Brazzaville">Brazzaville</option>
         <option value="Pointe-Noire">Pointe-Noire</option>
@@ -2431,12 +2433,12 @@ header p { font-size: 12px; opacity: .80; }
     
       <textarea id="indepDescription" placeholder="Description de votre activité *"></textarea>
       <div style="margin-bottom:12px;">
-        <label style="font-size:13px;color:#555;font-weight:600;display:block;margin-bottom:8px;">📸 Photo de profil</label>
-        <label for="indepPhotoFile" style="display:flex;align-items:center;gap:6px;background:#f0f7ff;border:2px dashed #1677FF;padding:12px;border-radius:12px;cursor:pointer;color:#1677FF;font-weight:600;font-size:13px;justify-content:center;">
+        <label style="font-size:13px;color:#44505c;font-weight:600;display:block;margin-bottom:8px;">📸 Photo de profil</label>
+        <label for="indepPhotoFile" style="display:flex;align-items:center;gap:6px;background:#eef7fc;border:2px dashed #0288c5;padding:12px;border-radius:12px;cursor:pointer;color:#0288c5;font-weight:600;font-size:13px;justify-content:center;">
           🖼️ Choisir une photo
         </label>
         <input type="file" id="indepPhotoFile" accept="image/*" style="display:none;" onchange="previewIndepPhoto(this)">
-        <img src="" id="indepPhotoPreview" style="display:none;width:80px;height:80px;border-radius:50%;object-fit:cover;margin-top:8px;border:3px solid #1677FF;">
+        <img src="" id="indepPhotoPreview" style="display:none;width:80px;height:80px;border-radius:50%;object-fit:cover;margin-top:8px;border:3px solid #0288c5;">
       </div>
       <button class="primary-btn" onclick="registerIndependant()">Continuer →</button>
       <button class="secondary-btn" onclick="goHome()">Annuler</button>
@@ -2470,10 +2472,10 @@ header p { font-size: 12px; opacity: .80; }
     <div class="form-card">
       <div style="text-align:center;margin-bottom:16px;">
         <div style="font-size:48px;">👑</div>
-        <h2 style="color:#722ed1;margin:8px 0 4px;">Vendeur &amp; Grossiste VIP</h2>
-        <p style="font-size:13px;color:#888;">Moboro gère tout pour vous</p>
+        <h2 style="color:#6b4fbb;margin:8px 0 4px;">Vendeur &amp; Grossiste VIP</h2>
+        <p style="font-size:13px;color:#6b7785;">Moboro gère tout pour vous</p>
       </div>
-      <div style="background:#f9f0ff;border:1px solid #d3adf7;padding:14px;border-radius:14px;margin-bottom:14px;font-size:13px;line-height:1.8;">
+      <div style="background:#f4f0fb;border:1px solid #cbbcec;padding:14px;border-radius:14px;margin-bottom:14px;font-size:13px;line-height:1.8;">
         <strong>✨ Ce que Moboro fait pour vous :</strong><br>
         • Publication de vos produits &amp; photos<br>
         • Premier contact avec les clients<br>
@@ -2481,7 +2483,7 @@ header p { font-size: 12px; opacity: .80; }
         • Mise à jour de votre boutique<br>
         • Support prioritaire 7j/7
       </div>
-      <div style="background:#f9f9f9;padding:14px;border-radius:14px;margin-bottom:16px;font-size:13px;line-height:1.8;">
+      <div style="background:#f8fafc;padding:14px;border-radius:14px;margin-bottom:16px;font-size:13px;line-height:1.8;">
         💰 <strong>Tarifs VIP :</strong><br>
         • Vendeur VIP : <strong>500 FCFA/mois</strong> après période promo de lancement<br>
         • Grossiste &amp; Importateur VIP : <strong>500 FCFA/mois</strong> après période promo de lancement
@@ -2507,7 +2509,7 @@ header p { font-size: 12px; opacity: .80; }
       <div><div class="section-title">Devenir Agent Livreur</div></div>
     </div>
     <div class="form-card">
-      <div class="info-box" style="background:#fff7e6;border:1px solid #ffd591;">
+      <div class="info-box" style="background:#fff6e6;border:1px solid #f8d49a;">
         <strong>🛵 Service Taxi Moboro</strong><br><br>
         Rejoignez notre réseau de Taxi et gagnez plus d'argent grâce à Moboro.<br><br>
      💰 Abonnement : <strong>500 FCFA/mois</strong> après période promo de lancement
@@ -2515,7 +2517,7 @@ header p { font-size: 12px; opacity: .80; }
       <h2>Vos informations</h2>
       <input type="text" id="livreurFullName" placeholder="Nom complet *">
       <div style="display:flex;gap:8px;margin-bottom:10px;">
-  <select id="livreurCountryCode" style="width:145px;padding:13px 10px;border-radius:12px;border:1.5px solid #e8e8e8;font-size:13px;outline:none;background:#fafafa;">
+  <select id="livreurCountryCode" style="width:145px;padding:13px 10px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:13px;outline:none;background:#f8fafc;">
     <optgroup label="🌍 Afrique Centrale">
       <option value="242" selected>🇨🇬 +242 Congo</option>
       <option value="243">🇨🇩 +243 RD Congo</option>
@@ -2630,9 +2632,9 @@ header p { font-size: 12px; opacity: .80; }
       <option value="64">🇳🇿 +64 Nouvelle-Zélande</option>
     </optgroup>
   </select>
- <input type="tel" id="livreurPhone" placeholder="Numéro complet avec le 0 *" style="flex:1;padding:13px 14px;border-radius:12px;border:1.5px solid #e8e8e8;font-size:14px;outline:none;background:#fafafa;">
+ <input type="tel" id="livreurPhone" placeholder="Numéro complet avec le 0 *" style="flex:1;padding:13px 14px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:14px;outline:none;background:#f8fafc;">
 </div>
-      <select id="livreurVille" style="width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #e8e8e8;margin-bottom:10px;font-size:14px;outline:none;background:#fafafa;">
+      <select id="livreurVille" style="width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #e3e8ee;margin-bottom:10px;font-size:14px;outline:none;background:#f8fafc;">
         <option value="">Choisir votre ville *</option>
         <option value="Brazzaville">Brazzaville</option>
         <option value="Pointe-Noire">Pointe-Noire</option>
@@ -2654,7 +2656,7 @@ header p { font-size: 12px; opacity: .80; }
         <option value="Dongou">Dongou</option>
       </select>
       <input type="text" id="livreurQuartier" placeholder="Quartier(s) de livraison * (ex: Moungali, Poto-Poto)">
-      <select id="livreurMoyen" style="width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e8e8e8;font-size:14px;outline:none;background:#fafafa;margin-bottom:10px;">
+      <select id="livreurMoyen" style="width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e3e8ee;font-size:14px;outline:none;background:#f8fafc;margin-bottom:10px;">
         <option value=""> Type de véhicule *</option>
         <option value="moto-taxi">🛵 Taxi (Moto)</option>
         <option value="taxi-voiture">🚕 Taxi (Voiture)</option>
@@ -2664,14 +2666,14 @@ header p { font-size: 12px; opacity: .80; }
       </select>
       <textarea id="livreurDescription" placeholder="Décrivez votre service (horaires, zones couvertes...)" style="min-height:80px;"></textarea>
       <div style="margin-bottom:12px;">
-        <label style="font-size:13px;color:#555;font-weight:600;display:block;margin-bottom:8px;">📸 Photo de profil</label>
-        <label for="livreurPhotoFile" style="display:flex;align-items:center;gap:6px;background:#fff7e6;border:2px dashed #fa8c16;padding:12px;border-radius:12px;cursor:pointer;color:#fa8c16;font-weight:600;font-size:13px;justify-content:center;">
+        <label style="font-size:13px;color:#44505c;font-weight:600;display:block;margin-bottom:8px;">📸 Photo de profil</label>
+        <label for="livreurPhotoFile" style="display:flex;align-items:center;gap:6px;background:#fff6e6;border:2px dashed #e8890c;padding:12px;border-radius:12px;cursor:pointer;color:#e8890c;font-weight:600;font-size:13px;justify-content:center;">
           🖼️ Choisir une photo
         </label>
         <input type="file" id="livreurPhotoFile" accept="image/*" style="display:none;" onchange="previewLivreurPhoto(this)">
-        <img src="" id="livreurPhotoPreview" style="display:none;width:80px;height:80px;border-radius:50%;object-fit:cover;margin-top:8px;border:3px solid #fa8c16;">
+        <img src="" id="livreurPhotoPreview" style="display:none;width:80px;height:80px;border-radius:50%;object-fit:cover;margin-top:8px;border:3px solid #e8890c;">
       </div>
-     <button class="primary-btn" style="background:linear-gradient(135deg,#fa8c16,#d46b08);" onclick="goToPinLivreur()">🛵 S'inscrire comme Taxi</button>
+     <button class="primary-btn" style="background:linear-gradient(135deg,#f0950f, #de8008);" onclick="goToPinLivreur()">🛵 S'inscrire comme Taxi</button>
       <button class="secondary-btn" onclick="goHome()">Annuler</button>
     </div>
   </div>
@@ -2684,12 +2686,12 @@ header p { font-size: 12px; opacity: .80; }
       <div><div class="section-title">Créer votre PIN</div></div>
     </div>
     <div class="form-card">
-      <div class="info-box" style="background:#fff7e6;border:1px solid #ffd591;">
+      <div class="info-box" style="background:#fff6e6;border:1px solid #f8d49a;">
         Votre PIN sécurise votre compte livreur. Minimum 4 chiffres.
       </div>
       <input type="password" id="pinLivreurInput" placeholder="Votre PIN (minimum 4 chiffres)" maxlength="6" inputmode="numeric">
       <input type="password" id="pinLivreurConfirmInput" placeholder="Confirmer votre PIN" maxlength="6" inputmode="numeric">
-      <button class="primary-btn" style="background:linear-gradient(135deg,#fa8c16,#d46b08);" onclick="registerDeliveryAgent()">🚚 Créer mon compte</button>
+      <button class="primary-btn" style="background:linear-gradient(135deg,#f0950f, #de8008);" onclick="registerDeliveryAgent()">🚚 Créer mon compte</button>
     </div>
   </div>
 </div>
@@ -2704,17 +2706,17 @@ header p { font-size: 12px; opacity: .80; }
 
       <!-- Infos livreur -->
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
-        <img id="livreurDashPhoto" src="" style="width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #fa8c16;display:none;">
-        <div id="livreurDashAvatar" style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#fa8c16,#d46b08);display:flex;align-items:center;justify-content:center;color:white;font-size:26px;font-weight:700;"></div>
+        <img id="livreurDashPhoto" src="" style="width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #e8890c;display:none;">
+        <div id="livreurDashAvatar" style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#f0950f, #de8008);display:flex;align-items:center;justify-content:center;color:white;font-size:26px;font-weight:700;"></div>
         <div>
 <div id="livreurDashName" style="font-size:17px;font-weight:700;"></div>
-<div id="livreurDashCode" style="font-size:12px;color:#fa8c16;font-weight:600;background:#fff7e6;padding:3px 10px;border-radius:99px;display:inline-block;margin-top:3px;"></div>
-          <div id="livreurDashPhone" style="font-size:13px;color:#fa8c16;"></div>
-          <div id="livreurDashVille" style="font-size:12px;color:#888;"></div>
+<div id="livreurDashCode" style="font-size:12px;color:#e8890c;font-weight:600;background:#fff6e6;padding:3px 10px;border-radius:99px;display:inline-block;margin-top:3px;"></div>
+          <div id="livreurDashPhone" style="font-size:13px;color:#e8890c;"></div>
+          <div id="livreurDashVille" style="font-size:12px;color:#6b7785;"></div>
         </div>
       </div>
 
-      <div style="background:#fff7e6;border:1px solid #ffd591;border-radius:12px;padding:12px;margin-bottom:16px;font-size:13px;line-height:1.8;">
+      <div style="background:#fff6e6;border:1px solid #f8d49a;border-radius:12px;padding:12px;margin-bottom:16px;font-size:13px;line-height:1.8;">
         <div>🚗 <strong>Moyen :</strong> <span id="livreurDashMoyen"></span></div>
         <div>📍 <strong>Quartiers :</strong> <span id="livreurDashQuartier"></span></div>
         <div>📝 <strong>Description :</strong> <span id="livreurDashDesc"></span></div>
@@ -2726,7 +2728,7 @@ header p { font-size: 12px; opacity: .80; }
         <div style="font-size:15px;font-weight:700;margin-bottom:10px;">🚚 Ma grille de tarification</div>
         <table style="width:100%;border-collapse:collapse;font-size:13px;">
           <thead>
-            <tr style="background:#fa8c16;color:white;">
+            <tr style="background:#e8890c;color:white;">
               <th style="padding:10px 8px;border-radius:8px 0 0 0;text-align:left;">De ... à ...</th>
               <th style="padding:10px 8px;border-radius:0 8px 0 0;text-align:right;">Tarif</th>
             </tr>
@@ -2736,8 +2738,8 @@ header p { font-size: 12px; opacity: .80; }
       </div>
       
 <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
-  <button class="primary-btn" style="background:linear-gradient(135deg,#fa8c16,#d46b08);" onclick="openEditLivreurProfil()">✏️ Modifier mon profil</button>
-  <button class="primary-btn" style="background:linear-gradient(135deg,#52c41a,#389e0d);" onclick="openEditLivreurGrille()">📋 Modifier ma grille</button>
+  <button class="primary-btn" style="background:linear-gradient(135deg,#f0950f, #de8008);" onclick="openEditLivreurProfil()">✏️ Modifier mon profil</button>
+  <button class="primary-btn" style="background:linear-gradient(135deg,#2e9e5b,#23804a);" onclick="openEditLivreurGrille()">📋 Modifier ma grille</button>
 </div>
       <button class="secondary-btn" onclick="goHome()">Retour à l'accueil</button>
     </div>
@@ -2757,7 +2759,7 @@ header p { font-size: 12px; opacity: .80; }
       <input type="text" id="editLivreurQuartier" placeholder="Quartier(s) desservis *">
       <input type="text" id="editLivreurMoyen" placeholder="Moyen de transport *">
       <textarea id="editLivreurDesc" placeholder="Description" rows="3"></textarea>
-      <button class="primary-btn" style="background:linear-gradient(135deg,#fa8c16,#d46b08);" onclick="saveLivreurProfil()">💾 Sauvegarder</button>
+      <button class="primary-btn" style="background:linear-gradient(135deg,#f0950f, #de8008);" onclick="saveLivreurProfil()">💾 Sauvegarder</button>
       <button class="secondary-btn" onclick="showPage('livreurDashboardPage')">Annuler</button>
     </div>
   </div>
@@ -2790,7 +2792,7 @@ header p { font-size: 12px; opacity: .80; }
         <input type="text" id="t3_a" placeholder="À..." style="flex:1;">
         <input type="number" id="t3_prix" placeholder="FCFA" style="width:90px;">
       </div>
-      <button class="primary-btn" style="background:linear-gradient(135deg,#52c41a,#389e0d);" onclick="saveLivreurGrille()">💾 Sauvegarder la grille</button>
+      <button class="primary-btn" style="background:linear-gradient(135deg,#2e9e5b,#23804a);" onclick="saveLivreurGrille()">💾 Sauvegarder la grille</button>
       <button class="secondary-btn" onclick="showPage('livreurDashboardPage')">Annuler</button>
     </div>
   </div>
@@ -2807,7 +2809,7 @@ header p { font-size: 12px; opacity: .80; }
       <!-- Filtre ville -->
       <div style="padding:0 0 10px;">
         <select id="deliveryVilleFilter" onchange="loadDeliveryAgentsByVille(this.value)"
-          style="width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e8e8e8;font-size:14px;outline:none;background:#fafafa;">
+          style="width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e3e8ee;font-size:14px;outline:none;background:#f8fafc;">
           <option value="">🏙️ Choisir une ville</option>
           <option value="Brazzaville">Brazzaville</option>
           <option value="Pointe-Noire">Pointe-Noire</option>
@@ -2832,7 +2834,7 @@ header p { font-size: 12px; opacity: .80; }
       <!-- Filtre type de taxi (apparaît après le choix de la ville) -->
       <div id="deliveryTypeFilterWrap" style="padding:0 0 10px;display:none;">
         <select id="deliveryTypeFilter" onchange="loadDeliveryAgentsByVille(document.getElementById('deliveryVilleFilter').value)"
-          style="width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e8e8e8;font-size:14px;outline:none;background:#fafafa;">
+          style="width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #e3e8ee;font-size:14px;outline:none;background:#f8fafc;">
           <option value="">🚦 Tous les types</option>
           <option value="moto-taxi">🛵 Taxi (Moto)</option>
           <option value="taxi-voiture">🚕 Taxi (Voiture)</option>
@@ -2842,7 +2844,7 @@ header p { font-size: 12px; opacity: .80; }
         </select>
       </div>
       <div id="deliveryAgentsList">
-        <p style="text-align:center;padding:30px;color:#888;font-size:14px;">Choisissez une ville pour voir les livreurs disponibles</p>
+        <p style="text-align:center;padding:30px;color:#6b7785;font-size:14px;">Choisissez une ville pour voir les livreurs disponibles</p>
       </div>
     </div>
   </div>
@@ -2858,10 +2860,10 @@ header p { font-size: 12px; opacity: .80; }
     <div style="padding:0 0 14px;">
       <input type="text" id="deleteVIPSearchInput" placeholder="Nom, code ou téléphone..."
         oninput="searchVIPToDelete(this.value)"
-        style="width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #ffa39e;
-               font-size:14px;outline:none;background:#fff1f0;box-sizing:border-box;margin-bottom:12px;">
+        style="width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #f1a8a8;
+               font-size:14px;outline:none;background:#fdf0f0;box-sizing:border-box;margin-bottom:12px;">
       <div id="deleteVIPSearchResults">
-        <p style="text-align:center;padding:30px;color:#888;font-size:14px;">Tapez pour rechercher un compte</p>
+        <p style="text-align:center;padding:30px;color:#6b7785;font-size:14px;">Tapez pour rechercher un compte</p>
       </div>
     </div>
   </div>
@@ -2888,11 +2890,11 @@ header p { font-size: 12px; opacity: .80; }
     </div>
     <input type="text" id="exportSearchInput" placeholder="Rechercher un fournisseur..."
       oninput="filterFournisseursExport(this.value)"
-      style="width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #87e8de;
-             font-size:14px;outline:none;background:#f0fff4;box-sizing:border-box;margin-bottom:10px;">
+      style="width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid #9bd9de;
+             font-size:14px;outline:none;background:#edf8f1;box-sizing:border-box;margin-bottom:10px;">
     <select id="exportVilleFilter" onchange="filterFournisseursExportByVille(this.value)"
-      style="width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid #87e8de;
-             font-size:14px;outline:none;background:#f0fff4;box-sizing:border-box;margin-bottom:12px;">
+      style="width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid #9bd9de;
+             font-size:14px;outline:none;background:#edf8f1;box-sizing:border-box;margin-bottom:12px;">
       <option value="">Toutes les villes</option>
     </select>
     <div id="fournisseursExportList">
@@ -2919,22 +2921,22 @@ header p { font-size: 12px; opacity: .80; }
         <img id="quickOrderImg" src="" style="width:80px;height:80px;object-fit:cover;border-radius:12px;">
         <div>
           <div id="quickOrderName" style="font-weight:700;font-size:15px;"></div>
-          <div id="quickOrderSeller" style="font-size:12px;color:#888;"></div>
-          <div id="quickOrderUnitPrice" style="font-size:13px;color:#1677FF;font-weight:600;"></div>
+          <div id="quickOrderSeller" style="font-size:12px;color:#6b7785;"></div>
+          <div id="quickOrderUnitPrice" style="font-size:13px;color:#0288c5;font-weight:600;"></div>
         </div>
       </div>
 
       <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:14px;">
-        <button onclick="changeQuickOrderQty(-1)" style="width:36px;height:36px;border-radius:50%;border:1px solid #ddd;background:white;font-size:18px;">−</button>
+        <button onclick="changeQuickOrderQty(-1)" style="width:36px;height:36px;border-radius:50%;border:1px solid #d5dce3;background:white;font-size:18px;">−</button>
         <span id="quickOrderQty" style="font-size:18px;font-weight:700;min-width:24px;text-align:center;">1</span>
-        <button onclick="changeQuickOrderQty(1)" style="width:36px;height:36px;border-radius:50%;border:1px solid #ddd;background:white;font-size:18px;">+</button>
+        <button onclick="changeQuickOrderQty(1)" style="width:36px;height:36px;border-radius:50%;border:1px solid #d5dce3;background:white;font-size:18px;">+</button>
       </div>
 
-      <div style="text-align:center;font-size:20px;font-weight:700;color:#ff4d4f;margin-bottom:16px;">
+      <div style="text-align:center;font-size:20px;font-weight:700;color:#d64545;margin-bottom:16px;">
         Total : <span id="quickOrderTotal">0</span> FCFA
       </div>
 
-      <p style="font-size:12px;color:#888;margin:10px 0 6px;">📍 Vos informations de livraison</p>
+      <p style="font-size:12px;color:#6b7785;margin:10px 0 6px;">📍 Vos informations de livraison</p>
       <input type="text" id="quickOrderClientName" placeholder="Nom complet *">
       <input type="tel" id="quickOrderClientPhone" placeholder="Téléphone *">
       <input type="text" id="quickOrderClientQuartier" placeholder="Quartier *">
@@ -2954,12 +2956,12 @@ header p { font-size: 12px; opacity: .80; }
     <div class="notice">Votre commande sera envoyée directement au vendeur sur WhatsApp.</div>
     <div id="cartItems"></div>
     <div class="total"><span id="totalPrice">0</span> FCFA</div>
-    <p style="font-size:12px;color:#888;margin:10px 0 6px;">📍 Vos informations de livraison</p>
+    <p style="font-size:12px;color:#6b7785;margin:10px 0 6px;">📍 Vos informations de livraison</p>
     <input type="text" id="clientName" placeholder="Nom complet *">
     <input type="tel" id="clientPhone" placeholder="Téléphone *">
     <input type="text" id="clientQuartier" placeholder="Quartier *">
     <input type="text" id="clientAddress" placeholder="Adresse *">
-    <p style="font-size:11px;color:#aaa;margin:4px 0 10px;">👉 Cliquez sur "🛍️ Commander" sous chaque boutique pour valider sa partie de la commande.</p>
+    <p style="font-size:11px;color:#a3adb8;margin:4px 0 10px;">👉 Cliquez sur "🛍️ Commander" sous chaque boutique pour valider sa partie de la commande.</p>
     <button class="close-modal-btn" onclick="closeCart()">Fermer</button>
   </div>
 </div>
@@ -2980,15 +2982,15 @@ header p { font-size: 12px; opacity: .80; }
     <h2>✍️ Un avis</h2>
     <input type="text" id="reviewNameInput" placeholder="Votre nom *">
     <input type="tel" id="reviewPhoneInput" placeholder="Votre téléphone *">
-    <select id="reviewRatingInput" style="width:100%;padding:10px;margin:8px 0;border-radius:10px;border:1px solid #ddd;">
+    <select id="reviewRatingInput" style="width:100%;padding:10px;margin:8px 0;border-radius:10px;border:1px solid #d5dce3;">
       <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
       <option value="4">⭐⭐⭐⭐ Très bien</option>
       <option value="3">⭐⭐⭐ Correct</option>
       <option value="2">⭐⭐ Décevant</option>
       <option value="1">⭐ Mauvais</option>
     </select>
-    <textarea id="reviewCommentInput" placeholder="Votre commentaire (optionnel)" rows="3" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;"></textarea>
-    <p id="reviewModalError" style="color:#ff4d4f;font-size:12px;margin:6px 0;"></p>
+    <textarea id="reviewCommentInput" placeholder="Votre commentaire (optionnel)" rows="3" style="width:100%;padding:10px;border-radius:10px;border:1px solid #d5dce3;"></textarea>
+    <p id="reviewModalError" style="color:#d64545;font-size:12px;margin:6px 0;"></p>
     <button class="command-btn" onclick="submitProductReview()">Envoyer mon avis</button>
     <button class="close-modal-btn" onclick="closeReviewModal()">Annuler</button>
   </div>
@@ -3000,15 +3002,15 @@ header p { font-size: 12px; opacity: .80; }
     <h2>✍️ Avis sur cette boutique</h2>
     <input type="text" id="sellerReviewNameInput" placeholder="Votre nom *">
     <input type="tel" id="sellerReviewPhoneInput" placeholder="Votre téléphone *">
-    <select id="sellerReviewRatingInput" style="width:100%;padding:10px;margin:8px 0;border-radius:10px;border:1px solid #ddd;">
+    <select id="sellerReviewRatingInput" style="width:100%;padding:10px;margin:8px 0;border-radius:10px;border:1px solid #d5dce3;">
       <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
       <option value="4">⭐⭐⭐⭐ Très bien</option>
       <option value="3">⭐⭐⭐ Correct</option>
       <option value="2">⭐⭐ Décevant</option>
       <option value="1">⭐ Mauvais</option>
     </select>
-    <textarea id="sellerReviewCommentInput" placeholder="Votre commentaire (optionnel)" rows="3" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;"></textarea>
-    <p id="sellerReviewModalError" style="color:#ff4d4f;font-size:12px;margin:6px 0;"></p>
+    <textarea id="sellerReviewCommentInput" placeholder="Votre commentaire (optionnel)" rows="3" style="width:100%;padding:10px;border-radius:10px;border:1px solid #d5dce3;"></textarea>
+    <p id="sellerReviewModalError" style="color:#d64545;font-size:12px;margin:6px 0;"></p>
     <button class="command-btn" onclick="submitSellerReview()">Envoyer mon avis</button>
     <button class="close-modal-btn" onclick="closeSellerReviewModal()">Annuler</button>
     </div>
@@ -3039,9 +3041,9 @@ header p { font-size: 12px; opacity: .80; }
 <div class="modal" id="abonnementExpireModal" style="display:none;">
   <div class="modal-content" style="text-align:center;">
     <div style="font-size:50px;margin-bottom:12px;">⛔</div>
-    <h2 style="color:#ff4d4f;margin-bottom:8px;">Abonnement expiré</h2>
-    <p style="font-size:14px;color:#555;margin-bottom:6px;">Bonjour <strong id="expireNom"></strong>,</p>
-    <p style="font-size:13px;color:#888;margin-bottom:16px;">Votre abonnement a expiré le <strong id="expireDate" style="color:#ff4d4f;"></strong>.<br>Votre compte a été suspendu automatiquement.</p>
+    <h2 style="color:#d64545;margin-bottom:8px;">Abonnement expiré</h2>
+    <p style="font-size:14px;color:#44505c;margin-bottom:6px;">Bonjour <strong id="expireNom"></strong>,</p>
+    <p style="font-size:13px;color:#6b7785;margin-bottom:16px;">Votre abonnement a expiré le <strong id="expireDate" style="color:#d64545;"></strong>.<br>Votre compte a été suspendu automatiquement.</p>
     <div style="background:#fff4d9;padding:14px;border-radius:14px;margin-bottom:16px;font-size:12px;line-height:1.9;text-align:left;">
       💳 <strong>Tarifs de renouvellement :</strong><br>
       • 🚚 Livreur : <strong>500 FCFA/mois</strong><br>
@@ -3050,10 +3052,10 @@ header p { font-size: 12px; opacity: .80; }
       • 👑 Vendeur / Grossiste VIP : <strong>500 FCFA/mois</strong><br>
       • 📦 Fournisseur Export : <strong>20 000 FCFA/mois</strong>
     </div>
-    <a id="expireWaBtn" href="#" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#52c41a,#389e0d);color:white;padding:14px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;margin-bottom:12px;">
+    <a id="expireWaBtn" href="#" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#2e9e5b,#23804a);color:white;padding:14px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;margin-bottom:12px;">
       💬 Renouveler via WhatsApp
     </a>
-    <button onclick="closeAbonnementExpireModal()" style="width:100%;background:#f0f0f0;border:none;padding:12px;border-radius:14px;font-weight:600;cursor:pointer;font-size:14px;">Fermer</button>
+    <button onclick="closeAbonnementExpireModal()" style="width:100%;background:#edf0f4;border:none;padding:12px;border-radius:14px;font-weight:600;cursor:pointer;font-size:14px;">Fermer</button>
   </div>
 </div>
 
@@ -3061,22 +3063,22 @@ header p { font-size: 12px; opacity: .80; }
 <div class="modal" id="blockedModal" style="display:none;">
   <div class="modal-content" style="text-align:center;">
     <div style="font-size:50px;margin-bottom:15px;">🔒</div>
-    <h2 style="color:#ff4d4f;margin-bottom:12px;">Compte bloqué</h2>
-    <p style="font-size:15px;line-height:1.6;margin-bottom:20px;color:#555;">
+    <h2 style="color:#d64545;margin-bottom:12px;">Compte bloqué</h2>
+    <p style="font-size:15px;line-height:1.6;margin-bottom:20px;color:#44505c;">
       Veillez contacter l'agence pour plus de détails.
     </p>
 
 <a href="https://wa.me/242050672009?text=Bonjour%20Moboro%2C%20je%20veux%20payer%20mon%20abonnement"
    target="_blank"
    style="display:flex;align-items:center;justify-content:center;gap:10px;
-          background:linear-gradient(135deg,#52c41a,#389e0d);
+          background:linear-gradient(135deg,#2e9e5b,#23804a);
           color:white;padding:15px;border-radius:14px;
           font-weight:700;font-size:16px;text-decoration:none;margin-bottom:16px;">
   contacter l'agence
 </a>
 
     <button onclick="document.getElementById('blockedModal').style.display='none'"
-      style="width:100%;background:#f0f0f0;border:none;padding:13px;
+      style="width:100%;background:#edf0f4;border:none;padding:13px;
              border-radius:14px;font-weight:600;cursor:pointer;font-size:14px;">
       Fermer
     </button>
@@ -3087,21 +3089,21 @@ header p { font-size: 12px; opacity: .80; }
 <div class="modal" id="inscriptionBloqueeModal" style="display:none;">
   <div class="modal-content" style="text-align:center;">
     <div style="font-size:50px;margin-bottom:15px;">🔒</div>
-    <h2 style="color:#ff4d4f;margin-bottom:12px;">Inscriptions limitées</h2>
-    <p style="font-size:15px;line-height:1.6;margin-bottom:20px;color:#555;">
+    <h2 style="color:#d64545;margin-bottom:12px;">Inscriptions limitées</h2>
+    <p style="font-size:15px;line-height:1.6;margin-bottom:20px;color:#44505c;">
       Contacter le service pour votre requête !
     </p>
     <a href="https://wa.me/242050672009?text=Bonjour%20Moboro%2C%20je%20souhaite%20m%27inscrire%20sur%20la%20plateforme."
        target="_blank"
        style="display:flex;align-items:center;justify-content:center;gap:10px;
-              background:linear-gradient(135deg,#52c41a,#389e0d);
+              background:linear-gradient(135deg,#2e9e5b,#23804a);
               color:white;padding:15px;border-radius:14px;
               font-weight:700;font-size:16px;text-decoration:none;margin-bottom:16px;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
       WhatsApp
     </a>
     <button onclick="document.getElementById('inscriptionBloqueeModal').style.display='none'"
-      style="width:100%;background:#f0f0f0;border:none;padding:13px;
+      style="width:100%;background:#edf0f4;border:none;padding:13px;
              border-radius:14px;font-weight:600;cursor:pointer;font-size:14px;">
       Fermer
     </button>
@@ -3112,15 +3114,15 @@ header p { font-size: 12px; opacity: .80; }
 <div class="modal" id="a2hsInstructionsModal" style="display:none;">
   <div class="modal-content" style="text-align:center;">
     <div style="font-size:50px;margin-bottom:15px;">📲</div>
-    <h2 style="color:#1677FF;margin-bottom:12px;">Ajouter à l'écran d'accueil</h2>
-    <p id="a2hsInstructionsText" style="font-size:15px;line-height:1.7;margin-bottom:16px;color:#555;text-align:left;">
+    <h2 style="color:#0288c5;margin-bottom:12px;">Ajouter à l'écran d'accueil</h2>
+    <p id="a2hsInstructionsText" style="font-size:15px;line-height:1.7;margin-bottom:16px;color:#44505c;text-align:left;">
     </p>
-    <p style="font-size:13px;line-height:1.6;margin-bottom:20px;color:#888;">
+    <p style="font-size:13px;line-height:1.6;margin-bottom:20px;color:#6b7785;">
       Cette option n'apparaît pas ? Ton navigateur actuel ne la propose peut-être pas — essaie avec
       <strong>Firefox</strong> ou <strong>Opera</strong> (disponibles gratuitement sur le Play Store).
     </p>
     <button onclick="document.getElementById('a2hsInstructionsModal').style.display='none'"
-      style="width:100%;background:#1677FF;color:white;border:none;padding:13px;
+      style="width:100%;background:#0288c5;color:white;border:none;padding:13px;
              border-radius:14px;font-weight:700;cursor:pointer;font-size:14px;">
       J'ai compris
     </button>
@@ -3138,6 +3140,7 @@ header p { font-size: 12px; opacity: .80; }
 <script src="app.js"></script>
 <script src="auth_upload.js"></script>
 <script src="sellers.js"></script>
+<script src="import.js"></script>
 <script src="notifications.js"></script>
 <script src="products_upload.js"></script>
 <script src="search.js"></script>
@@ -3265,7 +3268,7 @@ console.log('promos result:', promos, 'error:', error, 'sellerId:', sellerId);
 const list = document.getElementById('promosList');
 
   if (!promos || promos.length === 0) {
-    list.innerHTML = '<p style="text-align:center;padding:20px;color:#888;">Aucune promotion disponible.</p>';
+    list.innerHTML = '<p style="text-align:center;padding:20px;color:#6b7785;">Aucune promotion disponible.</p>';
     return;
   }
 
@@ -3326,7 +3329,7 @@ async function loadAccountNotifications(groupKey, code) {
     if (toShow.length === 0) return;
 
     document.getElementById('accountNotifList').innerHTML = toShow.map(n => `
-      <div id="notifCard_${n.id}" style="background:#fffbe6;border:1px solid #ffe58f;border-radius:12px;padding:14px;margin-bottom:10px;position:relative;font-size:14px;color:#614700;">
+      <div id="notifCard_${n.id}" style="background:#fffbe6;border:1px solid #f7dc8a;border-radius:12px;padding:14px;margin-bottom:10px;position:relative;font-size:14px;color:#614700;">
         <button onclick="dismissNotification('${n.id}', '${code}')"
           style="position:absolute;top:8px;right:10px;background:none;border:none;font-size:18px;font-weight:700;color:#614700;cursor:pointer;line-height:1;">✕</button>
         <div style="padding-right:24px;">🔔 ${escapeHtml(n.message)}</div>
@@ -3363,7 +3366,9 @@ function dismissNotification(id, code) {
 function openEditProfile() {
   if (!currentSeller) return;
   document.getElementById('editFullName').value = currentSeller.full_name;
-  document.getElementById('editPhone').value = currentSeller.phone;
+  document.getElementById('editPhone').value = _isImportSeller() ? '' : currentSeller.phone;
+  document.getElementById('editPhone').style.display = _isImportSeller() ? 'none' : '';
+  document.getElementById('editPhoneNote').style.display = _isImportSeller() ? 'block' : 'none';
   document.getElementById('editQuartier').value = currentSeller.quartier;
   document.getElementById('editAddress').value = currentSeller.address || '';
   document.getElementById('editVille').value = currentSeller.ville;
@@ -3374,9 +3379,7 @@ function openEditProfile() {
 // Sauvegarder modifications profil
 async function saveEditProfile() {
   const fullName = document.getElementById('editFullName').value.trim();
-  const countryCode = document.getElementById('indepCountryCode').value;
-const rawPhone = document.getElementById('indepPhone').value.trim();
-const phone = countryCode + rawPhone;
+  const phone = _isImportSeller() ? currentSeller.phone : (document.getElementById('indepCountryCode').value + document.getElementById('indepPhone').value.trim());
   const quartier = document.getElementById('editQuartier').value.trim();
   const address = document.getElementById('editAddress').value.trim();
   const ville = document.getElementById('editVille').value.trim();
@@ -3387,7 +3390,9 @@ const phone = countryCode + rawPhone;
     return;
   }
 
-  const updates = { full_name: fullName, phone, quartier, address, ville, description };
+  const updates = _isImportSeller()
+    ? { full_name: fullName, quartier, address, ville, description }
+    : { full_name: fullName, phone, quartier, address, ville, description };
 
   const { error } = await db.from(TABLES.SELLERS)
     .update(updates).eq('id', currentSeller.id);
@@ -3455,7 +3460,7 @@ function addPubPhotos(input, source) {
     const preview = document.getElementById('pubPhotosPreview');
     preview.innerHTML = `
       <div style="position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1;">
-        <img src="${e.target.result}" style="width:100%;height:100%;object-fit:contain;background:#f5f7fb;">
+        <img src="${e.target.result}" style="width:100%;height:100%;object-fit:contain;background:#f3f6f9;">
         <button onclick="removePubPhoto(0)"
           style="position:absolute;top:4px;right:4px;background:rgba(0,0,0,0.6);color:white;border:none;border-radius:50%;width:22px;height:22px;font-size:12px;cursor:pointer;">✕</button>
       </div>
@@ -3483,7 +3488,7 @@ function refreshPhotoPreviews() {
   reader.onload = e => {
     preview.innerHTML = `
       <div style="position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1;">
-        <img src="${e.target.result}" style="width:100%;height:100%;object-fit:contain;background:#f5f7fb;">
+        <img src="${e.target.result}" style="width:100%;height:100%;object-fit:contain;background:#f3f6f9;">
         <button onclick="removePubPhoto(0)"
           style="position:absolute;top:4px;right:4px;background:rgba(0,0,0,0.6);color:white;border:none;border-radius:50%;width:22px;height:22px;font-size:12px;cursor:pointer;">✕</button>
       </div>
@@ -3538,19 +3543,19 @@ function setPriceMode(p, mode, silent) {
 
   if (mode === 'amount') {
     label.textContent = '✏️ Saisir le prix';
-    label.style.color = '#1a1a1a';
+    label.style.color = '#16222c';
     label.style.fontWeight = '600';
     input.style.display = 'block';
     if (!silent) input.focus();
   } else if (mode === 'negotiable') {
     label.textContent = '🤝 Prix négociable';
-    label.style.color = '#1677FF';
+    label.style.color = '#0288c5';
     label.style.fontWeight = '700';
     input.style.display = 'none';
     input.value = '';
   } else {
     label.textContent = 'Choisir le prix *';
-    label.style.color = '#888';
+    label.style.color = '#6b7785';
     label.style.fontWeight = '400';
     input.style.display = 'none';
     input.value = '';
@@ -3904,12 +3909,12 @@ async function openFournisseurExportCountries() {
 
     const div = document.getElementById('fournisseurExportCountriesList');
     if (countries.length === 0) {
-      div.innerHTML = '<p style="text-align:center;padding:30px;color:#888;font-size:14px;">Aucun fournisseur export disponible pour le moment.</p>';
+      div.innerHTML = '<p style="text-align:center;padding:30px;color:#6b7785;font-size:14px;">Aucun fournisseur export disponible pour le moment.</p>';
       return;
     }
 
     div.innerHTML = countries.map(pays => `
-      <button class="cat-btn" style="width:100%;margin-bottom:8px;background:linear-gradient(135deg,#13c2c2,#08979c);color:white;"
+      <button class="cat-btn" style="width:100%;margin-bottom:8px;background:linear-gradient(135deg,#0e9aa7,#0b7c86);color:white;"
         onclick="openFournisseursExportList('${escapeHtml(pays)}')">
         🌍 ${escapeHtml(pays)}
       </button>
@@ -3917,7 +3922,7 @@ async function openFournisseurExportCountries() {
   } catch (e) {
     console.error('openFournisseurExportCountries error:', e);
     document.getElementById('fournisseurExportCountriesList').innerHTML =
-      '<p style="text-align:center;padding:20px;color:#ff4d4f;">Erreur de chargement</p>';
+      '<p style="text-align:center;padding:20px;color:#d64545;">Erreur de chargement</p>';
   }
 }
 window.openFournisseurExportCountries = openFournisseurExportCountries;
@@ -3947,7 +3952,7 @@ async function openFournisseursExportList(paysFilter) {
   } catch(e) {
     console.error('openFournisseursExportList error:', e);
     document.getElementById('fournisseursExportList').innerHTML =
-      '<p style="text-align:center;padding:20px;color:#ff4d4f;">Erreur de chargement</p>';
+      '<p style="text-align:center;padding:20px;color:#d64545;">Erreur de chargement</p>';
   }
 }
 
@@ -3982,7 +3987,7 @@ function renderFournisseursExport(list) {
 
   const div  = document.getElementById('fournisseursExportList');
   if (!_fournAll.length) {
-    div.innerHTML = '<p style="text-align:center;padding:30px;color:#888;font-size:14px;">Aucun fournisseur export disponible</p>';
+    div.innerHTML = '<p style="text-align:center;padding:30px;color:#6b7785;font-size:14px;">Aucun fournisseur export disponible</p>';
     return;
   }
   div.innerHTML = '';
@@ -3996,7 +4001,7 @@ function filterFournisseursExportByVille(ville) {
   _fournPage = 0;
   const div = document.getElementById('fournisseursExportList');
   if (!_fournAll.length) {
-    div.innerHTML = '<p style="text-align:center;padding:30px;color:#888;font-size:14px;">Aucun fournisseur dans cette ville</p>';
+    div.innerHTML = '<p style="text-align:center;padding:30px;color:#6b7785;font-size:14px;">Aucun fournisseur dans cette ville</p>';
     return;
   }
   div.innerHTML = '';
@@ -4012,38 +4017,38 @@ function _appendFournisseurs() {
 
   div.insertAdjacentHTML('beforeend', slice.map(f => `
     <div style="background:white;border-radius:16px;padding:14px;margin-bottom:12px;
-                box-shadow:0 2px 10px rgba(0,0,0,.08);border-left:4px solid #13c2c2;">
+                box-shadow:0 2px 10px rgba(0,0,0,.08);border-left:4px solid #0e9aa7;">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
         <img src="${escapeHtml(f.photo || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100')}"
-          style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #13c2c2;flex-shrink:0;"
+          style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #0e9aa7;flex-shrink:0;"
           onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100'">
         <div style="flex:1;min-width:0;">
-          <div style="font-size:15px;font-weight:700;color:#222;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <div style="font-size:15px;font-weight:700;color:#16222c;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             ${escapeHtml(f.full_name)}
-            ${f.is_verified ? `<span style="background:#e6fffb;border:1px solid #13c2c2;color:#08979c;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;display:inline-flex;align-items:center;gap:3px;">✔️ Fournisseur vérifié</span>` : ''}
+            ${f.is_verified ? `<span style="background:#e7f7f8;border:1px solid #0e9aa7;color:#0b7c86;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;display:inline-flex;align-items:center;gap:3px;">✔️ Fournisseur vérifié</span>` : ''}
           </div>
-          <div style="font-size:12px;color:#13c2c2;font-weight:600;">${escapeHtml(f.category || '')}</div>
-          <div style="font-size:12px;color:#888;">📍 ${escapeHtml(f.quartier || '')} · ${escapeHtml(f.ville || '')}${f.pays ? ' · 🌍 ' + escapeHtml(f.pays) : ''}</div>
+          <div style="font-size:12px;color:#0e9aa7;font-weight:600;">${escapeHtml(f.category || '')}</div>
+          <div style="font-size:12px;color:#6b7785;">📍 ${escapeHtml(f.quartier || '')} · ${escapeHtml(f.ville || '')}${f.pays ? ' · 🌍 ' + escapeHtml(f.pays) : ''}</div>
         </div>
       </div>
-      <div style="font-size:13px;color:#555;margin-bottom:10px;line-height:1.5;">
+      <div style="font-size:13px;color:#44505c;margin-bottom:10px;line-height:1.5;">
         ${escapeHtml(f.description || '')}
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
         <button onclick="openSellerProducts('${f.id}', 'A', '${escapeHtml(f.category || '')}')"
-          style="background:#1677FF;color:white;border:none;padding:9px;border-radius:10px;
+          style="background:#0288c5;color:white;border:none;padding:9px;border-radius:10px;
                  font-size:12px;font-weight:700;cursor:pointer;">
           📦 Publications
         </button>
         <button onclick="openSellerPromos('${f.id}', '${escapeHtml(f.full_name)}')"
-          style="background:#fa8c16;color:white;border:none;padding:9px;border-radius:10px;
+          style="background:#e8890c;color:white;border:none;padding:9px;border-radius:10px;
                  font-size:12px;font-weight:700;cursor:pointer;">
           💥 Promos
         </button>
       </div>
       <a href="https://wa.me/${escapeHtml(f.phone)}?text=${encodeURIComponent('Bonjour ' + f.full_name + ', je suis grossiste sur Marché Moboro et je souhaite en savoir plus sur vos produits export.')}"
         target="_blank"
-        style="display:block;text-align:center;background:linear-gradient(135deg,#13c2c2,#08979c);color:white;
+        style="display:block;text-align:center;background:linear-gradient(135deg,#0e9aa7,#0b7c86);color:white;
                padding:10px;border-radius:12px;font-weight:700;font-size:13px;text-decoration:none;margin-top:8px;">
         📱 Contacter via WhatsApp
       </a>
@@ -4054,7 +4059,7 @@ function _appendFournisseurs() {
   if (loaded < _fournAll.length) {
     div.insertAdjacentHTML('beforeend', `
       <div id="loadMoreFourn" style="text-align:center;padding:16px;">
-        <button onclick="loadMoreFourn()" style="background:#13c2c2;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">
+        <button onclick="loadMoreFourn()" style="background:#0e9aa7;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">
           Voir plus
         </button>
       </div>
@@ -4255,7 +4260,7 @@ async function loadAllPromos() {
     _allPromosAll = promos || [];
     const list = document.getElementById('promosList');
     if (!_allPromosAll.length) {
-      list.innerHTML = '<p style="text-align:center;padding:20px;color:#888;">Aucune promotion disponible.</p>';
+      list.innerHTML = '<p style="text-align:center;padding:20px;color:#6b7785;">Aucune promotion disponible.</p>';
       return;
     }
     list.innerHTML = '';
@@ -4296,7 +4301,7 @@ function _appendAllPromos() {
   if (loaded < _allPromosAll.length) {
     list.insertAdjacentHTML('beforeend', `
       <div id="loadMoreAllPromos" style="text-align:center;padding:16px;">
-        <button onclick="loadMoreAllPromos()" style="background:#fa8c16;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">
+        <button onclick="loadMoreAllPromos()" style="background:#e8890c;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">
           Voir plus
         </button>
       </div>
@@ -4569,7 +4574,7 @@ async function registerDeliveryAgent() {
 // ================================================================
 function openContactDelivery() {
   document.getElementById('deliveryAgentsList').innerHTML =
-    '<p style="text-align:center;padding:30px;color:#888;font-size:14px;">Choisissez une ville pour voir les livreurs disponibles</p>';
+    '<p style="text-align:center;padding:30px;color:#6b7785;font-size:14px;">Choisissez une ville pour voir les livreurs disponibles</p>';
   document.getElementById('deliveryVilleFilter').value = '';
   showPage('contactDeliveryPage');
 }
@@ -4588,7 +4593,7 @@ async function loadDeliveryAgentsByVille(ville) {
 
   if (!ville) {
     if (typeWrap) typeWrap.style.display = 'none';
-    list.innerHTML = '<p style="text-align:center;padding:30px;color:#888;font-size:14px;">Choisissez une ville</p>';
+    list.innerHTML = '<p style="text-align:center;padding:30px;color:#6b7785;font-size:14px;">Choisissez une ville</p>';
     return;
   }
   if (typeWrap) typeWrap.style.display = 'block';
@@ -4612,12 +4617,12 @@ async function loadDeliveryAgentsByVille(ville) {
 
     if (error) {
       console.error('delivery_agents error:', JSON.stringify(error));
-      list.innerHTML = `<p style="text-align:center;padding:20px;color:#ff4d4f;font-size:13px;">Erreur: ${error.message}</p>`;
+      list.innerHTML = `<p style="text-align:center;padding:20px;color:#d64545;font-size:13px;">Erreur: ${error.message}</p>`;
       return;
     }
 
     if (!agents || agents.length === 0) {
-      list.innerHTML = '<p style="text-align:center;padding:20px;color:#888;">Aucun livreur disponible dans cette ville pour le moment.</p>';
+      list.innerHTML = '<p style="text-align:center;padding:20px;color:#6b7785;">Aucun livreur disponible dans cette ville pour le moment.</p>';
       return;
     }
 
@@ -4631,35 +4636,35 @@ async function loadDeliveryAgentsByVille(ville) {
       });
     });
 
-    let html = `<p style="font-size:13px;color:#888;padding:4px 0 12px;">${agents.length} livreur(s) à ${ville}</p>`;
+    let html = `<p style="font-size:13px;color:#6b7785;padding:4px 0 12px;">${agents.length} livreur(s) à ${ville}</p>`;
 
     Object.entries(byQuartier).forEach(([quartier, agentsQ]) => {
       html += `
         <div style="margin-bottom:16px;">
-          <div style="font-size:13px;font-weight:700;color:#1677FF;padding:8px 0 6px;border-bottom:2px solid #e8e8e8;margin-bottom:8px;">
+          <div style="font-size:13px;font-weight:700;color:#0288c5;padding:8px 0 6px;border-bottom:2px solid #e3e8ee;margin-bottom:8px;">
             📍 ${escapeHtml(quartier)}
           </div>
           ${agentsQ.map(a => `
             <div style="display:flex;align-items:center;gap:12px;background:white;padding:12px;border-radius:14px;margin-bottom:8px;box-shadow:0 2px 8px rgba(0,0,0,.07);">
               <img src="${escapeHtml(a.photo) || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200'}"
-                style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fa8c16;flex-shrink:0;"
+                style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #e8890c;flex-shrink:0;"
                 onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200'">
               <div style="flex:1;">
                 <div style="font-size:15px;font-weight:700;">${escapeHtml(a.full_name)}</div>
-               <div style="font-size:12px;color:#fa8c16;font-weight:600;">${TAXI_TYPE_LABELS[a.moyen] || ('🚗 ' + escapeHtml(a.moyen || ''))}</div>
-                ${a.description ? `<div style="font-size:12px;color:#666;margin-top:2px;">${escapeHtml(a.description)}</div>` : ''}
+               <div style="font-size:12px;color:#e8890c;font-weight:600;">${TAXI_TYPE_LABELS[a.moyen] || ('🚗 ' + escapeHtml(a.moyen || ''))}</div>
+                ${a.description ? `<div style="font-size:12px;color:#55616d;margin-top:2px;">${escapeHtml(a.description)}</div>` : ''}
                 ${getStarHtml(a.id, 'livreur', a.stars || 0, a.badge || null)}
                 ${(a.tarif_1_de || a.tarif_2_de || a.tarif_3_de) ? `
-  <div style="margin-top:8px;border-top:1px solid #ffe7ba;padding-top:6px;">
-    <div style="font-size:11px;font-weight:700;color:#fa8c16;margin-bottom:4px;">🚚 Tarifs</div>
-    ${a.tarif_1_de ? `<div style="font-size:11px;color:#555;display:flex;justify-content:space-between;"><span>${escapeHtml(a.tarif_1_de)} → ${escapeHtml(a.tarif_1_a)}</span><strong>${escapeHtml(a.tarif_1_prix)} FCFA</strong></div>` : ''}
-    ${a.tarif_2_de ? `<div style="font-size:11px;color:#555;display:flex;justify-content:space-between;"><span>${escapeHtml(a.tarif_2_de)} → ${escapeHtml(a.tarif_2_a)}</span><strong>${escapeHtml(a.tarif_2_prix)} FCFA</strong></div>` : ''}
-    ${a.tarif_3_de ? `<div style="font-size:11px;color:#555;display:flex;justify-content:space-between;"><span>${escapeHtml(a.tarif_3_de)} → ${escapeHtml(a.tarif_3_a)}</span><strong>${escapeHtml(a.tarif_3_prix)} FCFA</strong></div>` : ''}
+  <div style="margin-top:8px;border-top:1px solid #fbe3bf;padding-top:6px;">
+    <div style="font-size:11px;font-weight:700;color:#e8890c;margin-bottom:4px;">🚚 Tarifs</div>
+    ${a.tarif_1_de ? `<div style="font-size:11px;color:#44505c;display:flex;justify-content:space-between;"><span>${escapeHtml(a.tarif_1_de)} → ${escapeHtml(a.tarif_1_a)}</span><strong>${escapeHtml(a.tarif_1_prix)} FCFA</strong></div>` : ''}
+    ${a.tarif_2_de ? `<div style="font-size:11px;color:#44505c;display:flex;justify-content:space-between;"><span>${escapeHtml(a.tarif_2_de)} → ${escapeHtml(a.tarif_2_a)}</span><strong>${escapeHtml(a.tarif_2_prix)} FCFA</strong></div>` : ''}
+    ${a.tarif_3_de ? `<div style="font-size:11px;color:#44505c;display:flex;justify-content:space-between;"><span>${escapeHtml(a.tarif_3_de)} → ${escapeHtml(a.tarif_3_a)}</span><strong>${escapeHtml(a.tarif_3_prix)} FCFA</strong></div>` : ''}
   </div>` : ''}
               </div>
               <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;">
                 <a href="tel:+${formatWhatsApp(a.phone)}"
-                  style="display:flex;align-items:center;justify-content:center;background:#1677FF;color:white;border:none;padding:10px 12px;border-radius:12px;text-decoration:none;">
+                  style="display:flex;align-items:center;justify-content:center;background:#0288c5;color:white;border:none;padding:10px 12px;border-radius:12px;text-decoration:none;">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.57.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.57 1 1 0 01-.25 1.01l-2.2 2.21z"/></svg>
                 </a>
                 <a href="https://wa.me/${a.phone}?text=${encodeURIComponent('Bonjour ' + a.full_name + ', je voudrais une livraison depuis Marché Moboro.')}"
@@ -4676,7 +4681,7 @@ async function loadDeliveryAgentsByVille(ville) {
 
     list.innerHTML = html;
   } catch (e) {
-    list.innerHTML = '<p style="text-align:center;padding:20px;color:#888;">Erreur de chargement.</p>';
+    list.innerHTML = '<p style="text-align:center;padding:20px;color:#6b7785;">Erreur de chargement.</p>';
   }
 }
 
@@ -4773,13 +4778,13 @@ function showVilleBanner(ville) {
   if (!banner) {
     banner = document.createElement('div');
     banner.id = 'villeBannerActive';
-    banner.style.cssText = 'background:#1677FF;color:white;text-align:center;padding:8px 14px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;position:sticky;top:60px;z-index:99;';
+    banner.style.cssText = 'background:#0288c5;color:white;text-align:center;padding:8px 14px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;position:sticky;top:60px;z-index:99;';
     const searchBox = document.querySelector('.search-box');
     searchBox.insertAdjacentElement('afterend', banner);
   }
   banner.innerHTML = `📍 Ville sélectionnée : <strong>${ville}</strong> &nbsp;
     <button onclick="selectVille('','📍 Toutes')"
-      style="background:white;color:#1677FF;border:none;border-radius:8px;
+      style="background:white;color:#0288c5;border:none;border-radius:8px;
              padding:3px 10px;font-size:12px;font-weight:700;cursor:pointer;">
       ✕ Tout afficher
     </button>`;
@@ -5003,9 +5008,9 @@ function openVIPLoginType(type) {
 async function openVIPList(type) {
   if (!_vipManagerConnected) { showPage('adminLoginPage'); return; }
 
-  const title = type === 'grossiste'
+  const title = type === 'fournisseur' ? '🌍 Fournisseurs étrangers' : (type === 'grossiste'
     ? '🏭 Importateurs & Grossistes VIP'
-    : '🛍️ Vendeurs VIP';
+    : '🛍️ Vendeurs VIP');
   document.getElementById('vipListTitle').innerText = title;
   document.getElementById('vipAccountsList').innerHTML = '<div class="loading">Chargement...</div>';
   showPage('vipListPage');
@@ -5013,7 +5018,7 @@ async function openVIPList(type) {
   try {
     const { data: sellers, error } = await db.from(TABLES.SELLERS)
       .select('*')
-      .eq('account_type', 'vip_' + type)
+      .eq('account_type', type === 'fournisseur' ? 'fournisseur_export' : 'vip_' + type)
       .order('created_at', { ascending: false });
 
     if (error) throw error;
@@ -5021,44 +5026,44 @@ async function openVIPList(type) {
     const div = document.getElementById('vipAccountsList');
 
     if (!sellers || sellers.length === 0) {
-      div.innerHTML = `<p style="text-align:center;padding:30px;color:#888;font-size:14px;">
-        Aucun compte ${type === 'grossiste' ? 'Importateur & Grossiste' : 'Vendeur'} VIP pour le moment.
+      div.innerHTML = `<p style="text-align:center;padding:30px;color:#6b7785;font-size:14px;">
+        Aucun compte ${type === 'fournisseur' ? 'fournisseur' : (type === 'grossiste' ? 'Importateur & Grossiste VIP' : 'Vendeur VIP')} pour le moment.
       </p>`;
       return;
     }
 
     div.innerHTML = sellers.map(s => `
       <div style="background:white;border-radius:16px;padding:14px;margin:0 0 12px;
-                  box-shadow:0 2px 10px rgba(0,0,0,.08);border-left:4px solid #722ed1;">
+                  box-shadow:0 2px 10px rgba(0,0,0,.08);border-left:4px solid #6b4fbb;">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
           <img src="${s.photo || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100'}"
-            style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #722ed1;flex-shrink:0;"
+            style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #6b4fbb;flex-shrink:0;"
             onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100'">
           <div style="flex:1;min-width:0;">
-            <div style="font-size:15px;font-weight:700;color:#222;">${escapeHtml(s.full_name)}</div>
-            <div style="font-size:12px;color:#722ed1;font-weight:600;letter-spacing:1px;">${escapeHtml(s.code)}</div>
-            <div style="font-size:12px;color:#888;">${escapeHtml(s.quartier)} · ${escapeHtml(s.ville || '')}</div>
+            <div style="font-size:15px;font-weight:700;color:#16222c;">${escapeHtml(s.full_name)}</div>
+            <div style="font-size:12px;color:#6b4fbb;font-weight:600;letter-spacing:1px;">${escapeHtml(s.code)}</div>
+            <div style="font-size:12px;color:#6b7785;">${escapeHtml(s.pays || s.quartier || '')} · ${escapeHtml(s.ville || '')}</div>
           </div>
           <span style="font-size:11px;padding:4px 10px;border-radius:20px;font-weight:700;flex-shrink:0;
-            background:${s.is_blocked ? '#fff1f0' : '#f6ffed'};
-            color:${s.is_blocked ? '#ff4d4f' : '#52c41a'};
-            border:1px solid ${s.is_blocked ? '#ffa39e' : '#b7eb8f'};">
+            background:${s.is_blocked ? '#fdf0f0' : '#edf8f1'};
+            color:${s.is_blocked ? '#d64545' : '#2e9e5b'};
+            border:1px solid ${s.is_blocked ? '#f1a8a8' : '#a9dcbc'};">
             ${s.is_blocked ? 'Bloqué' : 'Actif'}
           </span>
         </div>
-        <div style="font-size:12px;color:#555;margin-bottom:10px;line-height:1.5;">
+        <div style="font-size:12px;color:#44505c;margin-bottom:10px;line-height:1.5;">
           📱 ${escapeHtml(s.phone)} &nbsp;|&nbsp;
           🏷️ ${escapeHtml(ALL_CATEGORIES[s.category] || s.category)} &nbsp;|&nbsp;
           💳 ${escapeHtml(s.subscription_status || 'en_cours')}
         </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
   <button onclick="vipListLogin('${s.code}')"
-    style="background:#722ed1;color:white;border:none;padding:9px 6px;border-radius:10px;
+    style="background:#6b4fbb;color:white;border:none;padding:9px 6px;border-radius:10px;
            font-size:12px;font-weight:700;cursor:pointer;">
     🔑 Connecter
   </button>
   <button onclick="toggleVIPBlock('${s.id}', ${s.is_blocked}, '${type}')"
-    style="background:${s.is_blocked ? '#52c41a' : '#ff4d4f'};color:white;border:none;
+    style="background:${s.is_blocked ? '#2e9e5b' : '#d64545'};color:white;border:none;
            padding:9px 6px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">
     ${s.is_blocked ? '✅ Débloquer' : '🚫 Bloquer'}
   </button>
@@ -5068,7 +5073,7 @@ async function openVIPList(type) {
 
   } catch(e) {
     document.getElementById('vipAccountsList').innerHTML =
-      '<p style="text-align:center;padding:20px;color:#ff4d4f;">Erreur de chargement.</p>';
+      '<p style="text-align:center;padding:20px;color:#d64545;">Erreur de chargement.</p>';
   }
 }
 
@@ -5093,7 +5098,7 @@ async function vipListLogin(code) {
     currentSeller = seller;
     localStorage.setItem('seller_code', code);
     showToast('Connexion réussie — ' + seller.full_name, 'success');
-    openSellerDashboard();
+    if (seller.account_type === 'fournisseur_export') openFournisseurDashboard(); else openSellerDashboard();
 
   } catch(e) {
     showToast('Erreur: ' + e.message, 'error');
@@ -5102,7 +5107,7 @@ async function vipListLogin(code) {
 
 async function toggleVIPBlock(id, isBlocked, type) {
   try {
-  if (!confirm(`${isBlocked ? 'Débloquer' : 'Bloquer'} ce compte VIP ?`)) return;
+  if (!confirm(`${isBlocked ? 'Débloquer' : 'Bloquer'} ce compte ?`)) return;
   const { error } = await callAdminAction('block_seller', { id, is_blocked: !isBlocked });
   if (error) { showToast('Erreur', 'error'); return; }
   showToast(isBlocked ? 'Compte débloqué ✓' : 'Compte bloqué ✓', 'success');
@@ -5131,14 +5136,14 @@ function openDeleteVIPSearch() {
   if (!_vipManagerConnected) { showPage('adminLoginPage'); return; }
   document.getElementById('deleteVIPSearchInput').value = '';
   document.getElementById('deleteVIPSearchResults').innerHTML =
-    '<p style="text-align:center;padding:30px;color:#888;font-size:14px;">Tapez pour rechercher un compte</p>';
+    '<p style="text-align:center;padding:30px;color:#6b7785;font-size:14px;">Tapez pour rechercher un compte</p>';
   showPage('deleteVIPSearchPage');
 }
 
 async function searchVIPToDelete(query) {
   const div = document.getElementById('deleteVIPSearchResults');
   if (!query || query.length < 2) {
-    div.innerHTML = '<p style="text-align:center;padding:30px;color:#888;font-size:14px;">Tapez au moins 2 caractères</p>';
+    div.innerHTML = '<p style="text-align:center;padding:30px;color:#6b7785;font-size:14px;">Tapez au moins 2 caractères</p>';
     return;
   }
   div.innerHTML = '<div class="loading">Recherche...</div>';
@@ -5151,33 +5156,33 @@ async function searchVIPToDelete(query) {
       .limit(10);
 
     if (!sellers || sellers.length === 0) {
-      div.innerHTML = '<p style="text-align:center;padding:30px;color:#888;font-size:14px;">Aucun compte trouvé</p>';
+      div.innerHTML = '<p style="text-align:center;padding:30px;color:#6b7785;font-size:14px;">Aucun compte trouvé</p>';
       return;
     }
 
     div.innerHTML = sellers.map(s => `
       <div style="background:white;border-radius:16px;padding:14px;margin-bottom:10px;
-                  box-shadow:0 2px 8px rgba(0,0,0,.08);border-left:4px solid #ff4d4f;">
+                  box-shadow:0 2px 8px rgba(0,0,0,.08);border-left:4px solid #d64545;">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
           <img src="${s.photo || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100'}"
-            style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #ff4d4f;flex-shrink:0;"
+            style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #d64545;flex-shrink:0;"
             onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100'">
           <div>
             <div style="font-size:15px;font-weight:700;">${escapeHtml(s.full_name)}</div>
-            <div style="font-size:12px;color:#ff4d4f;font-weight:600;">${escapeHtml(s.code)}</div>
-            <div style="font-size:12px;color:#888;">${escapeHtml(s.quartier || '')} · ${escapeHtml(s.ville || '')}</div>
-            <div style="font-size:11px;color:#aaa;">${s.account_type === 'vip_grossiste' ? '🏭 Importateur & Grossiste VIP' : '🛍️ Vendeur VIP'}</div>
+            <div style="font-size:12px;color:#d64545;font-weight:600;">${escapeHtml(s.code)}</div>
+            <div style="font-size:12px;color:#6b7785;">${escapeHtml(s.quartier || '')} · ${escapeHtml(s.ville || '')}</div>
+            <div style="font-size:11px;color:#a3adb8;">${s.account_type === 'vip_grossiste' ? '🏭 Importateur & Grossiste VIP' : '🛍️ Vendeur VIP'}</div>
           </div>
         </div>
         <button onclick="confirmDeleteVIPAccount('${s.id}', '${escapeHtml(s.full_name)}', '${s.account_type}')"
-          style="width:100%;background:#ff4d4f;color:white;border:none;padding:10px;
+          style="width:100%;background:#d64545;color:white;border:none;padding:10px;
                  border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;">
           🗑️ Supprimer ce compte
         </button>
       </div>
     `).join('');
   } catch(e) {
-    div.innerHTML = '<p style="text-align:center;padding:20px;color:#ff4d4f;">Erreur de recherche</p>';
+    div.innerHTML = '<p style="text-align:center;padding:20px;color:#d64545;">Erreur de recherche</p>';
   }
 }
 
@@ -5321,10 +5326,10 @@ async function submitVIPRegistration() {
       ✅ <strong>Compte VIP créé !</strong><br><br>
       👤 <strong>Nom :</strong> ${escapeHtml(fullName)}<br>
       📱 <strong>Code vendeur :</strong>
-        <span style="color:#722ed1;font-size:16px;font-weight:700;letter-spacing:2px;">${sellerCode}</span><br>
+        <span style="color:#6b4fbb;font-size:16px;font-weight:700;letter-spacing:2px;">${sellerCode}</span><br>
       🔒 <strong>PIN :</strong> ${pin}<br>
       🏷️ <strong>Type :</strong> ${_vipRegType === 'grossiste' ? 'Importateur & Grossiste VIP' : 'Vendeur VIP'}<br><br>
-      <span style="color:#ff4d4f;font-size:12px;">⚠️ Communiquez ces informations au client maintenant.</span>
+      <span style="color:#d64545;font-size:12px;">⚠️ Communiquez ces informations au client maintenant.</span>
     `;
     showToast(`Compte VIP ${sellerCode} créé ✓`, 'success');
 
@@ -5405,9 +5410,9 @@ function openLivreurDashboard() {
   const grilleBody    = document.getElementById('livreurGrilleBody');
   if (grille.length > 0) {
     grilleBody.innerHTML = grille.map((t, i) => `
-      <tr style="background:${i % 2 === 0 ? '#fff7e6' : '#ffffff'};">
-        <td style="padding:10px 8px;border-bottom:1px solid #ffe7ba;">${t.de} → ${t.a}</td>
-        <td style="padding:10px 8px;border-bottom:1px solid #ffe7ba;text-align:right;font-weight:600;">${t.prix} FCFA</td>
+      <tr style="background:${i % 2 === 0 ? '#fff6e6' : '#ffffff'};">
+        <td style="padding:10px 8px;border-bottom:1px solid #fbe3bf;">${t.de} → ${t.a}</td>
+        <td style="padding:10px 8px;border-bottom:1px solid #fbe3bf;text-align:right;font-weight:600;">${t.prix} FCFA</td>
       </tr>
     `).join('');
     grilleSection.style.display = 'block';
@@ -5607,13 +5612,13 @@ async function saveLivreurGrille() {
     lb.scrollTop = 0;
     _lightboxProduct = { productId: id, category: hint.category || (first && first.seller_category) || '', name: hint.name || (first && first.name) || '' };
     infoBox.style.display = 'block';
-    infoBox.innerHTML = '<p style="text-align:center;color:#aaa;font-size:12px;padding:10px 0;">Chargement…</p>';
+    infoBox.innerHTML = '<p style="text-align:center;color:#a3adb8;font-size:12px;padding:10px 0;">Chargement…</p>';
     panel.style.display = 'none';
     panel.innerHTML = '';
 
     const p = first || await _lbGetProduct(id);
     if (token !== _lbToken) return;
-    if (!p) { infoBox.innerHTML = '<p style="text-align:center;color:#aaa;font-size:13px;padding:10px 0;">Produit introuvable.</p>'; return; }
+    if (!p) { infoBox.innerHTML = '<p style="text-align:center;color:#a3adb8;font-size:13px;padding:10px 0;">Produit introuvable.</p>'; return; }
     if (!hint.src && p.image) img.src = p.image;
     _lightboxProduct = { productId: p.id, category: p.seller_category || '', name: p.name || '' };
 
@@ -5630,19 +5635,19 @@ async function saveLivreurGrille() {
       btn.innerHTML = isMultiServices ? '🔎 Voir les services similaires' : '🔎 Voir les produits similaires';
 
       infoBox.innerHTML = `
-        ${p.sellers ? `<div style="font-size:12px;color:#4dabff;font-weight:600;margin-bottom:4px;">${isMultiServices ? escapeHtml(p.sellers.full_name) : '🏪 Boutique ' + escapeHtml(p.sellers.full_name)}</div>` : ''}
+        ${p.sellers ? `<div style="font-size:12px;color:#4fb3e0;font-weight:600;margin-bottom:4px;">${isMultiServices ? escapeHtml(p.sellers.full_name) : '🏪 Boutique ' + escapeHtml(p.sellers.full_name)}</div>` : ''}
         <div style="display:flex;gap:10px;align-items:stretch;margin-bottom:6px;">
           <div style="flex:1;min-width:0;">
             <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
               <div style="font-size:15px;font-weight:700;color:#fff;">${escapeHtml(p.name)}</div>
-              <div style="font-size:${isPriceNegotiable(p.price) ? '15' : '19'}px;font-weight:700;color:#ff4d4f;white-space:nowrap;">${priceLabel(p.price)}</div>
+              <div style="font-size:${isPriceNegotiable(p.price) ? '15' : '19'}px;font-weight:700;color:#d64545;white-space:nowrap;">${priceLabel(p.price)}</div>
             </div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;">
-              ${p.taille  ? `<span style="background:#f5f7fb;border:1px solid #e8e8e8;color:#555;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;">📏 ${escapeHtml(p.taille)}</span>` : ''}
-              ${p.couleur ? `<span style="background:#f5f7fb;border:1px solid #e8e8e8;color:#555;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;">🎨 ${escapeHtml(p.couleur)}</span>` : ''}
-              ${p.matiere ? `<span style="background:#f5f7fb;border:1px solid #e8e8e8;color:#555;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;">🧵 ${escapeHtml(p.matiere)}</span>` : ''}
+              ${p.taille  ? `<span style="background:#f3f6f9;border:1px solid #e3e8ee;color:#44505c;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;">📏 ${escapeHtml(p.taille)}</span>` : ''}
+              ${p.couleur ? `<span style="background:#f3f6f9;border:1px solid #e3e8ee;color:#44505c;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;">🎨 ${escapeHtml(p.couleur)}</span>` : ''}
+              ${p.matiere ? `<span style="background:#f3f6f9;border:1px solid #e3e8ee;color:#44505c;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;">🧵 ${escapeHtml(p.matiere)}</span>` : ''}
               <button onclick="event.stopPropagation(); openReviewModal('${p.id}','${contactId}')"
-                style="background:none;border:1px solid #666;color:#4dabff;font-size:11px;font-weight:600;
+                style="background:none;border:1px solid #55616d;color:#4fb3e0;font-size:11px;font-weight:600;
                        padding:3px 10px;border-radius:20px;cursor:pointer;">
                 ✍️ Laisser un avis
               </button>
@@ -5655,19 +5660,19 @@ async function saveLivreurGrille() {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             </button>
             ${(!isMultiServices && !isPriceNegotiable(p.price)) ? `<button onclick="event.stopPropagation(); addToCartQuick(window._lbCurrentProduct, window._lbCurrentSeller)"
-              style="background:#1677FF;color:white;border:none;width:40px;height:40px;border-radius:50%;font-size:16px;cursor:pointer;position:relative;">
+              style="background:#0288c5;color:white;border:none;width:40px;height:40px;border-radius:50%;font-size:16px;cursor:pointer;position:relative;">
               🛒
-              <span id="lbCartBadge" style="display:none;position:absolute;top:-4px;right:-4px;background:#FFD700;color:black;width:18px;height:18px;border-radius:50%;font-size:10px;align-items:center;justify-content:center;font-weight:700;"></span>
+              <span id="lbCartBadge" style="display:none;position:absolute;top:-4px;right:-4px;background:#e8a317;color:black;width:18px;height:18px;border-radius:50%;font-size:10px;align-items:center;justify-content:center;font-weight:700;"></span>
             </button>` : ''}
-            ${seller && seller.phone ? `<a href="tel:+${formatWhatsApp(seller.phone)}" onclick="event.stopPropagation();" title="Appeler"
-              style="background:#1677FF;color:white;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;">
+            ${seller && contactPhoneOf(seller) ? `<a href="tel:+${formatWhatsApp(contactPhoneOf(seller))}" onclick="event.stopPropagation();" title="Appeler"
+              style="background:#0288c5;color:white;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.57.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.57 1 1 0 01-.25 1.01l-2.2 2.21z"/></svg>
             </a>` : ''}
           </div>
         </div>
-        ${p.description ? `<div style="font-size:13px;color:#ddd;margin-bottom:6px;">${escapeHtml(p.description)}</div>` : ''}
+        ${p.description ? `<div style="font-size:13px;color:#d5dce3;margin-bottom:6px;">${escapeHtml(p.description)}</div>` : ''}
         ${typeof renderQuantityTiers === 'function' ? renderQuantityTiers(p.price, p.qte_min, p.prix_min, p.qte_max, p.prix_max) : ''}
-        <div id="lightboxReviews-${p.id}" style="margin-bottom:0;font-size:12px;color:#ddd;">Chargement des avis...</div>
+        <div id="lightboxReviews-${p.id}" style="margin-bottom:0;font-size:12px;color:#d5dce3;">Chargement des avis...</div>
       `;
       infoBox.style.display = 'block';
       loadProductReviewsSummary(p.id, `lightboxReviews-${p.id}`);
@@ -5694,7 +5699,7 @@ async function saveLivreurGrille() {
   async function _lbLoadSimilar(p, token, isMulti) {
     const panel = _lbEl('lightboxSimilarPanel');
     panel.style.display = 'block';
-    panel.innerHTML = '<p style="text-align:center;color:#888;font-size:12px;">Chargement des produits similaires…</p>';
+    panel.innerHTML = '<p style="text-align:center;color:#6b7785;font-size:12px;">Chargement des produits similaires…</p>';
     try {
       const base = () => db.from(TABLES.PRODUCTS)
         .select('id, name, price, image, seller_id, seller_category, sellers!inner(is_blocked, is_active)')
@@ -5719,7 +5724,7 @@ async function saveLivreurGrille() {
       _lbRenderSimilar();
     } catch (e) {
       console.error('similar error:', e);
-      if (token === _lbToken) panel.innerHTML = '<p style="text-align:center;color:#888;font-size:12px;">Produits similaires indisponibles.</p>';
+      if (token === _lbToken) panel.innerHTML = '<p style="text-align:center;color:#6b7785;font-size:12px;">Produits similaires indisponibles.</p>';
     }
   }
 
@@ -5727,19 +5732,19 @@ async function saveLivreurGrille() {
     const panel = _lbEl('lightboxSimilarPanel');
     const st = _lbSimilar;
     const title = st.isMulti ? '🔎 Services similaires' : '🔎 Produits similaires';
-    if (!st.list.length) { panel.innerHTML = '<div style="font-size:13px;font-weight:700;color:#444;margin-bottom:4px;">' + title + '</div><p style="text-align:center;color:#888;font-size:12px;">Aucun produit similaire trouvé.</p>'; return; }
+    if (!st.list.length) { panel.innerHTML = '<div style="font-size:13px;font-weight:700;color:#3a4651;margin-bottom:4px;">' + title + '</div><p style="text-align:center;color:#6b7785;font-size:12px;">Aucun produit similaire trouvé.</p>'; return; }
     const fallback = 'https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=400';
     panel.innerHTML =
-      '<div style="font-size:13px;font-weight:700;color:#444;margin-bottom:8px;">' + title + '</div>' +
+      '<div style="font-size:13px;font-weight:700;color:#3a4651;margin-bottom:8px;">' + title + '</div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
       st.list.slice(0, st.shown).map(sp =>
-        '<div data-id="' + escapeHtml(String(sp.id)) + '" onclick="_lbOpenSimilar(this)" style="cursor:pointer;background:#f7f8fa;border-radius:10px;overflow:hidden;">' +
-          '<img src="' + escapeHtml(sp.image || '') + '" onerror="this.src=\'' + fallback + '\'" style="width:100%;height:130px;object-fit:contain;background:#f0f1f4;display:block;">' +
-          '<div style="padding:5px 7px 7px;"><div style="font-size:11.5px;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(sp.name || '') + '</div>' +
-          '<div style="font-size:11.5px;font-weight:700;color:#1677FF;">' + priceLabel(sp.price) + '</div></div></div>'
+        '<div data-id="' + escapeHtml(String(sp.id)) + '" onclick="_lbOpenSimilar(this)" style="cursor:pointer;background:#f5f7fa;border-radius:10px;overflow:hidden;">' +
+          '<img src="' + escapeHtml(sp.image || '') + '" onerror="this.src=\'' + fallback + '\'" style="width:100%;height:130px;object-fit:contain;background:#edf0f4;display:block;">' +
+          '<div style="padding:5px 7px 7px;"><div style="font-size:11.5px;color:#16222c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(sp.name || '') + '</div>' +
+          '<div style="font-size:11.5px;font-weight:700;color:#0288c5;">' + priceLabel(sp.price) + '</div></div></div>'
       ).join('') + '</div>' +
       (st.shown < st.list.length
-        ? '<div style="text-align:center;margin-top:10px;"><button onclick="_lbMoreSimilar()" style="background:#1677FF;color:#fff;border:none;padding:9px 24px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;">Voir plus</button></div>'
+        ? '<div style="text-align:center;margin-top:10px;"><button onclick="_lbMoreSimilar()" style="background:#0288c5;color:#fff;border:none;padding:9px 24px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;">Voir plus</button></div>'
         : '');
   }
 

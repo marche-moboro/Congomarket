@@ -81,7 +81,7 @@
     const el = document.getElementById('aiStatus');
     if (!el) return;
     if (!html) { el.style.display = 'none'; el.innerHTML = ''; return; }
-    const colors = { info: ['#f0f7ff', '#1677FF'], ok: ['#f6ffed', '#389e0d'], warn: ['#fffbe6', '#ad6800'] }[kind || 'info'];
+    const colors = { info: ['#eef7fc', '#0288c5'], ok: ['#edf8f1', '#23804a'], warn: ['#fffbe6', '#ad6800'] }[kind || 'info'];
     el.style.cssText = 'display:block;margin:8px 0;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:600;background:' + colors[0] + ';color:' + colors[1] + ';';
     el.innerHTML = html;
   }
@@ -105,7 +105,7 @@
     if (hidden.value && hidden.value !== S.aiCat) return false;   // le vendeur a déjà choisi : on n'écrase pas
     hidden.value = id;
     label.textContent = (fromAi ? '✨ ' : '') + c.label;
-    label.style.color = '#1a1a1a';
+    label.style.color = '#16222c';
     if (fromAi) S.aiCat = id;
     return true;
   }
@@ -199,8 +199,8 @@
     const tailles = hasTaille ? (data.tailles || []).slice(0, 4) : [];
     if (!cats.length && !names.length && !tailles.length) { box.style.display = 'none'; box.innerHTML = ''; return; }
     S.chipData = { cats, names, tailles };
-    const chip = 'display:inline-block;margin:3px 4px 3px 0;padding:7px 12px;border-radius:99px;border:1.5px solid #cfe3ff;background:#fff;color:#1677FF;font-size:12px;font-weight:600;cursor:pointer;';
-    let html = '<div style="font-size:12px;color:#888;margin-bottom:2px;">' + esc(title || 'Propositions :') + '</div>';
+    const chip = 'display:inline-block;margin:3px 4px 3px 0;padding:7px 12px;border-radius:99px;border:1.5px solid #cfe3ff;background:#fff;color:#0288c5;font-size:12px;font-weight:600;cursor:pointer;';
+    let html = '<div style="font-size:12px;color:#6b7785;margin-bottom:2px;">' + esc(title || 'Propositions :') + '</div>';
     names.forEach((n, i) => {
       const c = treeEntry(n.category_id);
       html += '<button type="button" style="' + chip + '" onclick="assistantPickName(' + i + ')">' + esc(n.name) + (c ? ' · ' + esc(c.label) : '') + '</button>';
@@ -357,7 +357,7 @@
       return '<button type="button" data-ai-cat="' + esc(c.id) + '" onclick="assistantOpenCategory(\'' + esc(c.id) + '\')" ' +
         'style="flex:0 0 auto;width:96px;border:none;background:none;cursor:pointer;text-align:center;padding:0;">' +
         '<img src="' + esc(c.photo) + '" onerror="this.style.visibility=\'hidden\'" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid #cfe3ff;">' +
-        '<div style="font-size:11px;font-weight:600;color:#333;margin-top:4px;line-height:1.2;">' + esc(label) + '</div></button>';
+        '<div style="font-size:11px;font-weight:600;color:#26313b;margin-top:4px;line-height:1.2;">' + esc(label) + '</div></button>';
     }).join('') + '</div>';
   }
 
@@ -365,7 +365,7 @@
   function noResultMessage() {
     const host = document.getElementById('searchResults');
     if (host && /cherche des produits proches/.test(host.textContent || '')) {
-      host.innerHTML = '<p style="text-align:center;padding:30px;color:#888;">Aucun résultat trouvé.<br>Essayez un autre mot-clé.</p>';
+      host.innerHTML = '<p style="text-align:center;padding:30px;color:#6b7785;">Aucun résultat trouvé.<br>Essayez un autre mot-clé.</p>';
     }
   }
 
@@ -377,7 +377,7 @@
     const cats = (res.categories || []).slice(0, 3);
     if (!products.length && !cats.length) { box.innerHTML = ''; noResultMessage(); return; }
 
-    let html = '<h3 style="padding:14px 0 8px;font-size:16px;color:#1677FF;">💡 L\'assistant vous propose</h3>';
+    let html = '<h3 style="padding:14px 0 8px;font-size:16px;color:#0288c5;">💡 L\'assistant vous propose</h3>';
     html += categoriesRowHtml(cats);
     box.innerHTML = html;
     if (products.length) {
@@ -426,18 +426,18 @@
     const css = document.createElement('style');
     css.textContent =
       '#aiFab{position:fixed;right:14px;bottom:88px;z-index:1500;width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;' +
-      'background:linear-gradient(135deg,#1677FF,#7c3aed);color:#fff;box-shadow:0 6px 18px rgba(22,119,255,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;padding:0;}' +
+      'background:linear-gradient(135deg,#0288c5,#7c3aed);color:#fff;box-shadow:0 6px 18px rgba(2,136,197,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;padding:0;}' +
       '#aiFab span{font-size:22px;line-height:1}#aiFab small{font-size:9px;font-weight:700;margin-top:1px}' +
       '#aiPanel{position:fixed;inset:0;z-index:2000;display:none;background:rgba(0,0,0,.45);}' +
       '#aiPanel.open{display:block}' +
-      '#aiSheet{position:absolute;left:0;right:0;bottom:0;max-height:92%;height:92%;background:#f5f7fb;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden;}' +
-      '#aiSheetHead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#fff;border-bottom:1px solid #eee;font-weight:700;font-size:16px;color:#1677FF;}' +
-      '#aiSheetHead button{border:none;background:#f0f0f0;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer;}' +
+      '#aiSheet{position:absolute;left:0;right:0;bottom:0;max-height:92%;height:92%;background:#f3f6f9;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden;}' +
+      '#aiSheetHead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#fff;border-bottom:1px solid #e8ecf0;font-weight:700;font-size:16px;color:#0288c5;}' +
+      '#aiSheetHead button{border:none;background:#edf0f4;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer;}' +
       '#aiSearchRow{display:flex;gap:8px;padding:12px 14px;background:#fff;}' +
       '#aiPanelInput{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1.5px solid #cfe3ff;font-size:15px;outline:none;}' +
-      '#aiPanelGo{border:none;background:#1677FF;color:#fff;font-weight:700;border-radius:12px;padding:0 16px;font-size:14px;cursor:pointer;}' +
+      '#aiPanelGo{border:none;background:#0288c5;color:#fff;font-weight:700;border-radius:12px;padding:0 16px;font-size:14px;cursor:pointer;}' +
       '#aiPanelBody{flex:1;overflow-y:auto;padding:12px 14px 30px;-webkit-overflow-scrolling:touch;}' +
-      '.aiEx{display:inline-block;margin:4px 6px 4px 0;padding:8px 14px;border-radius:99px;border:1.5px solid #cfe3ff;background:#fff;color:#1677FF;font-size:13px;font-weight:600;cursor:pointer;}';
+      '.aiEx{display:inline-block;margin:4px 6px 4px 0;padding:8px 14px;border-radius:99px;border:1.5px solid #cfe3ff;background:#fff;color:#0288c5;font-size:13px;font-weight:600;cursor:pointer;}';
     document.head.appendChild(css);
 
     const fab = document.createElement('button');
@@ -468,9 +468,9 @@
     const res = document.getElementById('aiPanelResults');
     if (!res) return;
     res.innerHTML =
-      '<div style="display:inline-block;max-width:85%;background:#fff;border:1.5px solid #cfe3ff;border-radius:16px 16px 16px 4px;padding:10px 14px;margin:6px 0 12px;font-size:14.5px;line-height:1.45;color:#222;box-shadow:0 1px 4px rgba(22,119,255,.08);">' +
-        '<b style="color:#1677FF;">✨ IA d\'assistance</b><br>Dites-moi ce que vous cherchez</div>' +
-      '<div style="font-size:12px;color:#888;margin-bottom:4px;">Essayez par exemple :</div>' +
+      '<div style="display:inline-block;max-width:85%;background:#fff;border:1.5px solid #cfe3ff;border-radius:16px 16px 16px 4px;padding:10px 14px;margin:6px 0 12px;font-size:14.5px;line-height:1.45;color:#16222c;box-shadow:0 1px 4px rgba(2,136,197,.08);">' +
+        '<b style="color:#0288c5;">✨ IA d\'assistance</b><br>Dites-moi ce que vous cherchez</div>' +
+      '<div style="font-size:12px;color:#6b7785;margin-bottom:4px;">Essayez par exemple :</div>' +
       EXAMPLES.map(x => '<button type="button" class="aiEx" data-q="' + esc(x) + '">' + esc(x) + '</button>').join('');
     res.querySelectorAll('.aiEx').forEach(b => { b.onclick = function () { const q = this.getAttribute('data-q'); document.getElementById('aiPanelInput').value = q; runPanelSearch(q); }; });
   }
@@ -499,12 +499,12 @@
     if (q.length < 2) { showPanelHome(); return; }
     const mine = ++_panelBusy;
     _curQ = q;
-    res.innerHTML = '<p style="text-align:center;color:#888;padding:30px 0;">✨ Recherche en cours…</p>';
+    res.innerHTML = '<p style="text-align:center;color:#6b7785;padding:30px 0;">✨ Recherche en cours…</p>';
     assistantLog({ k: 'search', q });
     const data = await callAssistant('search', { q, device_id: deviceId() }, { timeout: 12000 });
     if (mine !== _panelBusy) return;
     if (!data || !data.ok) {
-      res.innerHTML = '<p style="text-align:center;color:#888;padding:30px 0;">' +
+      res.innerHTML = '<p style="text-align:center;color:#6b7785;padding:30px 0;">' +
         (data && data.error === 'limite' ? 'Vous avez beaucoup utilisé l\'assistant aujourd\'hui. Réessayez demain, ou utilisez la barre de recherche.'
           : 'L\'assistant est momentanément indisponible. Utilisez la barre de recherche en haut de la page.') + '</p>';
       return;
@@ -512,10 +512,10 @@
     const products = data.products || [];
     const cats = (data.categories || []).slice(0, 3);
     if (!products.length) {
-      res.innerHTML = '<p style="text-align:center;color:#555;padding:30px 10px;">Je n\'ai rien trouvé pour « ' + esc(q) + ' ».<br>Essayez un autre mot, ou un mot plus simple.</p>';
+      res.innerHTML = '<p style="text-align:center;color:#44505c;padding:30px 10px;">Je n\'ai rien trouvé pour « ' + esc(q) + ' ».<br>Essayez un autre mot, ou un mot plus simple.</p>';
       return;
     }
-    let html = '<h3 style="padding:4px 0 8px;font-size:15px;color:#1677FF;">' + products.length + ' produit' + (products.length > 1 ? 's' : '') + ' pour « ' + esc(q) + ' »</h3>';
+    let html = '<h3 style="padding:4px 0 8px;font-size:15px;color:#0288c5;">' + products.length + ' produit' + (products.length > 1 ? 's' : '') + ' pour « ' + esc(q) + ' »</h3>';
     html += categoriesRowHtml(cats);
     res.innerHTML = html;
     const wrap = document.createElement('div');

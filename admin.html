@@ -5,59 +5,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="icons.js"></script>
   <title>Admin — Marché Moboro</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
-    body { background:#f0f2f5; min-height:100vh; }
+    body { background:#f3f6f9; min-height:100vh; }
     .login-page { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; padding:20px; }
     .login-card { background:white; padding:30px 24px; border-radius:24px; width:100%; max-width:380px; box-shadow:0 8px 30px rgba(0,0,0,.12); }
     .login-logo { text-align:center; margin-bottom:20px; }
-    .login-logo h1 { font-size:22px; font-weight:700; color:#1677FF; margin-top:8px; }
-    .login-logo p { font-size:13px; color:#888; }
+    .login-logo h1 { font-size:22px; font-weight:700; color:#0288c5; margin-top:8px; }
+    .login-logo p { font-size:13px; color:#6b7785; }
     .admin-page { display:none; }
-    .admin-header { background:linear-gradient(135deg,#1677FF,#0d5bd1); color:white; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; box-shadow:0 4px 12px rgba(0,0,0,.15); }
+    .admin-header { background:linear-gradient(135deg,#0288c5,#016a9b); color:white; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; box-shadow:0 4px 12px rgba(0,0,0,.15); }
     .admin-header h1 { font-size:18px; font-weight:700; }
     .logout-btn { background:rgba(255,255,255,.2); border:none; color:white; padding:8px 14px; border-radius:10px; cursor:pointer; font-size:13px; font-weight:600; }
 .admin-nav { display:none; }
 .nav-tab { display:none; }
-.nav-tab.active { background:#1677FF; color:white; border-color:#1677FF; }
-    .back-btn { background:none; border:none; color:#1677FF; font-size:15px; font-weight:700; cursor:pointer; padding:0 0 14px; display:flex; align-items:center; gap:6px; }
+.nav-tab.active { background:#0288c5; color:white; border-color:#0288c5; }
+    .back-btn { background:none; border:none; color:#0288c5; font-size:15px; font-weight:700; cursor:pointer; padding:0 0 14px; display:flex; align-items:center; gap:6px; }
     .admin-content { padding:16px; }
     .tab-panel { display:none; }
     .tab-panel.active { display:block; }
     .stat-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:16px; }
     .stat-card { background:white; padding:16px; border-radius:16px; text-align:center; box-shadow:0 3px 10px rgba(0,0,0,.07); }
-    .stat-number { font-size:28px; font-weight:700; color:#1677FF; }
-    .stat-label { font-size:12px; color:#888; margin-top:3px; }
+    .stat-number { font-size:28px; font-weight:700; color:#0288c5; }
+    .stat-label { font-size:12px; color:#6b7785; margin-top:3px; }
     .form-card { background:white; padding:16px; border-radius:16px; box-shadow:0 3px 10px rgba(0,0,0,.07); margin-bottom:14px; }
     .form-card h2 { font-size:17px; font-weight:700; margin-bottom:12px; }
-    input, select, textarea { width:100%; padding:12px; border:1.5px solid #e8e8e8; border-radius:12px; font-size:14px; outline:none; margin-bottom:10px; font-family:Poppins,sans-serif; }
-    input:focus, select:focus { border-color:#1677FF; }
-    .btn-primary { width:100%; background:#1677FF; color:white; border:none; padding:14px; border-radius:14px; font-size:15px; font-weight:700; cursor:pointer; }
-    .btn-danger { width:100%; background:#ff4d4f; color:white; border:none; padding:14px; border-radius:14px; font-size:15px; font-weight:700; cursor:pointer; margin-top:8px; }
-    .btn-success { width:100%; background:#52c41a; color:white; border:none; padding:14px; border-radius:14px; font-size:15px; font-weight:700; cursor:pointer; margin-top:8px; }
+    input, select, textarea { width:100%; padding:12px; border:1.5px solid #e3e8ee; border-radius:12px; font-size:14px; outline:none; margin-bottom:10px; font-family:Poppins,sans-serif; }
+    input:focus, select:focus { border-color:#0288c5; }
+    .btn-primary { width:100%; background:#0288c5; color:white; border:none; padding:14px; border-radius:14px; font-size:15px; font-weight:700; cursor:pointer; }
+    .btn-danger { width:100%; background:#d64545; color:white; border:none; padding:14px; border-radius:14px; font-size:15px; font-weight:700; cursor:pointer; margin-top:8px; }
+    .btn-success { width:100%; background:#2e9e5b; color:white; border:none; padding:14px; border-radius:14px; font-size:15px; font-weight:700; cursor:pointer; margin-top:8px; }
     .table-wrap { overflow-x:auto; }
     table { width:100%; border-collapse:collapse; font-size:13px; background:white; border-radius:14px; overflow:hidden; box-shadow:0 3px 10px rgba(0,0,0,.07); }
-    th { background:#f5f7fb; padding:10px 8px; text-align:left; color:#888; font-size:12px; }
-    td { padding:10px 8px; border-bottom:1px solid #f0f0f0; }
-    .badge-green { background:#f6ffed; color:#52c41a; padding:3px 8px; border-radius:8px; font-size:11px; font-weight:700; }
-    .badge-red { background:#fff0f0; color:#ff4d4f; padding:3px 8px; border-radius:8px; font-size:11px; font-weight:700; }
-    .badge-yellow { background:#fffbe6; color:#faad14; padding:3px 8px; border-radius:8px; font-size:11px; font-weight:700; }
+    th { background:#f3f6f9; padding:10px 8px; text-align:left; color:#6b7785; font-size:12px; }
+    td { padding:10px 8px; border-bottom:1px solid #edf0f4; }
+    .badge-green { background:#edf8f1; color:#2e9e5b; padding:3px 8px; border-radius:8px; font-size:11px; font-weight:700; }
+    .badge-red { background:#fdf0f0; color:#d64545; padding:3px 8px; border-radius:8px; font-size:11px; font-weight:700; }
+    .badge-yellow { background:#fffbe6; color:#f2a900; padding:3px 8px; border-radius:8px; font-size:11px; font-weight:700; }
     .action-btn { border:none; padding:5px 10px; border-radius:8px; font-size:11px; cursor:pointer; font-weight:600; }
-    .block-btn { background:#fff0f0; color:#ff4d4f; }
-    .unblock-btn { background:#f6ffed; color:#52c41a; }
-    .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#1a1a1a; color:white; padding:12px 20px; border-radius:12px; font-size:14px; opacity:0; transition:.3s; z-index:9999; pointer-events:none; }
+    .block-btn { background:#fdf0f0; color:#d64545; }
+    .unblock-btn { background:#edf8f1; color:#2e9e5b; }
+    .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#16222c; color:white; padding:12px 20px; border-radius:12px; font-size:14px; opacity:0; transition:.3s; z-index:9999; pointer-events:none; }
     .toast.show { opacity:1; }
-    .toast.success { background:#52c41a; }
-    .toast.error { background:#ff4d4f; }
+    .toast.success { background:#2e9e5b; }
+    .toast.error { background:#d64545; }
     .log-item { background:white; padding:12px; border-radius:12px; margin-bottom:8px; box-shadow:0 2px 8px rgba(0,0,0,.06); font-size:13px; line-height:1.6; }
-    .log-time { font-size:11px; color:#888; margin-top:4px; }
+    .log-time { font-size:11px; color:#6b7785; margin-top:4px; }
     .position-item { display:flex; align-items:center; gap:10px; padding:10px; background:white; border-radius:12px; margin-bottom:8px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
-    .pos-number { font-weight:700; color:#1677FF; width:30px; }
+    .pos-number { font-weight:700; color:#0288c5; width:30px; }
     .pos-name { flex:1; font-size:14px; }
     .pos-controls { display:flex; gap:5px; }
-    .pos-controls button { background:#f0f0f0; border:none; padding:5px 10px; border-radius:8px; cursor:pointer; font-size:12px; }
+    .pos-controls button { background:#edf0f4; border:none; padding:5px 10px; border-radius:8px; cursor:pointer; font-size:12px; }
   </style>
 </head>
 <body>
@@ -73,7 +74,7 @@
     <input type="text" id="adminCode" placeholder="Code administrateur">
     <input type="password" id="adminPassword" placeholder="Code PIN" maxlength="12">
     <button class="btn-primary" onclick="adminLogin()">🔐 Se connecter</button>
-    <p id="loginError" style="color:#ff4d4f;font-size:13px;margin-top:8px;text-align:center;display:none;"></p>
+    <p id="loginError" style="color:#d64545;font-size:13px;margin-top:8px;text-align:center;display:none;"></p>
   </div>
 </div>
 
@@ -115,21 +116,22 @@
 
   <!-- GRILLE BOUTONS NAVIGATION -->
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;">
-    <div onclick="switchTab('sellers')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#555;">👥<br>Vendeurs</div>
-    <div onclick="switchTab('positions')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#555;">📋<br>Positions</div>
-    <div onclick="switchTab('vip')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#555;">👑<br>VIP</div>
-    <div onclick="switchTab('livreurs')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#555;">🚚<br>Livreurs</div>
-    <div onclick="switchTab('badges')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#555;">🏅<br>Badges</div>
-    <div onclick="switchTab('actions')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#555;">⚙️<br>Actions</div>
-    <div onclick="switchTab('banner')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#555;">🖼️<br>Banner</div>
-<div onclick="switchTab('fournisseurs');loadFournisseurs()" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#555;">⭐<br>Multi-Services</div>
-    <div onclick="switchTab('logs')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#555;">📝<br>Logs</div>
-<div onclick="switchTab('paiements');loadSubscriptionToggle();loadPaiementsDashboard()" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#555;">💳<br>Paiements</div>
- <div onclick="switchTab('notifications')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#555;">🔔<br>Notifications</div>
-    <div onclick="switchTab('inscriptions');loadInscriptionToggles()" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#555;">🔒<br>Inscriptions</div>
-    <div onclick="switchTab('allproducts');loadAllProducts()" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#555;">🗂️<br>Tout Produits</div>
-    <div onclick="switchTab('promo');loadPromoTab()" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#555;">📢<br>Promos</div>
-    <div onclick="switchTab('assistant');loadAssistantAdmin()" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#555;">🤖<br>Assistant</div>
+    <div onclick="switchTab('sellers')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#44505c;">👥<br>Vendeurs</div>
+    <div onclick="switchTab('positions')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#44505c;">📋<br>Positions</div>
+    <div onclick="switchTab('vip')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#44505c;">👑<br>VIP</div>
+    <div onclick="switchTab('livreurs')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#44505c;">🚚<br>Livreurs</div>
+    <div onclick="switchTab('badges')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#44505c;">🏅<br>Badges</div>
+    <div onclick="switchTab('actions')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#44505c;">⚙️<br>Actions</div>
+    <div onclick="switchTab('banner')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#44505c;">🖼️<br>Banner</div>
+<div onclick="switchTab('fournisseurs');loadFournisseurs()" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#44505c;">⭐<br>Multi-Services</div>
+    <div onclick="switchTab('logs')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#44505c;">📝<br>Logs</div>
+<div onclick="switchTab('paiements');loadSubscriptionToggle();loadPaiementsDashboard()" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#44505c;">💳<br>Paiements</div>
+ <div onclick="switchTab('notifications')" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#44505c;">🔔<br>Notifications</div>
+    <div onclick="switchTab('inscriptions');loadInscriptionToggles()" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#44505c;">🔒<br>Inscriptions</div>
+    <div onclick="switchTab('allproducts');loadAllProducts()" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#44505c;">🗂️<br>Tout Produits</div>
+    <div onclick="switchTab('import');loadImportTab()" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#44505c;">🌍<br>Importer</div>
+    <div onclick="switchTab('promo');loadPromoTab()" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#44505c;">📢<br>Promos</div>
+    <div onclick="switchTab('assistant');loadAssistantAdmin()" style="background:white;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.07);font-size:12px;font-weight:600;color:#44505c;">🤖<br>Assistant</div>
   </div>
 
   <div class="form-card" style="margin-bottom:12px;">
@@ -140,7 +142,6 @@
       <div class="stat-card"><div class="stat-number" id="sNotifMembers">…</div><div class="stat-label">Vendeurs / Taxis</div></div>
       <div class="stat-card"><div class="stat-number" id="sNotifVisitors">…</div><div class="stat-label">Simples visiteurs</div></div>
     </div>
-    <div id="sNotifErr" style="font-size:11px;color:#ff4d4f;margin-top:6px;"></div>
   </div>
 
   <div class="form-card" style="margin-bottom:12px;">
@@ -159,48 +160,48 @@
       <div class="stat-card"><div class="stat-number" id="sCountGrossiste">0</div><div class="stat-label">🏭 Grossiste & Importateur</div></div>
       <div class="stat-card"><div class="stat-number" id="sCountMultiServices">0</div><div class="stat-label">⭐ Multi-Services</div></div>
     </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:8px 12px;background:#f0f2f5;border-radius:10px;">
-      <span style="font-size:13px;color:#555;font-weight:600;">Inscrits aujourd'hui</span>
-      <span style="font-size:18px;font-weight:700;color:#1677FF;" id="sTodaySellers">0</span>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:8px 12px;background:#f3f6f9;border-radius:10px;">
+      <span style="font-size:13px;color:#44505c;font-weight:600;">Inscrits aujourd'hui</span>
+      <span style="font-size:18px;font-weight:700;color:#0288c5;" id="sTodaySellers">0</span>
     </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:8px 12px;background:#e6f7ff;border-radius:10px;">
-  <span style="font-size:13px;color:#555;font-weight:600;">👥 Utilisateurs total</span>
-  <span style="font-size:18px;font-weight:700;color:#1677FF;" id="sTotalUsers">0</span>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:8px 12px;background:#e8f5fb;border-radius:10px;">
+  <span style="font-size:13px;color:#44505c;font-weight:600;">👥 Utilisateurs total</span>
+  <span style="font-size:18px;font-weight:700;color:#0288c5;" id="sTotalUsers">0</span>
   </div>
 </div>
 
   <div class="form-card" style="margin-bottom:12px;">
-    <h2 style="font-size:15px;margin-bottom:4px;">⚡ Utilisateurs actifs <span style="font-size:11px;font-weight:400;color:#888;">(publication aujourd'hui)</span></h2>
+    <h2 style="font-size:15px;margin-bottom:4px;">⚡ Utilisateurs actifs <span style="font-size:11px;font-weight:400;color:#6b7785;">(publication aujourd'hui)</span></h2>
     <div class="stat-grid" style="margin-top:10px;">
       <div class="stat-card"><div class="stat-number" id="sActiveVendeur">0</div><div class="stat-label">🛍️ Boutique & Vendeur</div></div>
       <div class="stat-card"><div class="stat-number" id="sActiveGrossiste">0</div><div class="stat-label">🏭 Grossiste & Importateur</div></div>
       <div class="stat-card"><div class="stat-number" id="sActiveMultiServices">0</div><div class="stat-label">⭐ Multi-Services</div></div>
     </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:8px 12px;background:#f0f2f5;border-radius:10px;">
-      <span style="font-size:13px;color:#555;font-weight:600;">Total actifs</span>
-      <span style="font-size:18px;font-weight:700;color:#52c41a;" id="sActiveTotal">0</span>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:8px 12px;background:#f3f6f9;border-radius:10px;">
+      <span style="font-size:13px;color:#44505c;font-weight:600;">Total actifs</span>
+      <span style="font-size:18px;font-weight:700;color:#2e9e5b;" id="sActiveTotal">0</span>
     </div>
   </div>
 
   <div class="form-card" style="margin-bottom:12px;">
     <h2 style="font-size:15px;margin-bottom:4px;">📲 Contacts WhatsApp</h2>
-    <p style="font-size:11px;color:#888;margin-bottom:10px;">Aujourd'hui</p>
+    <p style="font-size:11px;color:#6b7785;margin-bottom:10px;">Aujourd'hui</p>
     <div class="stat-grid">
       <div class="stat-card"><div class="stat-number" id="sClickLivreurToday">0</div><div class="stat-label">🛵 Taxis</div></div>
    <div class="stat-card"><div class="stat-number" id="sClickVendeurToday">0</div><div class="stat-label">🛍️ Boutique & Vendeur</div></div>
   <div class="stat-card"><div class="stat-number" id="sClickGrossisteToday">0</div><div class="stat-label">🏭 Grossiste & Importateur</div></div>
       <div class="stat-card"><div class="stat-number" id="sClickMultiServicesToday">0</div><div class="stat-label">⭐ Multi-Services</div></div>
     </div>
-    <p style="font-size:11px;color:#888;margin:10px 0 6px;">Total</p>
+    <p style="font-size:11px;color:#6b7785;margin:10px 0 6px;">Total</p>
     <div class="stat-grid">
       <div class="stat-card"><div class="stat-number" id="sClickLivreurTotal">0</div><div class="stat-label">🛵 Taxis</div></div>
    <div class="stat-card"><div class="stat-number" id="sClickVendeurTotal">0</div><div class="stat-label">🛍️ Boutique & Vendeur</div></div>
   <div class="stat-card"><div class="stat-number" id="sClickGrossisteTotal">0</div><div class="stat-label">🏭 Grossiste & Importateur</div></div>
       <div class="stat-card"><div class="stat-number" id="sClickMultiServicesTotal">0</div><div class="stat-label">⭐ Multi-Services</div></div>
     </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:8px 12px;background:#f0f2f5;border-radius:10px;">
-      <span style="font-size:13px;color:#555;font-weight:600;">Total contacts</span>
-      <span style="font-size:18px;font-weight:700;color:#1677FF;" id="sClickTotal">0</span>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:8px 12px;background:#f3f6f9;border-radius:10px;">
+      <span style="font-size:13px;color:#44505c;font-weight:600;">Total contacts</span>
+      <span style="font-size:18px;font-weight:700;color:#0288c5;" id="sClickTotal">0</span>
     </div>
   </div>
 
@@ -239,7 +240,7 @@
           <option value="section_service">⭐ Service</option>
           <option value="fournisseur_export">🌍 Fournisseurs Export</option>
         </select>
-        <p style="font-size:12px;color:#888;margin-top:8px;">
+        <p style="font-size:12px;color:#6b7785;margin-top:8px;">
           Pour Boutiques &amp; Vendeurs / Grossiste / Service : classement automatique par nombre
           de publications actives, sauf position manuelle définie ci-dessous (elle prime toujours).
         </p>
@@ -279,7 +280,7 @@
 
       <div class="form-card">
         <h2>🧹 Nettoyage manuel</h2>
-        <p style="font-size:13px;color:#888;margin-bottom:10px;">
+        <p style="font-size:13px;color:#6b7785;margin-bottom:10px;">
           Supprime produits/promos inactifs depuis +60 jours,
           visites et logs depuis +90 jours
         </p>
@@ -289,7 +290,7 @@
       </div>
 <div class="form-card">
         <h2>🔑 Réinitialiser PIN</h2>
-        <p style="font-size:13px;color:#888;margin-bottom:10px;">
+        <p style="font-size:13px;color:#6b7785;margin-bottom:10px;">
           Recherchez par code, nom ou numéro — le PIN devient <strong>0000</strong>
         </p>
         <input type="text" id="resetPinSearch" placeholder="Code, nom ou numéro de téléphone" onkeyup="searchResetPin()">
@@ -304,7 +305,7 @@
   <button class="back-btn" onclick="switchTab('stats')">← Retour</button>
       <div class="form-card">
         <h2>🖼️ Panneau Publicitaire</h2>
-        <p style="font-size:13px;color:#888;margin-bottom:12px;">Modifiez les photos des 10 positions du banner</p>
+        <p style="font-size:13px;color:#6b7785;margin-bottom:12px;">Modifiez les photos des 10 positions du banner</p>
         <div id="bannerSlidesList"></div>
         <button class="btn-success" onclick="loadBannerSlides()" style="width:100%;margin-top:4px;">🔄 Charger les slides actuels</button>
       </div>
@@ -324,7 +325,7 @@
         <input type="text" id="vipFullName" placeholder="Nom complet *">
         <div style="display:flex;gap:8px;margin-bottom:10px;">
 <select id="vipCountryCode"
- style="width:145px;padding:13px 10px;border-radius:12px;border:1.5px solid #e8e8e8;font-size:13px;outline:none;background:#fafafa;">
+ style="width:145px;padding:13px 10px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:13px;outline:none;background:#f8fafc;">
     <optgroup label="🌍 Afrique Centrale">
       <option value="242" selected>🇨🇬 +242 Congo</option>
       <option value="243">🇨🇩 +243 RD Congo</option>
@@ -439,11 +440,11 @@
       <option value="64">🇳🇿 +64 Nouvelle-Zélande</option>
     </optgroup>
   </select>
-<input type="tel" id="indepPhone" placeholder="Numéro complet avec le 0 *" style="flex:1;padding:13px 14px;border-radius:12px;border:1.5px solid #e8e8e8;font-size:14px;outline:none;background:#fafafa;">
+<input type="tel" id="indepPhone" placeholder="Numéro complet avec le 0 *" style="flex:1;padding:13px 14px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:14px;outline:none;background:#f8fafc;">
 </div>
         <input type="text" id="vipQuartier" placeholder="Quartier *">
         <input type="text" id="vipAddress" placeholder="Adresse *">
-        <select id="vipVille" style="width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #e8e8e8;margin-bottom:10px;font-size:14px;outline:none;background:#fafafa;">
+        <select id="vipVille" style="width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #e3e8ee;margin-bottom:10px;font-size:14px;outline:none;background:#f8fafc;">
         <option value="">Choisir la ville *</option>
         <option value="Brazzaville">Brazzaville</option>
         <option value="Pointe-Noire">Pointe-Noire</option>
@@ -509,9 +510,9 @@
         <textarea id="vipDescription" placeholder="Description de l'activité *" style="min-height:80px;"></textarea>
 <!-- ===== PARTIE 03 | Lignes 301-400 | admin.html ===== -->
         <input type="password" id="vipPin" placeholder="PIN du compte (4-6 chiffres) *" maxlength="6">
-        <p style="font-size:12px;color:#888;margin-bottom:10px;">⚠️ Notez le code vendeur généré et le PIN — vous devez les communiquer au client.</p>
-        <button class="btn-primary" style="background:#722ed1;" onclick="adminCreateVIP()">👑 Créer le compte VIP</button>
-        <div id="vipCreateResult" style="display:none;margin-top:12px;background:#f9f0ff;border:1px solid #d3adf7;padding:14px;border-radius:12px;font-size:14px;line-height:1.8;"></div>
+        <p style="font-size:12px;color:#6b7785;margin-bottom:10px;">⚠️ Notez le code vendeur généré et le PIN — vous devez les communiquer au client.</p>
+        <button class="btn-primary" style="background:#6b4fbb;" onclick="adminCreateVIP()">👑 Créer le compte VIP</button>
+        <div id="vipCreateResult" style="display:none;margin-top:12px;background:#f4f0fb;border:1px solid #cbbcec;padding:14px;border-radius:12px;font-size:14px;line-height:1.8;"></div>
       </div>
 
       <!-- Liste comptes VIP -->
@@ -527,9 +528,9 @@
   <input type="text" id="mgrName" placeholder="Nom complet *">
   <input type="text" id="mgrCode" placeholder="Code gestionnaire (ex: MGR001) *" style="text-transform:uppercase;">
   <input type="password" id="mgrPin" placeholder="PIN (4-6 chiffres) *" maxlength="6">
-  <p style="font-size:12px;color:#888;margin-bottom:10px;">⚠️ Communiquez le code et le PIN au gestionnaire après création.</p>
-  <button class="btn-primary" style="background:#722ed1;" onclick="adminCreateVIPManager()">🔑 Créer le gestionnaire</button>
-  <div id="mgrCreateResult" style="display:none;margin-top:12px;background:#f9f0ff;border:1px solid #d3adf7;padding:14px;border-radius:12px;font-size:14px;line-height:1.8;"></div>
+  <p style="font-size:12px;color:#6b7785;margin-bottom:10px;">⚠️ Communiquez le code et le PIN au gestionnaire après création.</p>
+  <button class="btn-primary" style="background:#6b4fbb;" onclick="adminCreateVIPManager()">🔑 Créer le gestionnaire</button>
+  <div id="mgrCreateResult" style="display:none;margin-top:12px;background:#f4f0fb;border:1px solid #cbbcec;padding:14px;border-radius:12px;font-size:14px;line-height:1.8;"></div>
 </div>
 
 <!-- Liste gestionnaires VIP -->
@@ -558,13 +559,13 @@
   <button class="back-btn" onclick="switchTab('stats')">← Retour</button>
       <div class="form-card">
         <h2>🏅 Gestion des badges</h2>
-        <p style="font-size:13px;color:#888;margin-bottom:14px;">
+        <p style="font-size:13px;color:#6b7785;margin-bottom:14px;">
           Attribuez ou retirez les badges manuellement.<br>
           🥈 Argent = 7 étoiles &nbsp;|&nbsp; 🥉 Bronze = 20 étoiles &nbsp;|&nbsp; 🥇 Or = 50 étoiles
         </p>
         <button class="btn-primary" onclick="loadSellersForBadge()">🔄 Charger tous les comptes</button>
-        <button class="btn-primary" style="background:#08979c;margin-top:8px;" onclick="recalculateReliableBadges()">✅ Recalculer "Vendeur fiable"</button>
-        <p style="font-size:11px;color:#aaa;margin-top:4px;">Critères : au moins 5 commandes ET 80% livrées.</p>
+        <button class="btn-primary" style="background:#0b7c86;margin-top:8px;" onclick="recalculateReliableBadges()">✅ Recalculer "Vendeur fiable"</button>
+        <p style="font-size:11px;color:#a3adb8;margin-top:4px;">Critères : au moins 5 commandes ET 80% livrées.</p>
         <input type="text" id="badgeSearchInput" placeholder="🔍 Rechercher par nom ou code..."
           oninput="filterBadgeList(this.value)"
           style="margin-top:10px;display:none;width:100%;box-sizing:border-box;">
@@ -604,9 +605,9 @@
         <h2>🔔 Envoyer une notification</h2>
 
         <textarea id="notifMessage" placeholder="Message à afficher dans les comptes..." rows="4"
-          style="width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;margin-bottom:12px;"></textarea>
+          style="width:100%;padding:10px;border-radius:10px;border:1px solid #d5dce3;margin-bottom:12px;"></textarea>
 
-        <label style="font-size:13px;font-weight:700;color:#333;display:block;margin-bottom:8px;">📂 Destinataires</label>
+        <label style="font-size:13px;font-weight:700;color:#26313b;display:block;margin-bottom:8px;">📂 Destinataires</label>
         <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
           <label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;cursor:pointer;">
             <input type="checkbox" id="notifGroupAll" onchange="toggleNotifAllGroups()"> 🌍 Tous les groupes
@@ -625,14 +626,14 @@
           </label>
         </div>
 
-        <label style="font-size:13px;font-weight:700;color:#333;display:block;margin-bottom:6px;">🔍 Ou envoyer à un compte précis (code)</label>
+        <label style="font-size:13px;font-weight:700;color:#26313b;display:block;margin-bottom:6px;">🔍 Ou envoyer à un compte précis (code)</label>
         <input type="text" id="notifCodeSearch" placeholder="Rechercher un code (ex: MBR0001A, MBRL0001R)..."
-          style="width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;margin-bottom:8px;text-transform:uppercase;"
+          style="width:100%;padding:10px;border-radius:10px;border:1px solid #d5dce3;margin-bottom:8px;text-transform:uppercase;"
           oninput="searchNotifRecipient(this.value)">
         <div id="notifCodeResults" style="margin-bottom:8px;"></div>
-        <div id="notifSelectedRecipient" style="display:none;background:#f0f7ff;border:1px solid #d6e8ff;border-radius:10px;padding:10px;margin-bottom:12px;font-size:13px;">
+        <div id="notifSelectedRecipient" style="display:none;background:#eef7fc;border:1px solid #d3ecf8;border-radius:10px;padding:10px;margin-bottom:12px;font-size:13px;">
           <span id="notifSelectedRecipientText"></span>
-          <button onclick="clearNotifRecipient()" style="float:right;background:none;border:none;color:#ff4d4f;font-weight:700;cursor:pointer;">✕</button>
+          <button onclick="clearNotifRecipient()" style="float:right;background:none;border:none;color:#d64545;font-weight:700;cursor:pointer;">✕</button>
         </div>
 
         <button class="btn-primary" onclick="sendAdminNotification()" style="width:100%;">📤 Envoyer la notification</button>
@@ -651,7 +652,7 @@
 
       <div class="form-card" style="margin-bottom:14px;">
         <h2>⚙️ Système d'abonnement</h2>
-        <p style="font-size:13px;color:#888;margin-bottom:12px;">Activez pour bloquer automatiquement les comptes expirés, filtrer le catalogue et afficher les alertes J-7.</p>
+        <p style="font-size:13px;color:#6b7785;margin-bottom:12px;">Activez pour bloquer automatiquement les comptes expirés, filtrer le catalogue et afficher les alertes J-7.</p>
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
           <div style="font-size:14px;">Statut : <span id="subscriptionToggleStatus" style="font-weight:700;">—</span></div>
           <button id="subscriptionToggleBtn" onclick="toggleSubscriptionSystem()" style="color:white;border:none;padding:11px 22px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;">Chargement...</button>
@@ -661,18 +662,18 @@
       <div class="form-card" style="margin-bottom:14px;">
         <h2>💳 Enregistrer un paiement</h2>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
-          <button onclick="openPaiementModal('livreur')" style="background:#f0f7ff;border:1.5px solid #1677FF;border-radius:14px;padding:14px 8px;font-size:12px;font-weight:700;color:#1677FF;cursor:pointer;">🛵 Taxi<br><span style="font-size:10px;font-weight:400;color:#888;">1 000 · 2 700 · 10 000</span></button>
-          <button onclick="openPaiementModal('vendeur')" style="background:#f0f7ff;border:1.5px solid #1677FF;border-radius:14px;padding:14px 8px;font-size:12px;font-weight:700;color:#1677FF;cursor:pointer;">🛍️ Boutique & Vendeur<br><span style="font-size:10px;font-weight:400;color:#888;">1 500 · 4 000 · 15 000</span></button>
-          <button onclick="openPaiementModal('grossiste')" style="background:#fff7e6;border:1.5px solid #faad14;border-radius:14px;padding:14px 8px;font-size:12px;font-weight:700;color:#d48806;cursor:pointer;">🏭 Grossiste & Importateur<br><span style="font-size:10px;font-weight:400;color:#888;">5 000 · 13 500 · 50 000</span></button>
-          <button onclick="openPaiementModal('multi_services')" style="background:#fff0f6;border:1.5px solid #eb2f96;border-radius:14px;padding:14px 8px;font-size:12px;font-weight:700;color:#c41d7f;cursor:pointer;">⭐ Multi-Services & Commerce<br><span style="font-size:10px;font-weight:400;color:#888;">3 000 · 8 000 · 30 000</span></button>
+          <button onclick="openPaiementModal('livreur')" style="background:#eef7fc;border:1.5px solid #0288c5;border-radius:14px;padding:14px 8px;font-size:12px;font-weight:700;color:#0288c5;cursor:pointer;">🛵 Taxi<br><span style="font-size:10px;font-weight:400;color:#6b7785;">1 000 · 2 700 · 10 000</span></button>
+          <button onclick="openPaiementModal('vendeur')" style="background:#eef7fc;border:1.5px solid #0288c5;border-radius:14px;padding:14px 8px;font-size:12px;font-weight:700;color:#0288c5;cursor:pointer;">🛍️ Boutique & Vendeur<br><span style="font-size:10px;font-weight:400;color:#6b7785;">1 500 · 4 000 · 15 000</span></button>
+          <button onclick="openPaiementModal('grossiste')" style="background:#fff6e6;border:1.5px solid #f2a900;border-radius:14px;padding:14px 8px;font-size:12px;font-weight:700;color:#b47a05;cursor:pointer;">🏭 Grossiste & Importateur<br><span style="font-size:10px;font-weight:400;color:#6b7785;">5 000 · 13 500 · 50 000</span></button>
+          <button onclick="openPaiementModal('multi_services')" style="background:#fcf0f6;border:1.5px solid #c8447f;border-radius:14px;padding:14px 8px;font-size:12px;font-weight:700;color:#a3326a;cursor:pointer;">⭐ Multi-Services & Commerce<br><span style="font-size:10px;font-weight:400;color:#6b7785;">3 000 · 8 000 · 30 000</span></button>
         </div>
-        <p style="font-size:10px;color:#bbb;margin-top:8px;text-align:center;">Mensuel · Trimestriel · Annuel (FCFA)</p>
+        <p style="font-size:10px;color:#b4bdc7;margin-top:8px;text-align:center;">Mensuel · Trimestriel · Annuel (FCFA)</p>
       </div>
 
       <div class="form-card">
         <h2>📊 Tableau de bord</h2>
         <button class="btn-primary" onclick="loadPaiementsDashboard()" style="margin-bottom:14px;">🔄 Actualiser</button>
-        <div id="paiementsDashboard"><p style="color:#888;font-size:13px;">Cliquez sur Actualiser pour charger.</p></div>
+        <div id="paiementsDashboard"><p style="color:#6b7785;font-size:13px;">Cliquez sur Actualiser pour charger.</p></div>
       </div>
     </div>
   </div>
@@ -907,12 +908,12 @@ function renderBannerSlidesList() {
   container.innerHTML = Array.from({length: 9}, (_, i) => {
     const pos = i + 1;
     return `
-    <div style="border:1.5px solid #e8e8e8;border-radius:12px;padding:12px;margin-bottom:10px;">
+    <div style="border:1.5px solid #e3e8ee;border-radius:12px;padding:12px;margin-bottom:10px;">
       <p style="font-weight:700;margin-bottom:8px;">📌 Position ${pos}</p>
       <img id="preview_${pos}" src="" style="width:100%;height:120px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:none;">
       <input type="file" id="file_${pos}" accept="image/*" onchange="previewBanner(${pos})">
-      <input type="text" id="title_${pos}" placeholder="Titre" style="width:100%;margin:6px 0;padding:8px;border:1px solid #e0e0e0;border-radius:8px;">
-      <input type="text" id="subtitle_${pos}" placeholder="Sous-titre" style="width:100%;margin-bottom:8px;padding:8px;border:1px solid #e0e0e0;border-radius:8px;">
+      <input type="text" id="title_${pos}" placeholder="Titre" style="width:100%;margin:6px 0;padding:8px;border:1px solid #dde3e9;border-radius:8px;">
+      <input type="text" id="subtitle_${pos}" placeholder="Sous-titre" style="width:100%;margin-bottom:8px;padding:8px;border:1px solid #dde3e9;border-radius:8px;">
       <button class="btn-primary" onclick="uploadBannerSlide(${pos})">✅ Mettre à jour</button>
       <button class="btn-danger" onclick="resetBannerSlide(${pos})" style="margin-top:5px;">🔄 Restaurer par défaut</button>
     </div>`;
@@ -930,7 +931,7 @@ async function resetBannerSlide(position) {
     if (preview) {
       preview.src           = def.url;
       preview.style.display = 'block';
-      preview.style.border  = '2.5px solid #d9d9d9';
+      preview.style.border  = '2.5px solid #d5dce3';
       preview.title         = '⬜ Image par défaut';
     }
     const titleEl    = document.getElementById('title_'    + position);
@@ -1028,15 +1029,15 @@ async function searchResetPin() {
     .or(`code.ilike.%${q}%,full_name.ilike.%${q}%,phone.ilike.%${q}%`)
     .limit(5);
   const div = document.getElementById('resetPinResults');
-  if (!data || !data.length) { div.innerHTML = '<p style="color:#888;font-size:13px;">Aucun résultat</p>'; return; }
+  if (!data || !data.length) { div.innerHTML = '<p style="color:#6b7785;font-size:13px;">Aucun résultat</p>'; return; }
   div.innerHTML = data.map(s => `
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:#f9f9f9;border-radius:10px;margin-bottom:8px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:#f8fafc;border-radius:10px;margin-bottom:8px;">
       <div>
         <div style="font-weight:700;font-size:14px;">${escapeHtml(s.full_name)}</div>
-        <div style="font-size:12px;color:#888;">${s.code} · ${s.phone || ''}</div>
+        <div style="font-size:12px;color:#6b7785;">${s.code} · ${s.phone || ''}</div>
       </div>
       <button onclick="resetPin('${s.id}', '${escapeHtml(s.full_name)}')"
-        style="background:#ff4d4f;color:white;border:none;padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px;">
+        style="background:#d64545;color:white;border:none;padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px;">
         🔑 Reset
       </button>
     </div>
@@ -1075,14 +1076,14 @@ async function searchNotifRecipient(q) {
   ];
 
   if (results.length === 0) {
-    div.innerHTML = '<p style="font-size:12px;color:#999;">Aucun résultat</p>';
+    div.innerHTML = '<p style="font-size:12px;color:#8b95a1;">Aucun résultat</p>';
     return;
   }
 
   div.innerHTML = results.map(r => `
     <div onclick="selectNotifRecipient('${r.code}','${escapeHtml(r.name)}')"
-      style="padding:8px 10px;border:1px solid #eee;border-radius:8px;margin-bottom:4px;cursor:pointer;font-size:13px;">
-      <strong>${escapeHtml(r.code)}</strong> — ${escapeHtml(r.name)} <span style="color:#999;">(${r.type})</span>
+      style="padding:8px 10px;border:1px solid #e8ecf0;border-radius:8px;margin-bottom:4px;cursor:pointer;font-size:13px;">
+      <strong>${escapeHtml(r.code)}</strong> — ${escapeHtml(r.name)} <span style="color:#8b95a1;">(${r.type})</span>
     </div>
   `).join('');
 }
@@ -1148,7 +1149,7 @@ async function loadRecentNotifications() {
     .select('*').order('created_at', { ascending: false }).limit(15);
 
   if (error || !data || data.length === 0) {
-    div.innerHTML = '<p style="font-size:12px;color:#999;">Aucune notification envoyée.</p>';
+    div.innerHTML = '<p style="font-size:12px;color:#8b95a1;">Aucune notification envoyée.</p>';
     return;
   }
 
@@ -1164,10 +1165,10 @@ async function loadRecentNotifications() {
     if (n.target_type === 'group') target = GROUP_LABELS[n.target_group] || n.target_group;
     if (n.target_type === 'code')  target = '🎯 ' + n.target_code;
     return `
-      <div style="border:1px solid #eee;border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px;">
-        <div style="color:#1677FF;font-weight:700;margin-bottom:4px;">${target}</div>
-        <div style="color:#333;margin-bottom:4px;">${escapeHtml(n.message)}</div>
-        <div style="color:#999;font-size:11px;">${new Date(n.created_at).toLocaleString('fr-FR')}</div>
+      <div style="border:1px solid #e8ecf0;border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px;">
+        <div style="color:#0288c5;font-weight:700;margin-bottom:4px;">${target}</div>
+        <div style="color:#26313b;margin-bottom:4px;">${escapeHtml(n.message)}</div>
+        <div style="color:#8b95a1;font-size:11px;">${new Date(n.created_at).toLocaleString('fr-FR')}</div>
       </div>
     `;
   }).join('');
@@ -1195,14 +1196,12 @@ async function loadNotifCount() {
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + SUPABASE_KEY },
       body: JSON.stringify({ action: 'count' })
     });
-    const d = await r.json().catch(() => null);
-    if (!d || !d.ok) throw new Error('HTTP ' + r.status + ' — ' + ((d && d.error && (typeof d.error === 'string' ? d.error : JSON.stringify(d.error))) || 'la fonction push-subscribe n\'a pas la nouvelle version (action count)'));
+    const d = await r.json();
+    if (!d || !d.ok) throw new Error('count');
     set('sNotifTotal', d.total); set('sNotifActive', d.active30);
     set('sNotifMembers', d.members); set('sNotifVisitors', d.visitors);
-    set('sNotifErr', '');
   } catch (e) {
     ['sNotifTotal','sNotifActive','sNotifMembers','sNotifVisitors'].forEach(i => set(i, '—'));
-    set('sNotifErr', 'Compteur indisponible : ' + e.message);
   }
 }
 
@@ -1311,7 +1310,7 @@ async function searchSellers() {
 
   const div = document.getElementById('sellersResults');
   if (!sellers || sellers.length === 0) {
-    div.innerHTML = '<p style="text-align:center;padding:20px;color:#888;">Aucun vendeur trouvé.</p>';
+    div.innerHTML = '<p style="text-align:center;padding:20px;color:#6b7785;">Aucun vendeur trouvé.</p>';
     return;
   }
 
@@ -1330,7 +1329,7 @@ async function searchSellers() {
       ? '<span class="badge-yellow">Expiré</span>'
       : '<span class="badge-green">Actif</span>'
   }
-  <br><small style="color:#888;">
+  <br><small style="color:#6b7785;">
     ${s.subscription_end
       ? 'Exp: ' + new Date(s.subscription_end).toLocaleDateString('fr-FR')
       : '—'}
@@ -1470,7 +1469,7 @@ async function loadPositions(catId) {
 
   const list = document.getElementById('positionsList');
   if (!sellers || sellers.length === 0) {
-    list.innerHTML = '<p style="text-align:center;padding:20px;color:#888;">Aucun compte dans ce groupe.</p>';
+    list.innerHTML = '<p style="text-align:center;padding:20px;color:#6b7785;">Aucun compte dans ce groupe.</p>';
     return;
   }
 
@@ -1479,21 +1478,21 @@ async function loadPositions(catId) {
       <span class="pos-number">#${i+1}</span>
       <span class="pos-name">
         ${escapeHtml(s.full_name)} (${escapeHtml(s.code)})
-        ${isSection ? `<br><span style="font-size:11px;color:#888;font-weight:400;">
+        ${isSection ? `<br><span style="font-size:11px;color:#6b7785;font-weight:400;">
           📦 ${s.count} publication${s.count > 1 ? 's' : ''}${(s.override !== null && s.override !== undefined) ? ' · position manuelle' : ' · classement auto'}
         </span>` : ''}
       </span>
       <div class="pos-controls">
         <input type="number" min="1" max="${sellers.length}" value="${i+1}"
           id="pos-input-${s.id}"
-          style="width:52px;padding:4px;border:1.5px solid #d9d9d9;border-radius:8px;
+          style="width:52px;padding:4px;border:1.5px solid #d5dce3;border-radius:8px;
                  text-align:center;font-size:14px;font-weight:700;">
         <button onclick="savePosition('${s.id}', '${catId}', ${sellers.length})"
-          style="background:#52c41a;color:white;border:none;padding:6px 11px;
+          style="background:#2e9e5b;color:white;border:none;padding:6px 11px;
                  border-radius:8px;cursor:pointer;font-size:15px;font-weight:700;">✓</button>
         ${isSection ? `<button onclick="clearSectionPosition('${s.id}', '${catId}')"
           title="Revenir au classement automatique"
-          style="background:#f0f0f0;color:#666;border:none;padding:6px 9px;
+          style="background:#edf0f4;color:#55616d;border:none;padding:6px 9px;
                  border-radius:8px;cursor:pointer;font-size:12px;">↺</button>` : ''}
       </div>
     </div>
@@ -1685,13 +1684,13 @@ async function loadLogs() {
 
   const list = document.getElementById('logsList');
   if (!logs || logs.length === 0) {
-    list.innerHTML = '<p style="text-align:center;padding:20px;color:#888;">Aucun log.</p>';
+    list.innerHTML = '<p style="text-align:center;padding:20px;color:#6b7785;">Aucun log.</p>';
     return;
   }
 
   list.innerHTML = logs.map(l => `
     <div class="log-item">
-      <strong>${l.action}</strong> — ${l.target_table||''} <span style="color:#1677FF;">${l.target_id||''}</span><br>
+      <strong>${l.action}</strong> — ${l.target_table||''} <span style="color:#0288c5;">${l.target_id||''}</span><br>
       ${l.details||''}
       <div class="log-time">⏰ ${new Date(l.created_at).toLocaleString('fr-FR')}</div>
     </div>
@@ -1816,10 +1815,10 @@ return;
     resultDiv.innerHTML = `
       ✅ <strong>Compte VIP créé avec succès !</strong><br><br>
       👤 <strong>Nom :</strong> ${escapeHtml(fullName)}<br>
-      📱 <strong>Code vendeur :</strong> <span style="color:#722ed1;font-size:16px;font-weight:700;letter-spacing:2px;">${sellerCode}</span><br>
+      📱 <strong>Code vendeur :</strong> <span style="color:#6b4fbb;font-size:16px;font-weight:700;letter-spacing:2px;">${sellerCode}</span><br>
       🔒 <strong>PIN :</strong> ${pin}<br>
       🏷️ <strong>Type :</strong> ${type === 'vip_grossiste' ? 'Importateur & Grossiste VIP' : 'Vendeur VIP'}<br><br>
-      <span style="color:#ff4d4f;font-size:12px;">⚠️ Communiquez ces informations au client maintenant.</span>
+      <span style="color:#d64545;font-size:12px;">⚠️ Communiquez ces informations au client maintenant.</span>
     `;
 
     showToast(`Compte VIP ${sellerCode} créé ✓`, 'success');
@@ -1837,7 +1836,7 @@ return;
 async function loadVIPAccounts() {
   try {
   const div = document.getElementById('vipList');
-  div.innerHTML = '<p style="color:#888;font-size:13px;">Chargement...</p>';
+  div.innerHTML = '<p style="color:#6b7785;font-size:13px;">Chargement...</p>';
 
   const { data: sellers } = await db.from(TABLES.SELLERS)
     .select('id, code, full_name, phone, quartier, ville, category, is_blocked, is_approved, account_type, subscription_status, subscription_end')
@@ -1845,7 +1844,7 @@ async function loadVIPAccounts() {
     .order('created_at', { ascending: false });
 
   if (!llers || sellers.length === 0) {
-    div.innerHTML = '<p style="color:#888;font-size:13px;padding:12px;">Aucun compte VIP.</p>';
+    div.innerHTML = '<p style="color:#6b7785;font-size:13px;padding:12px;">Aucun compte VIP.</p>';
     return;
   }
 
@@ -1855,9 +1854,9 @@ async function loadVIPAccounts() {
     </tr>
     ${sellers.map(s => `
       <tr>
-        <td><strong style="color:#722ed1;">${escapeHtml(s.code)}</strong></td>
-        <td>${escapeHtml(s.full_name)}<br><small style="color:#888;">${escapeHtml(s.phone)}</small></td>
-        <td><span style="font-size:11px;background:#f9f0ff;color:#722ed1;padding:3px 7px;border-radius:6px;font-weight:700;">
+        <td><strong style="color:#6b4fbb;">${escapeHtml(s.code)}</strong></td>
+        <td>${escapeHtml(s.full_name)}<br><small style="color:#6b7785;">${escapeHtml(s.phone)}</small></td>
+        <td><span style="font-size:11px;background:#f4f0fb;color:#6b4fbb;padding:3px 7px;border-radius:6px;font-weight:700;">
           ${s.account_type === 'vip_grossiste' ? '🏭 Grossiste VIP' : '🛍️ Vendeur VIP'}
         </span></td>
         <td style="font-size:12px;">${escapeHtml(s.category)}</td>
@@ -1889,7 +1888,7 @@ async function loadLivreurs() {
   try {
   const ville = document.getElementById('livreurVilleFilter').value.trim();
   const div   = document.getElementById('livreursResults');
-  div.innerHTML = '<p style="color:#888;font-size:13px;">Chargement...</p>';
+  div.innerHTML = '<p style="color:#6b7785;font-size:13px;">Chargement...</p>';
 
   let query = db.from('delivery_agents').select('id, code, full_name, phone, quartier, ville, moyen, description, photo, is_blocked, is_active, stars, badge, subscription_status, subscription_start, subscription_end, created_at').order('created_at', { ascending: false });
   if (ville) query = query.ilike('ville', `%${ville}%`);
@@ -1897,7 +1896,7 @@ async function loadLivreurs() {
   const { data: agents, error } = await query;
 
   if (error || !agents || agents.length === 0) {
-    div.innerHTML = '<p style="color:#888;font-size:13px;padding:12px;">Aucun agent livreur trouvé.</p>';
+    div.innerHTML = '<p style="color:#6b7785;font-size:13px;padding:12px;">Aucun agent livreur trouvé.</p>';
     return;
   }
 
@@ -1991,7 +1990,7 @@ async function loadBannerSlides() {
         const imgUrl        = (slide && slide.url) ? slide.url : def.url;
         previewEl.src           = imgUrl;
         previewEl.style.display = 'block';
-        previewEl.style.border  = slide ? '2.5px solid #52c41a' : '2.5px solid #d9d9d9';
+        previewEl.style.border  = slide ? '2.5px solid #2e9e5b' : '2.5px solid #d5dce3';
         previewEl.title         = slide ? '✅ Image personnalisée' : '⬜ Image par défaut';
         previewEl.onerror       = () => previewEl.style.display = 'none';
       }
@@ -2022,22 +2021,22 @@ function filterBadgeList(q) {
 }
 
 function renderBadgeList(all, div) {
-  if (!all.length) { div.innerHTML = '<p style="color:#888;padding:12px;">Aucun résultat.</p>'; return; }
+  if (!all.length) { div.innerHTML = '<p style="color:#6b7785;padding:12px;">Aucun résultat.</p>'; return; }
   const bi = { silver: { e:'🥈', l:'Argent', c:'#a0aec0' }, bronze: { e:'🥉', l:'Bronze', c:'#c07b3a' }, gold: { e:'🥇', l:'Or', c:'#f6c90e' } };
   div.innerHTML = all.map(e => {
     const s = e.stars || 0;
     const auto = s>=50?'gold':s>=20?'bronze':s>=7?'silver':null;
     const cur  = e.badge || auto;
-    const bHtml = cur ? `<span style="background:${bi[cur].c}30;color:${bi[cur].c};border:1px solid ${bi[cur].c};padding:2px 7px;border-radius:20px;font-size:11px;font-weight:700;">${bi[cur].e} ${bi[cur].l}</span>` : '<span style="color:#ccc;font-size:11px;">Aucun badge</span>';
-    const relHtml = e.is_reliable ? '<span style="background:#e6fffb;color:#08979c;border:1px solid #08979c;padding:2px 7px;border-radius:20px;font-size:11px;font-weight:700;margin-left:4px;">✅ Fiable</span>' : '';
+    const bHtml = cur ? `<span style="background:${bi[cur].c}30;color:${bi[cur].c};border:1px solid ${bi[cur].c};padding:2px 7px;border-radius:20px;font-size:11px;font-weight:700;">${bi[cur].e} ${bi[cur].l}</span>` : '<span style="color:#c8d0d8;font-size:11px;">Aucun badge</span>';
+    const relHtml = e.is_reliable ? '<span style="background:#e7f7f8;color:#0b7c86;border:1px solid #0b7c86;padding:2px 7px;border-radius:20px;font-size:11px;font-weight:700;margin-left:4px;">✅ Fiable</span>' : '';
     return `<div style="background:white;border-radius:12px;padding:12px;margin-bottom:8px;box-shadow:0 1px 6px rgba(0,0,0,.07);">
       <div style="font-weight:700;font-size:13px;margin-bottom:4px;">${escapeHtml(e.label)}</div>
-      <div style="font-size:12px;color:#888;margin-bottom:8px;">${e.typeDisplay || ''} &nbsp;|&nbsp; ⭐ ${s} étoile${s>1?'s':''} &nbsp; ${bHtml}${relHtml}</div>
+      <div style="font-size:12px;color:#6b7785;margin-bottom:8px;">${e.typeDisplay || ''} &nbsp;|&nbsp; ⭐ ${s} étoile${s>1?'s':''} &nbsp; ${bHtml}${relHtml}</div>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;">
         <button onclick="adminGiveBadge('${e.id}','${e.entityType}','silver')" style="background:#a0aec0;color:white;border:none;padding:7px 2px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;">🥈 Argent</button>
         <button onclick="adminGiveBadge('${e.id}','${e.entityType}','bronze')" style="background:#c07b3a;color:white;border:none;padding:7px 2px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;">🥉 Bronze</button>
-        <button onclick="adminGiveBadge('${e.id}','${e.entityType}','gold')"   style="background:#f6c90e;color:#333;border:none;padding:7px 2px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;">🥇 Or</button>
-        <button onclick="adminRemoveBadge('${e.id}','${e.entityType}')"        style="background:#f5f5f5;color:#666;border:1px solid #ddd;padding:7px 2px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;">✕ Retirer</button>
+        <button onclick="adminGiveBadge('${e.id}','${e.entityType}','gold')"   style="background:#f6c90e;color:#26313b;border:none;padding:7px 2px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;">🥇 Or</button>
+        <button onclick="adminRemoveBadge('${e.id}','${e.entityType}')"        style="background:#f1f4f7;color:#55616d;border:1px solid #d5dce3;padding:7px 2px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;">✕ Retirer</button>
       </div>
     </div>`;
   }).join('');
@@ -2047,7 +2046,7 @@ async function loadSellersForBadge() {
   try {
   const div = document.getElementById('badgeSellerList');
   if (!div) return;
-  div.innerHTML = '<p style="color:#888;font-size:13px;">Chargement...</p>';
+  div.innerHTML = '<p style="color:#6b7785;font-size:13px;">Chargement...</p>';
 
   const { data: sellers  } = await db.from(TABLES.SELLERS)
     .select('id,code,full_name,stars,badge,account_type,is_reliable')
@@ -2075,7 +2074,7 @@ const typeLabel = {
     }))
   ];
   
-  if (!all.length) { div.innerHTML = '<p style="color:#888;padding:12px;">Aucun compte.</p>'; return; }
+  if (!all.length) { div.innerHTML = '<p style="color:#6b7785;padding:12px;">Aucun compte.</p>'; return; }
 
   _allBadgeEntities = all;
   const searchInput = document.getElementById('badgeSearchInput');
@@ -2166,11 +2165,11 @@ function updateSubscriptionToggleUI(isOn) {
   const st  = document.getElementById('subscriptionToggleStatus');
   if (!btn || !st) return;
   if (isOn) {
-    st.innerHTML = '<span style="color:#52c41a;font-weight:700;">🟢 ACTIF</span>';
-    btn.innerText = '🔴 Désactiver'; btn.style.background = '#ff4d4f';
+    st.innerHTML = '<span style="color:#2e9e5b;font-weight:700;">🟢 ACTIF</span>';
+    btn.innerText = '🔴 Désactiver'; btn.style.background = '#d64545';
   } else {
-    st.innerHTML = '<span style="color:#ff4d4f;font-weight:700;">🔴 DÉSACTIVÉ</span>';
-    btn.innerText = '🟢 Activer'; btn.style.background = '#52c41a';
+    st.innerHTML = '<span style="color:#d64545;font-weight:700;">🔴 DÉSACTIVÉ</span>';
+    btn.innerText = '🟢 Activer'; btn.style.background = '#2e9e5b';
   }
 }
 async function toggleSubscriptionSystem() {
@@ -2207,14 +2206,14 @@ if (saveError) {
 
       await runAutoBlock();
 
-      if (st)  st.innerHTML = '<span style="color:#52c41a;font-weight:700;">🟢 ACTIF</span>';
-      if (btn) { btn.innerText = '🔴 Désactiver'; btn.style.background = '#ff4d4f'; }
+      if (st)  st.innerHTML = '<span style="color:#2e9e5b;font-weight:700;">🟢 ACTIF</span>';
+      if (btn) { btn.innerText = '🔴 Désactiver'; btn.style.background = '#d64545'; }
       showToast('🟢 Système activé — 30 jours attribués à tous les comptes', 'success');
 
     } else {
       // Désactivation : rien ne change, juste le flag
-      if (st)  st.innerHTML = '<span style="color:#ff4d4f;font-weight:700;">🔴 DÉSACTIVÉ</span>';
-      if (btn) { btn.innerText = '🟢 Activer'; btn.style.background = '#52c41a'; }
+      if (st)  st.innerHTML = '<span style="color:#d64545;font-weight:700;">🔴 DÉSACTIVÉ</span>';
+      if (btn) { btn.innerText = '🟢 Activer'; btn.style.background = '#2e9e5b'; }
       showToast('🔴 Système abonnement désactivé', 'success');
     }
 
@@ -2290,7 +2289,7 @@ function openPaiementModal(accountType) {
   document.getElementById('paiementReference').value      = '';
   document.getElementById('paiementDuree').value          = 'mensuel';
   document.getElementById('paiementTarifs').innerHTML = `
-    <div style="background:#f0f7ff;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:10px;">
+    <div style="background:#eef7fc;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:10px;">
       📋 <strong>${tarif.label}</strong> — Mensuel: <strong>${tarif.mensuel.toLocaleString('fr-FR')} FCFA</strong> · Trimestriel: <strong>${tarif.trimestriel.toLocaleString('fr-FR')} FCFA</strong> · Annuel: <strong>${tarif.annuel.toLocaleString('fr-FR')} FCFA</strong>
     </div>`;
   document.getElementById('paiementModal').style.display = 'flex';
@@ -2311,7 +2310,7 @@ async function searchPaiementSeller() {
   const tarif = TARIFS_ADMIN[type];
   if (!q) return;
   const div = document.getElementById('paiementSellerInfo');
-  div.innerHTML = '<p style="color:#888;font-size:13px;">Recherche...</p>';
+  div.innerHTML = '<p style="color:#6b7785;font-size:13px;">Recherche...</p>';
   try {
     let data, error;
 if (tarif.table === 'delivery_agents') {
@@ -2326,25 +2325,25 @@ if (tarif.table === 'delivery_agents') {
         .or(`code.ilike.%${q}%,full_name.ilike.%${q}%,phone.ilike.%${q}%`)
         .limit(5));
     }
-    if (error) { div.innerHTML = `<p style="color:#ff4d4f;font-size:13px;">Erreur: ${error.message}</p>`; return; }
-    if (!data || !data.length) { div.innerHTML = '<p style="color:#888;font-size:13px;">Aucun résultat.</p>'; return; }
+    if (error) { div.innerHTML = `<p style="color:#d64545;font-size:13px;">Erreur: ${error.message}</p>`; return; }
+    if (!data || !data.length) { div.innerHTML = '<p style="color:#6b7785;font-size:13px;">Aucun résultat.</p>'; return; }
     div.innerHTML = data.map(s => {
       const exp = s.subscription_end ? new Date(s.subscription_end).toLocaleDateString('fr-FR') : 'Non défini';
-      return `<div onclick='selectPaiementSeller(${JSON.stringify(s)})' style="background:#f9f9f9;border:1.5px solid #e8e8e8;border-radius:10px;padding:10px;margin-bottom:6px;cursor:pointer;">
+      return `<div onclick='selectPaiementSeller(${JSON.stringify(s)})' style="background:#f8fafc;border:1.5px solid #e3e8ee;border-radius:10px;padding:10px;margin-bottom:6px;cursor:pointer;">
         <div style="font-weight:700;">${s.full_name}</div>
-        <div style="font-size:12px;color:#888;">${s.code||''} · ${s.phone||''}</div>
-        <div style="font-size:12px;color:#1677FF;">📅 Expire : ${exp}</div>
+        <div style="font-size:12px;color:#6b7785;">${s.code||''} · ${s.phone||''}</div>
+        <div style="font-size:12px;color:#0288c5;">📅 Expire : ${exp}</div>
       </div>`;
     }).join('');
-  } catch(e) { div.innerHTML = `<p style="color:#ff4d4f;font-size:13px;">Erreur: ${e.message}</p>`; }
+  } catch(e) { div.innerHTML = `<p style="color:#d64545;font-size:13px;">Erreur: ${e.message}</p>`; }
 }
 function selectPaiementSeller(seller) {
   _paiementSeller = seller;
   const exp = seller.subscription_end ? new Date(seller.subscription_end).toLocaleDateString('fr-FR') : 'Non défini';
   document.getElementById('paiementSellerInfo').innerHTML = `
-    <div style="background:#f6ffed;border:1.5px solid #52c41a;border-radius:10px;padding:10px;margin-bottom:8px;">
+    <div style="background:#edf8f1;border:1.5px solid #2e9e5b;border-radius:10px;padding:10px;margin-bottom:8px;">
       ✅ <strong>${seller.full_name}</strong> (${seller.code||''})<br>
-      <span style="font-size:12px;color:#888;">📞 ${seller.phone||''} · Expire : ${exp}</span>
+      <span style="font-size:12px;color:#6b7785;">📞 ${seller.phone||''} · Expire : ${exp}</span>
     </div>`;
   document.getElementById('paiementSearchInput').value = seller.full_name;
 }
@@ -2390,7 +2389,7 @@ async function validerPaiement() {
 async function loadPaiementsDashboard() {
   const div   = document.getElementById('paiementsDashboard');
   if (!div) return;
-  div.innerHTML = '<p style="color:#888;font-size:13px;">Chargement...</p>';
+  div.innerHTML = '<p style="color:#6b7785;font-size:13px;">Chargement...</p>';
   try {
     const today    = new Date();
     const moisDeb  = new Date(today.getFullYear(), today.getMonth(), 1).toISOString();
@@ -2408,32 +2407,32 @@ async function loadPaiementsDashboard() {
     div.innerHTML = `
       <div style="background:white;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.07);">
         <div style="font-weight:700;font-size:15px;margin-bottom:8px;">💰 Revenus ${today.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</div>
-        <div style="font-size:26px;font-weight:700;color:#1677FF;">${total.toLocaleString('fr-FR')} FCFA</div>
-        <div style="font-size:12px;color:#888;">${(pays||[]).length} paiement(s)</div>
+        <div style="font-size:26px;font-weight:700;color:#0288c5;">${total.toLocaleString('fr-FR')} FCFA</div>
+        <div style="font-size:12px;color:#6b7785;">${(pays||[]).length} paiement(s)</div>
         <div style="margin-top:10px;max-height:160px;overflow-y:auto;">
-          ${(pays||[]).map(p=>`<div style=lm"display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid #f5f5f5;">
+          ${(pays||[]).map(p=>`<div style=lm"display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid #f1f4f7;">
             <span>${p.seller_code||''} · ${p.account_type||''} · ${p.moyen||''}</span>
-            <strong>${(p.montant||0).toLocaleString('fr-FR')} F</strong></div>`).join('')||'<p style="color:#888;font-size:12px;">Aucun paiement.</p>'}
+            <strong>${(p.montant||0).toLocaleString('fr-FR')} F</strong></div>`).join('')||'<p style="color:#6b7785;font-size:12px;">Aucun paiement.</p>'}
         </div>
       </div>
       <div style="background:white;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.07);">
         <div style="font-weight:700;font-size:15px;margin-bottom:8px;">⚠️ Expirent dans 7 jours (${expBientot.length})</div>
-        ${expBientot.map(s=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid #f5f5f5;">
+        ${expBientot.map(s=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid #f1f4f7;">
           <span><strong>${s.full_name}</strong> (${s.code||''})</span>
-          <span style="color:#faad14;font-weight:700;">${s.subscription_end?new Date(s.subscription_end).toLocaleDateString('fr-FR'):'—'}</span></div>`).join('')||'<p style="color:#888;font-size:12px;">Aucune.</p>'}
+          <span style="color:#f2a900;font-weight:700;">${s.subscription_end?new Date(s.subscription_end).toLocaleDateString('fr-FR'):'—'}</span></div>`).join('')||'<p style="color:#6b7785;font-size:12px;">Aucune.</p>'}
       </div>
       <div style="background:white;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.07);">
         <div style="font-weight:700;font-size:15px;margin-bottom:8px;">🔴 Expirés non bloqués (${(expirés||[]).length})</div>
-        ${(expirés||[]).map(s=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid #f5f5f5;">
+        ${(expirés||[]).map(s=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid #f1f4f7;">
           <span><strong>${s.full_name}</strong> (${s.code||''})</span>
-          <span style="color:#ff4d4f;font-weight:700;">${s.subscription_end?new Date(s.subscription_end).toLocaleDateString('fr-FR'):'—'}</span></div>`).join('')||'<p style="color:#888;font-size:12px;">Aucun.</p>'}
+          <span style="color:#d64545;font-weight:700;">${s.subscription_end?new Date(s.subscription_end).toLocaleDateString('fr-FR'):'—'}</span></div>`).join('')||'<p style="color:#6b7785;font-size:12px;">Aucun.</p>'}
       </div>`;
   } catch(e) {
     console.error('loadPaiementsDashboard error:', e);
-    div.innerHTML = `<div style="background:#fff1f0;border:1.5px solid #ff4d4f;border-radius:12px;padding:16px;text-align:center;">
+    div.innerHTML = `<div style="background:#fdf0f0;border:1.5px solid #d64545;border-radius:12px;padding:16px;text-align:center;">
       <div style="font-size:24px;margin-bottom:8px;">⚠️</div>
-      <div style="font-weight:700;color:#ff4d4f;margin-bottom:6px;">Erreur de chargement</div>
-      <div style="font-size:12px;color:#888;">${e.message || 'Vérifiez que les tables payments et settings existent dans Supabase.'}</div>
+      <div style="font-weight:700;color:#d64545;margin-bottom:6px;">Erreur de chargement</div>
+      <div style="font-size:12px;color:#6b7785;">${e.message || 'Vérifiez que les tables payments et settings existent dans Supabase.'}</div>
     </div>`;
   }
 }
@@ -2445,18 +2444,18 @@ async function loadFournisseurs() {
   try {
     const q   = (document.getElementById('fournisseurSearchInput').value || '').trim();
     const div = document.getElementById('fournisseursResults');
-    div.innerHTML = '<p style="color:#888;font-size:13px;">Chargement...</p>';
+    div.innerHTML = '<p style="color:#6b7785;font-size:13px;">Chargement...</p>';
 
 let query = db.from(TABLES.SELLERS)
     .select('id,code,full_name,phone,ville,pays,category,is_blocked,is_approved,subscription_end,subscription_status,is_verified')
-     .eq('account_type', 'independant_service')
+     .eq('account_type', 'fournisseur_export')
       .order('created_at', { ascending: false });
 
     if (q) query = query.or(`code.ilike.%${q}%,full_name.ilike.%${q}%,ville.ilike.%${q}%,phone.ilike.%${q}%`);
 
     const { data: fournisseurs, error } = await query;
     if (error || !fournisseurs || !fournisseurs.length) {
-      div.innerHTML = '<p style="color:#888;font-size:13px;padding:12px;">Aucun fournisseur trouvé.</p>';
+      div.innerHTML = '<p style="color:#6b7785;font-size:13px;padding:12px;">Aucun fournisseur trouvé.</p>';
       return;
     }
 
@@ -2464,7 +2463,7 @@ let query = db.from(TABLES.SELLERS)
       <tr><th>Code</th><th>Nom</th><th>Tél</th><th>Ville / Pays</th><th>Statut</th><th>Approbation</th><th>Vérifié</th><th>Action</th></tr>
       ${fournisseurs.map(f => `
         <tr>
-          <td><strong style="color:#13c2c2;">${escapeHtml(f.code)}</strong></td>
+          <td><strong style="color:#0e9aa7;">${escapeHtml(f.code)}</strong></td>
           <td>${escapeHtml(f.full_name)}</td>
           <td>${escapeHtml(f.phone)}</td>
           <td>${escapeHtml(f.ville||'')}${f.pays ? ' / ' + escapeHtml(f.pays) : ''}</td>
@@ -2474,7 +2473,7 @@ let query = db.from(TABLES.SELLERS)
               : f.subscription_status === 'expire'
                 ? '<span class="badge-yellow">Expiré</span>'
                 : '<span class="badge-green">Actif</span>'}
-            <br><small style="color:#888;">
+            <br><small style="color:#6b7785;">
               ${f.subscription_end ? 'Exp: ' + new Date(f.subscription_end).toLocaleDateString('fr-FR') : '—'}
             </small>
           </td>
@@ -2484,7 +2483,7 @@ let query = db.from(TABLES.SELLERS)
               : '<span class="badge-yellow">⏳ En attente</span>'}
           </td>
           <td>
-            ${f.is_verified ? '<span class="badge-green">✔️ Vérifié</span>' : '<span style="color:#ccc;font-size:11px;">Non vérifié</span>'}
+            ${f.is_verified ? '<span class="badge-green">✔️ Vérifié</span>' : '<span style="color:#c8d0d8;font-size:11px;">Non vérifié</span>'}
           </td>
           <td style="display:flex;gap:4px;flex-wrap:wrap;">
             <button class="action-btn ${f.is_approved ? 'block-btn' : 'unblock-btn'}"
@@ -2499,15 +2498,35 @@ let query = db.from(TABLES.SELLERS)
               onclick="toggleVerifyFournisseur('${f.id}', ${f.is_verified ? 'true' : 'false'})">
               ${f.is_verified ? 'Retirer vérif.' : '✔️ Vérifier'}
             </button>
+            <button class="action-btn unblock-btn" onclick="showFournisseurProducts('${f.id}')">Produits</button>
             <button class="action-btn block-btn"
               onclick="deleteFournisseur('${f.id}', '${escapeHtml(f.full_name)}')">🗑</button>
           </td>
-        </tr>`).join('')}
+        </tr>
+        <tr id="fp-${f.id}" style="display:none"><td colspan="8" id="fpbox-${f.id}"></td></tr>`).join('')}
     </table></div>`;
   } catch(e) {
     console.error('loadFournisseurs error:', e);
     showToast('Erreur: ' + (e.message || ''), 'error');
   }
+}
+
+async function showFournisseurProducts(id) {
+  const row = document.getElementById('fp-' + id), box = document.getElementById('fpbox-' + id);
+  if (!row) return;
+  if (row.style.display !== 'none') { row.style.display = 'none'; return; }
+  row.style.display = ''; box.innerHTML = 'Chargement...';
+  const { data, error } = await db.from('products')
+    .select('id,name,price,image,is_active,qte_min,qte_max,seller_category').eq('seller_id', id)
+    .order('created_at', { ascending: false }).limit(200);
+  if (error || !data || !data.length) { box.innerHTML = '<span style="color:#6b7785">Aucun produit.</span>'; return; }
+  box.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:8px;">' + data.map(p => `
+    <div style="width:110px;font-size:11px;text-align:center;opacity:${p.is_active ? 1 : .45}">
+      <img src="${escapeHtml(p.image || '')}" style="width:110px;height:80px;object-fit:cover;background:#e5eaef" onerror="this.style.visibility='hidden'">
+      <div style="font-weight:600">${escapeHtml(p.name || '')}</div>
+      <div>${p.price ? Number(p.price).toLocaleString('fr-FR') + ' F' : 'Négociable'}</div>
+      <div style="color:#6b7785">${p.qte_min ? 'min ' + p.qte_min : ''}${p.qte_max ? ' · max ' + p.qte_max : ''}</div>
+    </div>`).join('') + '</div>';
 }
 
 async function toggleBlockFournisseur(id, isBlocked) {
@@ -2582,9 +2601,9 @@ async function adminCreateVIPManager() {
       res.style.display = 'block';
       res.innerHTML = `✅ <strong>Gestionnaire VIP créé !</strong><br>
         👤 <strong>Nom :</strong> ${escapeHtml(name)}<br>
-        🔑 <strong>Code :</strong> <span style="color:#722ed1;font-weight:700;">${code}</span><br>
+        🔑 <strong>Code :</strong> <span style="color:#6b4fbb;font-weight:700;">${code}</span><br>
         🔒 <strong>PIN :</strong> ${pin}<br>
-        <span style="color:#ff4d4f;font-size:12px;">⚠️ Communiquez ces identifiants maintenant.</span>`;
+        <span style="color:#d64545;font-size:12px;">⚠️ Communiquez ces identifiants maintenant.</span>`;
     }
     showToast(`Gestionnaire ${code} créé ✓`, 'success');
     ['mgrName','mgrCode','mgrPin'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
@@ -2595,17 +2614,17 @@ async function loadVIPManagers() {
   try {
     const div = document.getElementById('mgrList');
     if (!div) return;
-    div.innerHTML = '<p style="color:#888;font-size:13px;">Chargement...</p>';
+    div.innerHTML = '<p style="color:#6b7785;font-size:13px;">Chargement...</p>';
     const { data: managers } = await db.from('vip_managers').select('id, code, full_name, created_at').order('created_at', { ascending: false });
     if (!managers || !managers.length) {
-      div.innerHTML = '<p style="color:#888;font-size:13px;padding:12px;">Aucun gestionnaire VIP.</p>';
+      div.innerHTML = '<p style="color:#6b7785;font-size:13px;padding:12px;">Aucun gestionnaire VIP.</p>';
       return;
     }
     div.innerHTML = `<div class="table-wrap"><table>
       <tr><th>Code</th><th>Nom</th><th>Date</th><th>Action</th></tr>
       ${managers.map(m => `
         <tr>
-          <td><strong style="color:#722ed1;">${escapeHtml(m.code)}</strong></td>
+          <td><strong style="color:#6b4fbb;">${escapeHtml(m.code)}</strong></td>
           <td>${escapeHtml(m.full_name)}</td>
           <td style="font-size:12px;">${new Date(m.created_at).toLocaleDateString('fr-FR')}</td>
           <td><button class="action-btn block-btn" onclick="deleteVIPManager('${m.id}','${escapeHtml(m.full_name)}')">🗑 Supprimer</button></td>
@@ -2633,30 +2652,30 @@ async function deleteVIPManager(id, name) {
       <button onclick="closePaiementModal()" style="background:none;border:none;font-size:22px;cursor:pointer;">✕</button>
     </div>
     <div id="paiementTarifs"></div>
-    <label style="font-size:13px;font-weight:600;color:#555;">Rechercher le compte</label>
+    <label style="font-size:13px;font-weight:600;color:#44505c;">Rechercher le compte</label>
     <div style="display:flex;gap:8px;margin:6px 0 10px;">
-      <input id="paiementSearchInput" type="text" placeholder="Code, nom ou téléphone..." style="flex:1;padding:10px;border:1.5px solid #e8e8e8;border-radius:10px;font-size:13px;outline:none;">
-      <button onclick="searchPaiementSeller()" style="background:#1677FF;color:white;border:none;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;">🔍</button>
+      <input id="paiementSearchInput" type="text" placeholder="Code, nom ou téléphone..." style="flex:1;padding:10px;border:1.5px solid #e3e8ee;border-radius:10px;font-size:13px;outline:none;">
+      <button onclick="searchPaiementSeller()" style="background:#0288c5;color:white;border:none;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;">🔍</button>
     </div>
     <div id="paiementSellerInfo"></div>
-    <label style="font-size:13px;font-weight:600;color:#555;">Durée</label>
-    <select id="paiementDuree" onchange="autoFillMontant()" style="width:100%;padding:10px;border:1.5px solid #e8e8e8;border-radius:10px;font-size:13px;margin:6px 0 10px;">
+    <label style="font-size:13px;font-weight:600;color:#44505c;">Durée</label>
+    <select id="paiementDuree" onchange="autoFillMontant()" style="width:100%;padding:10px;border:1.5px solid #e3e8ee;border-radius:10px;font-size:13px;margin:6px 0 10px;">
       <option value="mensuel">1 mois</option>
       <option value="trimestriel">3 mois</option>
       <option value="annuel">12 mois</option>
     </select>
-    <label style="font-size:13px;font-weight:600;color:#555;">Montant reçu (FCFA)</label>
-    <input id="paiementMontant" type="number" placeholder="Montant..." style="width:100%;padding:10px;border:1.5px solid #e8e8e8;border-radius:10px;font-size:13px;margin:6px 0 10px;">
-    <label style="font-size:13px;font-weight:600;color:#555;">Moyen de paiement</label>
-    <select id="paiementMoyen" style="width:100%;padding:10px;border:1.5px solid #e8e8e8;border-radius:10px;font-size:13px;margin:6px 0 10px;">
+    <label style="font-size:13px;font-weight:600;color:#44505c;">Montant reçu (FCFA)</label>
+    <input id="paiementMontant" type="number" placeholder="Montant..." style="width:100%;padding:10px;border:1.5px solid #e3e8ee;border-radius:10px;font-size:13px;margin:6px 0 10px;">
+    <label style="font-size:13px;font-weight:600;color:#44505c;">Moyen de paiement</label>
+    <select id="paiementMoyen" style="width:100%;padding:10px;border:1.5px solid #e3e8ee;border-radius:10px;font-size:13px;margin:6px 0 10px;">
       <option value="momo_mtn">📱 Mobile Money MTN</option>
       <option value="airtel_money">📱 Airtel Money</option>
       <option value="cash">💵 Espèces (Cash)</option>
     </select>
-    <label style="font-size:13px;font-weight:600;color:#555;">Référence transaction (optionnel)</label>
-    <input id="paiementReference" type="text" placeholder="Code transaction MoMo..." style="width:100%;padding:10px;border:1.5px solid #e8e8e8;border-radius:10px;font-size:13px;margin:6px 0 14px;">
+    <label style="font-size:13px;font-weight:600;color:#44505c;">Référence transaction (optionnel)</label>
+    <input id="paiementReference" type="text" placeholder="Code transaction MoMo..." style="width:100%;padding:10px;border:1.5px solid #e3e8ee;border-radius:10px;font-size:13px;margin:6px 0 14px;">
     <input type="hidden" id="paiementAccountType">
-    <button onclick="validerPaiement()" style="width:100%;background:#52c41a;color:white;border:none;padding:14px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;">✅ Valider le paiement</button>
+    <button onclick="validerPaiement()" style="width:100%;background:#2e9e5b;color:white;border:none;padding:14px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;">✅ Valider le paiement</button>
   </div>
 </div>
 
@@ -2667,7 +2686,7 @@ async function deleteVIPManager(id, name) {
   <div class="form-card">
     <h2>🤖 Assistant — suivi</h2>
     <button class="btn-primary" onclick="loadAssistantAdmin()">🔄 Actualiser</button>
-    <span id="aaWhen" style="font-size:12px;color:#888;margin-left:8px;"></span>
+    <span id="aaWhen" style="font-size:12px;color:#6b7785;margin-left:8px;"></span>
   </div>
   <div class="form-card"><h2>1. Quotas Gemini aujourd'hui</h2><div id="aaQuota">…</div></div>
   <div class="form-card"><h2>2. IA vendeurs (14 jours)</h2><div id="aaDays">…</div></div>
@@ -2681,15 +2700,15 @@ async function deleteVIPManager(id, name) {
   <button class="back-btn" onclick="switchTab('stats')">← Retour</button>
   <div class="form-card">
     <h2>🔒 Contrôle des inscriptions</h2>
-    <p style="font-size:13px;color:#888;margin-bottom:16px;">
+    <p style="font-size:13px;color:#6b7785;margin-bottom:16px;">
       Bloquez ou ouvrez les inscriptions par type de compte. Quand bloqué, un message avec lien WhatsApp s'affiche à l'utilisateur.
     </p>
 
     <!-- Livreur -->
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:#fff7e6;border-radius:14px;margin-bottom:10px;border:1.5px solid #ffd591;">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:#fff6e6;border-radius:14px;margin-bottom:10px;border:1.5px solid #f8d49a;">
       <div>
         <div style="font-weight:700;font-size:14px;">🚚 Livreurs</div>
-        <div style="font-size:12px;color:#888;">Inscription agent livreur</div>
+        <div style="font-size:12px;color:#6b7785;">Inscription agent livreur</div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;">
         <span id="statusLivreur" style="font-size:12px;font-weight:700;">—</span>
@@ -2701,10 +2720,10 @@ async function deleteVIPManager(id, name) {
     </div>
 
     <!-- Vendeur indépendant -->
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:#f0f7ff;border-radius:14px;margin-bottom:10px;border:1.5px solid #91caff;">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:#eef7fc;border-radius:14px;margin-bottom:10px;border:1.5px solid #8fd0ef;">
       <div>
         <div style="font-weight:700;font-size:14px;">👤 Vendeurs indépendants</div>
-        <div style="font-size:12px;color:#888;">Catégories B + services (hors ig)</div>
+        <div style="font-size:12px;color:#6b7785;">Catégories B + services (hors ig)</div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;">
         <span id="statusVendeur" style="font-size:12px;font-weight:700;">—</span>
@@ -2716,10 +2735,10 @@ async function deleteVIPManager(id, name) {
     </div>
 
     <!-- Grossiste indépendant -->
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:#f6ffed;border-radius:14px;margin-bottom:10px;border:1.5px solid #b7eb8f;">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:#edf8f1;border-radius:14px;margin-bottom:10px;border:1.5px solid #a9dcbc;">
       <div>
         <div style="font-weight:700;font-size:14px;">📦 Grossistes indépendants</div>
-        <div style="font-size:12px;color:#888;">Catégorie Importateurs & Grossistes (ig)</div>
+        <div style="font-size:12px;color:#6b7785;">Catégorie Importateurs & Grossistes (ig)</div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;">
         <span id="statusGrossiste" style="font-size:12px;font-weight:700;">—</span>
@@ -2731,10 +2750,10 @@ async function deleteVIPManager(id, name) {
     </div>
 
     <!-- Fournisseur -->
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:#e6fffb;border-radius:14px;margin-bottom:10px;border:1.5px solid #87e8de;">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:#e7f7f8;border-radius:14px;margin-bottom:10px;border:1.5px solid #9bd9de;">
       <div>
         <div style="font-weight:700;font-size:14px;">🌍 Fournisseurs Export</div>
-        <div style="font-size:12px;color:#888;">Inscription fournisseur importateur</div>
+        <div style="font-size:12px;color:#6b7785;">Inscription fournisseur importateur</div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;">
         <span id="statusFournisseur" style="font-size:12px;font-weight:700;">—</span>
@@ -2756,9 +2775,9 @@ async function deleteVIPManager(id, name) {
     <h2>🗂️ Tout Produits</h2>
     <input type="text" id="allProductsSearch" placeholder="🔎 Nom du produit ou du vendeur..." oninput="renderAllProducts()">
     <div style="display:flex;gap:6px;margin-top:6px;">
-      <button class="apc-sec-btn active" data-sec="vendeur" onclick="switchAllProductsSection('vendeur')" style="flex:1;border:1.5px solid #1677FF;background:#1677FF;color:white;border-radius:10px;padding:9px 4px;font-size:11.5px;font-weight:700;cursor:pointer;">🛍️ Boutique &amp; Vendeur</button>
-      <button class="apc-sec-btn" data-sec="grossiste" onclick="switchAllProductsSection('grossiste')" style="flex:1;border:1.5px solid #e0e0e0;background:white;color:#555;border-radius:10px;padding:9px 4px;font-size:11.5px;font-weight:700;cursor:pointer;">🏭 Grossiste</button>
-      <button class="apc-sec-btn" data-sec="service" onclick="switchAllProductsSection('service')" style="flex:1;border:1.5px solid #e0e0e0;background:white;color:#555;border-radius:10px;padding:9px 4px;font-size:11.5px;font-weight:700;cursor:pointer;">⭐ Service</button>
+      <button class="apc-sec-btn active" data-sec="vendeur" onclick="switchAllProductsSection('vendeur')" style="flex:1;border:1.5px solid #0288c5;background:#0288c5;color:white;border-radius:10px;padding:9px 4px;font-size:11.5px;font-weight:700;cursor:pointer;">🛍️ Boutique &amp; Vendeur</button>
+      <button class="apc-sec-btn" data-sec="grossiste" onclick="switchAllProductsSection('grossiste')" style="flex:1;border:1.5px solid #dde3e9;background:white;color:#44505c;border-radius:10px;padding:9px 4px;font-size:11.5px;font-weight:700;cursor:pointer;">🏭 Grossiste</button>
+      <button class="apc-sec-btn" data-sec="service" onclick="switchAllProductsSection('service')" style="flex:1;border:1.5px solid #dde3e9;background:white;color:#44505c;border-radius:10px;padding:9px 4px;font-size:11.5px;font-weight:700;cursor:pointer;">⭐ Service</button>
     </div>
   </div>
   <div id="allProductsList"></div>
@@ -2770,19 +2789,34 @@ async function deleteVIPManager(id, name) {
   <div class="form-card" id="productDetailContent"></div>
 </div>
 
+<!-- TAB IMPORTER (gestionnaire de la nouvelle page d'accueil + espace Importer) -->
+<div class="tab-panel" id="tab-import">
+  <button class="back-btn" onclick="switchTab('stats')">← Retour</button>
+  <div class="form-card">
+    <h2>🌍 Gestion : Accueil &amp; Importer</h2>
+    <p style="font-size:13px;color:#6b7785;margin-bottom:12px;">Active ou coupe la nouvelle page d'accueil (Achète au Congo / Importer) et l'espace Importer. Le site actuel reste toujours accessible.</p>
+    <div id="impAdmToggles"></div>
+  </div>
+  <div class="form-card">
+    <h2 style="font-size:15px;">Fournisseurs (ordre d'affichage)</h2>
+    <p style="font-size:12px;color:#6b7785;margin-bottom:10px;">Classement : position définie dans l'onglet Positions (grossiste), sinon nombre de produits. Les 5 premiers alimentent la carte « Importer ». Quantités min/max : renseignées par chaque fournisseur à la publication.</p>
+    <div id="impAdmList" style="font-size:13px;">…</div>
+  </div>
+</div>
+
 <!-- TAB PROMOS (réutilise la position 10 du banner, hors carrousel) -->
 <div class="tab-panel" id="tab-promo">
   <button class="back-btn" onclick="switchTab('stats')">← Retour</button>
   <div class="form-card">
     <h2>📢 Promo plein écran</h2>
-    <p style="font-size:13px;color:#888;margin-bottom:12px;">
+    <p style="font-size:13px;color:#6b7785;margin-bottom:12px;">
       Photo et/ou texte affichés en avant-plan sur l'accueil du site (bouton ✕ ou tape n'importe où pour fermer), une seule fois par visiteur. "Restaurer par défaut" la fait disparaître du site.
     </p>
-    <p id="promo10ViewsBox" style="font-weight:700;color:#1677FF;margin-bottom:10px;">👁️ …</p>
+    <p id="promo10ViewsBox" style="font-weight:700;color:#0288c5;margin-bottom:10px;">👁️ …</p>
     <img id="preview_10" src="" style="width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:8px;display:none;">
     <input type="file" id="file_10" accept="image/*" onchange="previewBanner(10)">
-    <input type="text" id="title_10" placeholder="Titre" style="width:100%;margin:6px 0;padding:8px;border:1px solid #e0e0e0;border-radius:8px;">
-    <input type="text" id="subtitle_10" placeholder="Sous-titre / texte" style="width:100%;margin-bottom:8px;padding:8px;border:1px solid #e0e0e0;border-radius:8px;">
+    <input type="text" id="title_10" placeholder="Titre" style="width:100%;margin:6px 0;padding:8px;border:1px solid #dde3e9;border-radius:8px;">
+    <input type="text" id="subtitle_10" placeholder="Sous-titre / texte" style="width:100%;margin-bottom:8px;padding:8px;border:1px solid #dde3e9;border-radius:8px;">
     <button class="btn-primary" onclick="uploadBannerSlide(10)">🚀 Envoyer la promo</button>
     <button class="btn-danger" onclick="resetBannerSlide(10)" style="margin-top:5px;">🔄 Restaurer par défaut (désactiver)</button>
   </div>
@@ -2821,14 +2855,44 @@ function updateInscriptionUI(btnId, statusId, isOpen) {
   const status = document.getElementById(statusId);
   if (!btn || !status) return;
   if (isOpen) {
-    status.innerHTML = '<span style="color:#52c41a;">🟢 Ouvert</span>';
+    status.innerHTML = '<span style="color:#2e9e5b;">🟢 Ouvert</span>';
     btn.innerText    = '🔴 Bloquer';
-    btn.style.background = '#ff4d4f';
+    btn.style.background = '#d64545';
   } else {
-    status.innerHTML = '<span style="color:#ff4d4f;">🔴 Bloqué</span>';
+    status.innerHTML = '<span style="color:#d64545;">🔴 Bloqué</span>';
     btn.innerText    = '🟢 Ouvrir';
-    btn.style.background = '#52c41a';
+    btn.style.background = '#2e9e5b';
   }
+}
+
+
+const IMP_KEYS=[['new_home','Nouvelle page d\'accueil (Achète au Congo / Importer)'],['import_section','Espace Importer']];
+async function loadImportTab(){
+  const box=document.getElementById('impAdmToggles');
+  let h='';
+  for(const [k,l] of IMP_KEYS){
+    const {data}=await db.from('settings').select('value').eq('key',k).maybeSingle();
+    const on=!data||data.value!=='off';
+    h+=`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:#f8fafc;border-radius:10px;margin-bottom:8px;"><span style="font-weight:600;font-size:13px;">${l}</span><button onclick="toggleImpSetting('${k}')" style="border:none;border-radius:8px;padding:7px 14px;font-weight:700;color:#fff;cursor:pointer;background:${on?'#2e9e5b':'#d64545'}">${on?'Activé':'Désactivé'}</button></div>`;
+  }
+  box.innerHTML=h;
+  const list=document.getElementById('impAdmList');
+  const {data:sel}=await db.from(TABLES.SELLERS).select('id,full_name,code,pays,is_approved,position_grossiste').eq('account_type','fournisseur_export');
+  if(!sel||!sel.length){list.innerHTML='Aucun fournisseur.';return;}
+  const {data:prods}=await db.from('products').select('seller_id').in('seller_id',sel.map(x=>x.id)).limit(5000);
+  const cnt={};(prods||[]).forEach(p=>cnt[p.seller_id]=(cnt[p.seller_id]||0)+1);
+  sel.sort((a,b)=>((a.position_grossiste==null?1e9:a.position_grossiste)-(b.position_grossiste==null?1e9:b.position_grossiste))||((cnt[b.id]||0)-(cnt[a.id]||0)));
+  list.innerHTML=sel.map((x,i)=>`<div style="padding:8px 0;border-bottom:1px solid #e5eaef;">${i+1}. <b>${escapeHtml(x.full_name||'')}</b> · ${escapeHtml(x.pays||'')} · ${cnt[x.id]||0} produits ${x.is_approved?'':'(non approuvé)'}</div>`).join('');
+}
+async function toggleImpSetting(key){
+  try{
+    const {data}=await db.from('settings').select('value').eq('key',key).maybeSingle();
+    const nv=(!data||data.value!=='off')?'off':'on';
+    await db.from('settings').upsert({key,value:nv},{onConflict:'key'});
+    await logAdminAction('Réglage Importer','settings',key,key+' → '+nv);
+    showToast(nv==='on'?'Activé':'Désactivé',nv==='on'?'success':'error');
+    loadImportTab();
+  }catch(e){showToast('Erreur: '+(e.message||''),'error');}
 }
 
 async function toggleInscription(key, btnId, statusId) {
@@ -2866,12 +2930,12 @@ async function callAssistantAdmin(action) {
 }
 function _aaBar(used, limit) {
   const pct = limit ? Math.min(100, Math.round(used * 100 / limit)) : 0;
-  const col = pct >= 80 ? '#ff4d4f' : (pct >= 50 ? '#fa8c16' : '#52c41a');
-  return '<div style="background:#eee;border-radius:99px;height:10px;overflow:hidden;margin:4px 0 2px;"><div style="width:' + pct + '%;height:10px;background:' + col + ';"></div></div>';
+  const col = pct >= 80 ? '#d64545' : (pct >= 50 ? '#e8890c' : '#2e9e5b');
+  return '<div style="background:#e8ecf0;border-radius:99px;height:10px;overflow:hidden;margin:4px 0 2px;"><div style="width:' + pct + '%;height:10px;background:' + col + ';"></div></div>';
 }
 function _aaList(rows, empty) {
-  if (!rows || !rows.length) return '<p style="font-size:13px;color:#888;">' + empty + '</p>';
-  return rows.map(r => '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #f0f0f0;font-size:13px;"><span style="word-break:break-word;">' + escapeHtml(String(r[0])) + '</span><b>' + escapeHtml(String(r[1])) + '</b></div>').join('');
+  if (!rows || !rows.length) return '<p style="font-size:13px;color:#6b7785;">' + empty + '</p>';
+  return rows.map(r => '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #edf0f4;font-size:13px;"><span style="word-break:break-word;">' + escapeHtml(String(r[0])) + '</span><b>' + escapeHtml(String(r[1])) + '</b></div>').join('');
 }
 async function loadAssistantAdmin() {
   const ids = ['aaQuota','aaDays','aaLearn','aaVisit','aaMaint'];
@@ -2880,7 +2944,7 @@ async function loadAssistantAdmin() {
   try { d = await callAssistantAdmin('stats'); } catch (e) { d = null; }
   if (!d || !d.ok) {
     const msg = (d && d.error) ? d.error : 'fonction injoignable';
-    document.getElementById('aaQuota').innerHTML = '<p style="color:#ff4d4f;font-size:13px;">Erreur : ' + escapeHtml(msg) + '</p>';
+    document.getElementById('aaQuota').innerHTML = '<p style="color:#d64545;font-size:13px;">Erreur : ' + escapeHtml(msg) + '</p>';
     return;
   }
   const alerts = [];
@@ -2889,7 +2953,7 @@ async function loadAssistantAdmin() {
       if (m.limit && m.used * 100 / m.limit >= 80) alerts.push('Quota ' + m.name + ' à ' + Math.round(m.used * 100 / m.limit) + ' % (' + m.used + '/' + m.limit + ')');
       return '<div style="font-size:13px;"><b>' + escapeHtml(m.name) + '</b> — ' + m.used + ' / ' + m.limit + _aaBar(m.used, m.limit) + '</div>';
     }).join('') +
-    '<div style="font-size:12px;color:#888;margin:8px 0 4px;">Vendeurs les plus actifs aujourd\'hui (limite 10/jour) · ' + d.devices + ' visiteur(s) ont cherché</div>' +
+    '<div style="font-size:12px;color:#6b7785;margin:8px 0 4px;">Vendeurs les plus actifs aujourd\'hui (limite 10/jour) · ' + d.devices + ' visiteur(s) ont cherché</div>' +
     _aaList(d.sellers.map(x => [x.code, x.used + ' / 10']), 'Aucun vendeur n\'a utilisé l\'IA aujourd\'hui.');
 
   const last = d.days[d.days.length - 1] || { ok: 0, fail: 0 };
@@ -2897,33 +2961,33 @@ async function loadAssistantAdmin() {
   const mx = Math.max(1, ...d.days.map(x => x.ok + x.fail));
   document.getElementById('aaDays').innerHTML = d.days.map(x => {
     const w = Math.round((x.ok + x.fail) * 100 / mx);
-    return '<div style="font-size:12px;display:flex;align-items:center;gap:8px;margin:3px 0;"><span style="width:44px;color:#888;">' + x.day.slice(5) + '</span><div style="flex:1;background:#f5f5f5;border-radius:6px;height:14px;overflow:hidden;"><div style="width:' + w + '%;height:14px;background:linear-gradient(90deg,#52c41a ' + (x.ok + x.fail ? Math.round(x.ok * 100 / (x.ok + x.fail)) : 100) + '%,#ff4d4f 0);"></div></div><span style="width:70px;text-align:right;">' + x.ok + ' ok · ' + x.fail + ' ✗</span></div>';
+    return '<div style="font-size:12px;display:flex;align-items:center;gap:8px;margin:3px 0;"><span style="width:44px;color:#6b7785;">' + x.day.slice(5) + '</span><div style="flex:1;background:#f1f4f7;border-radius:6px;height:14px;overflow:hidden;"><div style="width:' + w + '%;height:14px;background:linear-gradient(90deg,#2e9e5b ' + (x.ok + x.fail ? Math.round(x.ok * 100 / (x.ok + x.fail)) : 100) + '%,#d64545 0);"></div></div><span style="width:70px;text-align:right;">' + x.ok + ' ok · ' + x.fail + ' ✗</span></div>';
   }).join('');
 
   const L = d.learning;
   const rate = L.with_ai ? Math.round(L.corrected * 100 / L.with_ai) : 0;
   document.getElementById('aaLearn').innerHTML =
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">' +
-      '<div class="stat-card"><div style="font-size:22px;font-weight:800;">' + L.memory + '</div><div style="font-size:12px;color:#888;">habitudes vendeurs</div></div>' +
-      '<div class="stat-card"><div style="font-size:22px;font-weight:800;">' + L.votes + '</div><div style="font-size:12px;color:#888;">liens appris</div></div>' +
-      '<div class="stat-card"><div style="font-size:22px;font-weight:800;">' + L.publications + '</div><div style="font-size:12px;color:#888;">publications (30 j)</div></div>' +
-      '<div class="stat-card"><div style="font-size:22px;font-weight:800;">' + rate + ' %</div><div style="font-size:12px;color:#888;">corrigées après l\'IA</div></div>' +
-    '</div><div style="font-size:12px;color:#888;margin-bottom:4px;">Catégories les plus corrigées (IA → choix du vendeur)</div>' +
+      '<div class="stat-card"><div style="font-size:22px;font-weight:800;">' + L.memory + '</div><div style="font-size:12px;color:#6b7785;">habitudes vendeurs</div></div>' +
+      '<div class="stat-card"><div style="font-size:22px;font-weight:800;">' + L.votes + '</div><div style="font-size:12px;color:#6b7785;">liens appris</div></div>' +
+      '<div class="stat-card"><div style="font-size:22px;font-weight:800;">' + L.publications + '</div><div style="font-size:12px;color:#6b7785;">publications (30 j)</div></div>' +
+      '<div class="stat-card"><div style="font-size:22px;font-weight:800;">' + rate + ' %</div><div style="font-size:12px;color:#6b7785;">corrigées après l\'IA</div></div>' +
+    '</div><div style="font-size:12px;color:#6b7785;margin-bottom:4px;">Catégories les plus corrigées (IA → choix du vendeur)</div>' +
     _aaList(L.fixes, 'Aucune correction pour le moment.');
 
   const V = d.visitors;
   document.getElementById('aaVisit').innerHTML =
     '<div style="font-size:13px;margin-bottom:8px;">' + V.searches + ' recherches · ' + V.clicks + ' clics produit · ' + V.whatsapp + ' WhatsApp/panier</div>' +
-    '<div style="font-size:12px;color:#888;margin-bottom:4px;">Recherches les plus fréquentes</div>' + _aaList(V.top, 'Aucune recherche.') +
-    '<div style="font-size:12px;color:#888;margin:10px 0 4px;">Recherches sans résultat (produits à demander aux vendeurs)</div>' +
+    '<div style="font-size:12px;color:#6b7785;margin-bottom:4px;">Recherches les plus fréquentes</div>' + _aaList(V.top, 'Aucune recherche.') +
+    '<div style="font-size:12px;color:#6b7785;margin:10px 0 4px;">Recherches sans résultat (produits à demander aux vendeurs)</div>' +
     _aaList((V.no_results || []).map(x => [x.example || '?', x.count + '×']), 'Aucune pour le moment.');
 
   const M = d.maintenance;
   document.getElementById('aaMaint').innerHTML =
     '<div style="font-size:13px;line-height:1.7;">Événements gardés : <b>' + M.events + '</b><br>Plus ancien : <b>' + (M.oldest ? M.oldest.slice(0, 10) : '—') + '</b> (purge auto après 90 jours)<br>Lignes de quota : <b>' + M.usage_rows + '</b></div>' +
-    '<button class="btn-primary" style="margin-top:10px;background:#fa8c16;" onclick="assistantPurgeNow()">🧹 Nettoyer maintenant</button>';
+    '<button class="btn-primary" style="margin-top:10px;background:#e8890c;" onclick="assistantPurgeNow()">🧹 Nettoyer maintenant</button>';
 
-  document.getElementById('aaAlert').innerHTML = alerts.map(a => '<div style="background:#fff1f0;border:1.5px solid #ffa39e;color:#cf1322;padding:12px;border-radius:12px;margin-bottom:10px;font-size:13px;font-weight:600;">⚠️ ' + escapeHtml(a) + '</div>').join('');
+  document.getElementById('aaAlert').innerHTML = alerts.map(a => '<div style="background:#fdf0f0;border:1.5px solid #f1a8a8;color:#a82a2a;padding:12px;border-radius:12px;margin-bottom:10px;font-size:13px;font-weight:600;">⚠️ ' + escapeHtml(a) + '</div>').join('');
   document.getElementById('aaWhen').innerText = 'Mis à jour ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
 }
 async function assistantPurgeNow() {
@@ -2960,7 +3024,7 @@ let _allProductsSection = 'vendeur';
 
 async function loadAllProducts() {
   const container = document.getElementById('allProductsList');
-  container.innerHTML = '<p style="text-align:center;color:#888;padding:20px;">Chargement...</p>';
+  container.innerHTML = '<p style="text-align:center;color:#6b7785;padding:20px;">Chargement...</p>';
   try {
     const { data: products, error } = await db.from(TABLES.PRODUCTS)
       .select('id, name, price, description, image, images, seller_id, seller_name, seller_phone, seller_category, is_active, created_at, qte_min, prix_min, qte_max, prix_max, taille, couleur, matiere')
@@ -2976,7 +3040,7 @@ async function loadAllProducts() {
     renderAllProducts();
   } catch (e) {
     console.error('loadAllProducts error:', e);
-    container.innerHTML = '<p style="text-align:center;color:#ff4d4f;padding:20px;">Erreur de chargement</p>';
+    container.innerHTML = '<p style="text-align:center;color:#d64545;padding:20px;">Erreur de chargement</p>';
   }
 }
 
@@ -2985,9 +3049,9 @@ function switchAllProductsSection(sec) {
   document.querySelectorAll('.apc-sec-btn').forEach(b => {
     const active = b.getAttribute('data-sec') === sec;
     b.classList.toggle('active', active);
-    b.style.background  = active ? '#1677FF' : 'white';
-    b.style.color        = active ? 'white'   : '#555';
-    b.style.borderColor  = active ? '#1677FF' : '#e0e0e0';
+    b.style.background  = active ? '#0288c5' : 'white';
+    b.style.color        = active ? 'white'   : '#44505c';
+    b.style.borderColor  = active ? '#0288c5' : '#dde3e9';
   });
   renderAllProducts();
 }
@@ -3005,16 +3069,16 @@ function renderAllProducts() {
 
   const container = document.getElementById('allProductsList');
   if (!list.length) {
-    container.innerHTML = '<p style="text-align:center;color:#888;padding:20px;">Aucun produit trouvé</p>';
+    container.innerHTML = '<p style="text-align:center;color:#6b7785;padding:20px;">Aucun produit trouvé</p>';
     return;
   }
 
   container.innerHTML = list.map(p => `
     <div class="log-item" style="display:flex;gap:10px;align-items:center;cursor:pointer;" onclick="openProductDetail('${p.id}')">
-      <img src="${escapeHtml(p.image || '')}" style="width:48px;height:48px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#f0f0f0;">
+      <img src="${escapeHtml(p.image || '')}" style="width:48px;height:48px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#edf0f4;">
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.name || '')}</div>
-        <div style="font-size:12px;color:#888;">👤 ${escapeHtml(p.seller_name || '—')} · ${Number(p.price) > 0 ? Number(p.price).toLocaleString('fr-FR') + ' FCFA' : 'Prix négociable'}</div>
+        <div style="font-size:12px;color:#6b7785;">👤 ${escapeHtml(p.seller_name || '—')} · ${Number(p.price) > 0 ? Number(p.price).toLocaleString('fr-FR') + ' FCFA' : 'Prix négociable'}</div>
       </div>
     </div>
   `).join('');
@@ -3027,8 +3091,8 @@ function openProductDetail(id) {
   document.getElementById('productDetailContent').innerHTML = `
     ${p.image ? `<img src="${escapeHtml(p.image)}" style="width:100%;height:200px;object-fit:cover;border-radius:14px;margin-bottom:12px;">` : ''}
     <h2 style="margin-bottom:6px;">${escapeHtml(p.name || '')}</h2>
-    <p style="color:#1677FF;font-weight:700;font-size:18px;margin-bottom:10px;">${Number(p.price) > 0 ? Number(p.price).toLocaleString('fr-FR') + ' FCFA' : 'Prix négociable'}</p>
-    <p style="font-size:13px;color:#555;line-height:1.6;margin-bottom:10px;">${escapeHtml(p.description || '—')}</p>
+    <p style="color:#0288c5;font-weight:700;font-size:18px;margin-bottom:10px;">${Number(p.price) > 0 ? Number(p.price).toLocaleString('fr-FR') + ' FCFA' : 'Prix négociable'}</p>
+    <p style="font-size:13px;color:#44505c;line-height:1.6;margin-bottom:10px;">${escapeHtml(p.description || '—')}</p>
     <div class="notice">
       👤 <strong>Vendeur :</strong> ${escapeHtml(p.seller_name || '—')}<br>
       📞 <strong>Téléphone :</strong> ${escapeHtml(p.seller_phone || '—')}<br>

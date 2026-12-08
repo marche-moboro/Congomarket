@@ -198,7 +198,7 @@ function openPublishPage() {
   if (!currentSeller) { showPage('loginPage'); return; }
 
   const section = window._pubSection || 'B2'; // 'B2' Boutique | 'A' Grossiste | 'B1' Service
-  const isGrossiste = (section === 'A');
+  const isGrossiste = (section === 'A') || _isImportSeller();
 
   const qteSection = document.getElementById('pubQteSection');
   if (qteSection) qteSection.style.display = isGrossiste ? 'block' : 'none';
@@ -221,7 +221,7 @@ function populatePubOwnCategories() {
 
   // Réinitialise la sélection à chaque ouverture d'une nouvelle section
   hidden.value = '';
-  if (label) { label.textContent = 'Choisir une catégorie (facultatif)'; label.style.color = '#888'; }
+  if (label) { label.textContent = 'Choisir une catégorie (facultatif)'; label.style.color = '#6b7785'; }
   // Nouveau formulaire : le choix du prix repart à zéro à chaque ouverture
   if (typeof resetPricePicker === 'function') resetPricePicker('pub');
   const arrowEl = document.getElementById('pubOwnCategoryArrow');
@@ -230,7 +230,8 @@ function populatePubOwnCategories() {
 
   const section = window._pubSection || 'B2';
   let tree = null;
-  if (section === 'B2')      tree = typeof TREE_B2 !== 'undefined' ? TREE_B2 : null;
+  if (_isImportSeller() && typeof window.mbrImportTree === 'function') tree = window.mbrImportTree();
+  else if (section === 'B2')      tree = typeof TREE_B2 !== 'undefined' ? TREE_B2 : null;
   else if (section === 'A')  tree = typeof TREE_A  !== 'undefined' ? TREE_A  : null;
   else if (section === 'B1') tree = typeof TREE_B1 !== 'undefined' ? TREE_B1 : null;
 
@@ -298,7 +299,7 @@ function _selectPubCategory(id, label) {
   const hidden = document.getElementById('pubOwnCategory');
   const labelEl = document.getElementById('pubOwnCategoryLabel');
   if (hidden) hidden.value = id;
-  if (labelEl) { labelEl.textContent = label; labelEl.style.color = '#1a1a1a'; }
+  if (labelEl) { labelEl.textContent = label; labelEl.style.color = '#16222c'; }
   _togglePubCategoryList();
 }
 window._togglePubCategoryList = _togglePubCategoryList;
@@ -319,9 +320,14 @@ const _dashActionTitles = {
   mypromos:   'Mes promos — choisir une section',
 };
 
+// Compte fournisseur étranger : un seul espace de publication (rayons Importer + quantités)
+function _isImportSeller() { return !!(currentSeller && currentSeller.account_type === 'fournisseur_export'); }
+window._isImportSeller = _isImportSeller;
+
 function _dashAction(action) {
   if (!currentSeller) { showPage('loginPage'); return; }
   _pendingPubAction = action;
+  if (_isImportSeller()) { choosePubSection('I'); return; }
   const titleEl = document.getElementById('pubSectionChoiceTitle');
   if (titleEl) titleEl.innerText = _dashActionTitles[action] || 'Choisir une section';
   showPage('pubSectionChoicePage');
@@ -464,7 +470,7 @@ window.initHomeSidebarSwipe = initHomeSidebarSwipe;
     btn.dataset.autoArmed = '1';
     btn.dataset.autoOrigStyle = btn.getAttribute('style') || '';
     // Apparence : simple indicateur discret au lieu d'un gros bouton
-    btn.style.cssText = 'background:none;border:none;color:#888;font-size:13px;font-weight:600;padding:12px 0;cursor:pointer;width:100%;';
+    btn.style.cssText = 'background:none;border:none;color:#6b7785;font-size:13px;font-weight:600;padding:12px 0;cursor:pointer;width:100%;';
     btn.textContent = '⏳ Chargement…';
     io.observe(btn);
   }

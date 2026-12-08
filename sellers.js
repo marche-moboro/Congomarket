@@ -16,6 +16,17 @@ const BADGE_GOLD   = 50;
 // ================================================================
 // Normalise un numéro pour les liens wa.me (format international)
 // ================================================================
+// Fournisseurs étrangers : c'est Moboro qui parle aux clients (le numéro du fournisseur reste privé)
+function contactPhoneOf(seller) {
+  if (!seller) return '';
+  return seller.account_type === 'fournisseur_export' ? ADMIN_PHONE : (seller.phone || '');
+}
+function contactRefOf(seller) {
+  return seller && seller.account_type === 'fournisseur_export'
+    ? `\n🌍 Fournisseur : ${seller.full_name || ''} (${seller.code || seller.id || ''})` : '';
+}
+window.contactPhoneOf = contactPhoneOf;
+
 function formatWhatsApp(phone) {
   if (!phone) return '';
   let n = String(phone).replace(/[\s\-().]/g, '');
@@ -63,12 +74,12 @@ function renderQuantityTiers(basePrice, qteMin, tier1Price, qteMax, tier2Price) 
     rows.push([`${qteMax}+`, tier2Price != null ? tier2Price : base]);
   }
 
-  return `<div class="qty-tiers" style="margin:6px 0;border:1px solid #e8e8e8;border-radius:10px;overflow:hidden;background:#fff;">
-    <div style="background:#f5f7fb;padding:4px 8px;font-size:11px;font-weight:700;color:#555;">📦 Tarifs par quantité</div>
+  return `<div class="qty-tiers" style="margin:6px 0;border:1px solid #e3e8ee;border-radius:10px;overflow:hidden;background:#fff;">
+    <div style="background:#f3f6f9;padding:4px 8px;font-size:11px;font-weight:700;color:#44505c;">📦 Tarifs par quantité</div>
     ${rows.map(([range, price]) => `
-      <div style="display:flex;justify-content:space-between;padding:4px 8px;font-size:12px;border-top:1px solid #f0f0f0;">
-        <span style="color:#333;">${range} unités</span>
-        <span style="color:#1677FF;font-weight:700;">${formatPrice(price)} FCFA</span>
+      <div style="display:flex;justify-content:space-between;padding:4px 8px;font-size:12px;border-top:1px solid #edf0f4;">
+        <span style="color:#26313b;">${range} unités</span>
+        <span style="color:#0288c5;font-weight:700;">${formatPrice(price)} FCFA</span>
       </div>`).join('')}
   </div>`;
 }
@@ -93,7 +104,7 @@ function renderSpecsHtml(p) {
   if (p.couleur) chips.push(`🎨 ${escapeHtml(p.couleur)}`);
   if (p.matiere) chips.push(`🧵 ${escapeHtml(p.matiere)}`);
   return `<div class="product-specs" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;">
-    ${chips.map(c => `<span style="background:#f5f7fb;border:1px solid #e8e8e8;color:#555;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;">${c}</span>`).join('')}
+    ${chips.map(c => `<span style="background:#f3f6f9;border:1px solid #e3e8ee;color:#44505c;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;">${c}</span>`).join('')}
   </div>`;
 }
 window.renderSpecsHtml = renderSpecsHtml;
@@ -122,14 +133,14 @@ async function loadProductReviewsSummary(productId, elementId) {
       timeout
     ]);
     if (error || !data || data.length === 0) {
-      el.innerHTML = `<span style="font-size:11px;color:#999;">Aucun avis vérifié pour le moment</span>`;
+      el.innerHTML = `<span style="font-size:11px;color:#8b95a1;">Aucun avis vérifié pour le moment</span>`;
       return;
     }
     const avg = data.reduce((s, r) => s + r.rating, 0) / data.length;
-    el.innerHTML = `${renderStarsReadonly(avg)} <span style="font-size:12px;color:#666;">${avg.toFixed(1)} (${data.length} avis vérifiés)</span> <button onclick="openProductReviewsListModal('${productId}')" style="background:none;border:none;color:#1677FF;font-size:12px;text-decoration:underline;cursor:pointer;padding:0;margin-left:4px;">Voir plus</button>`;
+    el.innerHTML = `${renderStarsReadonly(avg)} <span style="font-size:12px;color:#55616d;">${avg.toFixed(1)} (${data.length} avis vérifiés)</span> <button onclick="openProductReviewsListModal('${productId}')" style="background:none;border:none;color:#0288c5;font-size:12px;text-decoration:underline;cursor:pointer;padding:0;margin-left:4px;">Voir plus</button>`;
   } catch (e) {
     console.error('loadProductReviewsSummary error (productId=' + productId + '):', e);
-    el.innerHTML = `<span style="font-size:11px;color:#999;">Aucun avis vérifié pour le moment</span>`;
+    el.innerHTML = `<span style="font-size:11px;color:#8b95a1;">Aucun avis vérifié pour le moment</span>`;
   }
 }
 
@@ -198,12 +209,12 @@ async function loadSellerReviewsSummary(sellerId) {
     const { data, error } = await db.from(TABLES.SELLER_REVIEWS)
       .select('rating').eq('seller_id', sellerId);
     if (error || !data || data.length === 0) {
-      el.innerHTML = `<span style="font-size:12px;color:#999;">Aucun avis vérifié pour le moment</span>`;
+      el.innerHTML = `<span style="font-size:12px;color:#8b95a1;">Aucun avis vérifié pour le moment</span>`;
       return;
     }
     const avg = data.reduce((s, r) => s + r.rating, 0) / data.length;
-    el.innerHTML = `${renderStarsReadonly(avg)} <span style="font-size:12px;color:#666;">${avg.toFixed(1)} (${data.length} avis)</span> ` +
-      `<button onclick="openSellerReviewsListModal('${sellerId}')" style="background:none;border:none;color:#1677FF;font-size:11px;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;">Voir plus</button>`;
+    el.innerHTML = `${renderStarsReadonly(avg)} <span style="font-size:12px;color:#55616d;">${avg.toFixed(1)} (${data.length} avis)</span> ` +
+      `<button onclick="openSellerReviewsListModal('${sellerId}')" style="background:none;border:none;color:#0288c5;font-size:11px;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;">Voir plus</button>`;
   } catch (e) { console.error('loadSellerReviewsSummary error:', e); }
 }
 
@@ -276,23 +287,23 @@ async function openSellerReviewsListModal(sellerId) {
       .order('created_at', { ascending: false });
 
     if (error || !data || data.length === 0) {
-      body.innerHTML = '<p style="text-align:center;color:#888;padding:20px 0;">Aucun avis pour le moment.</p>';
+      body.innerHTML = '<p style="text-align:center;color:#6b7785;padding:20px 0;">Aucun avis pour le moment.</p>';
       return;
     }
 
     body.innerHTML = data.map(r => `
-      <div style="border-bottom:1px solid #eee;padding:10px 0;">
+      <div style="border-bottom:1px solid #e8ecf0;padding:10px 0;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
           <strong style="font-size:13px;">${escapeHtml(r.client_name || 'Client')}</strong>
-          <span style="font-size:11px;color:#999;">${new Date(r.created_at).toLocaleDateString('fr-FR')}</span>
+          <span style="font-size:11px;color:#8b95a1;">${new Date(r.created_at).toLocaleDateString('fr-FR')}</span>
         </div>
         ${renderStarsReadonly(r.rating)}
-        ${r.comment ? `<p style="font-size:13px;color:#444;margin-top:4px;">${escapeHtml(r.comment)}</p>` : ''}
+        ${r.comment ? `<p style="font-size:13px;color:#3a4651;margin-top:4px;">${escapeHtml(r.comment)}</p>` : ''}
       </div>
     `).join('');
   } catch (e) {
     console.error('openSellerReviewsListModal error:', e);
-    body.innerHTML = '<p style="text-align:center;color:#f5222d;padding:20px 0;">Erreur de chargement.</p>';
+    body.innerHTML = '<p style="text-align:center;color:#c53030;padding:20px 0;">Erreur de chargement.</p>';
   }
 }
 
@@ -313,23 +324,23 @@ async function openProductReviewsListModal(productId) {
       .order('created_at', { ascending: false });
 
     if (error || !data || data.length === 0) {
-      body.innerHTML = '<p style="text-align:center;color:#888;padding:20px 0;">Aucun avis pour le moment.</p>';
+      body.innerHTML = '<p style="text-align:center;color:#6b7785;padding:20px 0;">Aucun avis pour le moment.</p>';
       return;
     }
 
     body.innerHTML = data.map(r => `
-      <div style="border-bottom:1px solid #eee;padding:10px 0;">
+      <div style="border-bottom:1px solid #e8ecf0;padding:10px 0;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
           <strong style="font-size:13px;">${escapeHtml(r.client_name || 'Client')}</strong>
-          <span style="font-size:11px;color:#999;">${new Date(r.created_at).toLocaleDateString('fr-FR')}</span>
+          <span style="font-size:11px;color:#8b95a1;">${new Date(r.created_at).toLocaleDateString('fr-FR')}</span>
         </div>
         ${renderStarsReadonly(r.rating)}
-        ${r.comment ? `<p style="font-size:13px;color:#444;margin-top:4px;">${escapeHtml(r.comment)}</p>` : ''}
+        ${r.comment ? `<p style="font-size:13px;color:#3a4651;margin-top:4px;">${escapeHtml(r.comment)}</p>` : ''}
       </div>
     `).join('');
   } catch (e) {
     console.error('openProductReviewsListModal error:', e);
-    body.innerHTML = '<p style="text-align:center;color:#f5222d;padding:20px 0;">Erreur de chargement.</p>';
+    body.innerHTML = '<p style="text-align:center;color:#c53030;padding:20px 0;">Erreur de chargement.</p>';
   }
 }
 
@@ -399,7 +410,7 @@ function _renderSimilarProductsPage(elementId) {
   if (!state || !el) return;
 
   if (state.list.length === 0) {
-    el.innerHTML = '<p style="text-align:center;color:#888;font-size:12px;">Aucun produit similaire trouvé.</p>';
+    el.innerHTML = '<p style="text-align:center;color:#6b7785;font-size:12px;">Aucun produit similaire trouvé.</p>';
     return;
   }
 
@@ -408,21 +419,21 @@ function _renderSimilarProductsPage(elementId) {
   const hasMore = shown < state.list.length;
 
   el.innerHTML = `
-    ${state.hideLabel ? '' : '<div style="font-size:12px;font-weight:700;color:#555;margin:10px 0 6px;">🔎 Produits similaires</div>'}
+    ${state.hideLabel ? '' : '<div style="font-size:12px;font-weight:700;color:#44505c;margin:10px 0 6px;">🔎 Produits similaires</div>'}
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
       ${visible.map(sp => `
         <div style="width:100px;cursor:pointer;" onclick="openSellerProducts('${sp.seller_id}', currentCategoryType || 'B', '${escapeHtml(sp.seller_category || '')}')">
           <img src="${escapeHtml(sp.image)}" onerror="this.src='https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=600'"
             style="width:100px;height:100px;object-fit:cover;border-radius:10px;">
-          <div style="font-size:11px;color:#333;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(sp.name)}</div>
-          <div style="font-size:11px;font-weight:700;color:#1677FF;">${priceLabel(sp.price)}</div>
+          <div style="font-size:11px;color:#26313b;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(sp.name)}</div>
+          <div style="font-size:11px;font-weight:700;color:#0288c5;">${priceLabel(sp.price)}</div>
         </div>
       `).join('')}
     </div>
     ${hasMore ? `
       <div style="text-align:center;margin-top:8px;">
         <button onclick="event.stopPropagation(); _loadMoreSimilarProducts('${elementId}')"
-          style="background:#1677FF;color:white;border:none;padding:8px 20px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer;">
+          style="background:#0288c5;color:white;border:none;padding:8px 20px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer;">
           Voir plus
         </button>
       </div>
@@ -443,7 +454,7 @@ window._loadMoreSimilarProducts = _loadMoreSimilarProducts;
 function getStarHtml(sellerId, entityType = 'seller', stars = 0, badge = null) {
   const storageKey = `star_${entityType}_${sellerId}`;
   const alreadyGiven = !!localStorage.getItem(storageKey);
-  const starColor = alreadyGiven ? '#fadb14' : '#e8e8e8';
+  const starColor = alreadyGiven ? '#fadb14' : '#e3e8ee';
   const title = alreadyGiven ? 'Vous avez déjà donné une étoile' : 'Donner une étoile';
 
   return `
@@ -456,7 +467,7 @@ function getStarHtml(sellerId, entityType = 'seller', stars = 0, badge = null) {
         ${alreadyGiven ? 'disabled' : ''}>
         <span style="color:${starColor};">⭐</span>
       </button>
-      <span class="star-count" style="font-size:13px;font-weight:700;color:#555;">${stars} étoile${stars > 1 ? 's' : ''}</span>
+      <span class="star-count" style="font-size:13px;font-weight:700;color:#44505c;">${stars} étoile${stars > 1 ? 's' : ''}</span>
       ${getBadgeHtml(stars, badge)}
     </div>`;
 }
@@ -519,7 +530,7 @@ const countEl = row ? row.querySelector('.star-count') : null;
 // Contact WhatsApp rapide depuis le zoom — message pré-rempli
 // ================================================================
 function contactSellerWhatsApp(product, seller) {
-  if (!seller || !seller.phone) {
+  if (!seller || !contactPhoneOf(seller)) {
     showToast('Numéro du vendeur indisponible', 'error');
     return;
   }
@@ -527,9 +538,9 @@ function contactSellerWhatsApp(product, seller) {
     `Bonjour 👋, je suis intéressé(e) par ce produit :\n` +
     `🛍️ ${product.name} — ${priceLabel(product.price)}\n` +
     (product.image ? `📷 Photo : ${product.image}\n` : '') +
-    `\nEst-il toujours disponible ? Quel est le prix pour plusieurs unités ?`;
+    `\nEst-il toujours disponible ? Quel est le prix pour plusieurs unités ?` + contactRefOf(seller);
 
-  window.open(`https://wa.me/${formatWhatsApp(seller.phone)}?text=${encodeURIComponent(message)}`, '_blank');
+  window.open(`https://wa.me/${formatWhatsApp(contactPhoneOf(seller))}?text=${encodeURIComponent(message)}`, '_blank');
 }
 window.contactSellerWhatsApp = contactSellerWhatsApp;
 
@@ -575,7 +586,7 @@ document.getElementById('productsList').innerHTML =
   if (error) {
     console.error('openCategory error:', JSON.stringify(error));
     document.getElementById('productsList').innerHTML =
-      '<p style="text-align:center;padding:20px;color:#888;">Erreur de chargement.</p>';
+      '<p style="text-align:center;padding:20px;color:#6b7785;">Erreur de chargement.</p>';
     return;
   }
 
@@ -645,7 +656,7 @@ const { data: sellers, error, count } = await query
   .range(from, to);
 
     if (error) {
-      list.innerHTML = '<p style="text-align:center;padding:20px;color:#888;">Erreur de chargement.</p>';
+      list.innerHTML = '<p style="text-align:center;padding:20px;color:#6b7785;">Erreur de chargement.</p>';
       return;
     }
 
@@ -654,7 +665,7 @@ const { data: sellers, error, count } = await query
     if (!append) list.innerHTML = '';
 
     if (!sellers || sellers.length === 0) {
-      if (!append) list.innerHTML = '<p style="text-align:center;padding:20px;color:#888;">Aucun vendeur dans cette catégorie.</p>';
+      if (!append) list.innerHTML = '<p style="text-align:center;padding:20px;color:#6b7785;">Aucun vendeur dans cette catégorie.</p>';
       return;
     }
 
@@ -671,7 +682,7 @@ const { data: sellers, error, count } = await query
             class="seller-image"
             onerror="this.src='https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=200'">
           <div class="seller-info">
-            <h3>${escapeHtml(seller.full_name)} ${seller.is_reliable ? '<span style="background:#e6fffb;border:1px solid #08979c;color:#08979c;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;display:inline-flex;align-items:center;gap:3px;vertical-align:middle;">✅ Vendeur fiable</span>' : ''}</h3>
+            <h3>${escapeHtml(seller.full_name)} ${seller.is_reliable ? '<span style="background:#e7f7f8;border:1px solid #0b7c86;color:#0b7c86;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;display:inline-flex;align-items:center;gap:3px;vertical-align:middle;">✅ Vendeur fiable</span>' : ''}</h3>
             <p class="seller-location">📍 ${escapeHtml(seller.quartier)}, ${escapeHtml(seller.ville)}</p>
             <p class="seller-desc">${escapeHtml(seller.description)}</p>
             ${getStarHtml(seller.id, 'seller', seller.stars || 0, seller.badge || null)}
@@ -680,12 +691,12 @@ const { data: sellers, error, count } = await query
         <div class="seller-actions">
           <button class="view-btn" onclick="openSellerProducts('${seller.id}', '${currentCategoryType}', '${escapeHtml(catId || '')}')">📦 Publications</button>
           <button class="view-btn promo-btn" onclick="openSellerPromos('${seller.id}', '${escapeHtml(seller.full_name)}')">🔥 Promos</button>
-         <a href="https://wa.me/${formatWhatsApp(seller.phone)}" target="_blank" class="contact-btn"
+         <a href="https://wa.me/${formatWhatsApp(contactPhoneOf(seller))}" target="_blank" class="contact-btn"
             onclick="trackWhatsappClick('${seller.id}', '${seller.account_type || ''}')">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             Contacter
           </a>
-          <a href="tel:${formatWhatsApp(seller.phone)}" class="call-btn" title="Appeler">
+          <a href="tel:${formatWhatsApp(contactPhoneOf(seller))}" class="call-btn" title="Appeler">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.57.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.57 1 1 0 01-.25 1.01l-2.2 2.21z"/></svg>
           </a> 
         </div>
@@ -697,7 +708,7 @@ const { data: sellers, error, count } = await query
     if (loaded < _sellersTotal) {
       list.insertAdjacentHTML('beforeend', `
         <div id="loadMoreSellers" style="text-align:center;padding:16px;">
-          <button onclick="loadMoreSellers()" style="background:#1677FF;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">
+          <button onclick="loadMoreSellers()" style="background:#0288c5;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">
             Voir plus 
           </button>
         </div>
@@ -705,7 +716,7 @@ const { data: sellers, error, count } = await query
     }
 
   } catch (e) {
-    list.innerHTML = '<p style="text-align:center;padding:20px;color:#888;">Erreur réseau.</p>';
+    list.innerHTML = '<p style="text-align:center;padding:20px;color:#6b7785;">Erreur réseau.</p>';
   }
 }
 
@@ -739,8 +750,8 @@ async function openSellerProducts(sellerId, type, categoryId) {
       '📍 ' + seller.quartier + ', ' + seller.ville;
     document.getElementById('sellerNameMeta').innerHTML = `
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span style="font-weight:700;font-size:14px;color:#222;">🏪 Boutique ${escapeHtml(seller.full_name)}</span>
-        ${seller.phone ? `<a href="tel:+${formatWhatsApp(seller.phone)}" class="call-btn call-btn-sm" title="Appeler">
+        <span style="font-weight:700;font-size:14px;color:#16222c;">🏪 Boutique ${escapeHtml(seller.full_name)}</span>
+        ${contactPhoneOf(seller) ? `<a href="tel:+${formatWhatsApp(contactPhoneOf(seller))}" class="call-btn call-btn-sm" title="Appeler">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.57.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.57 1 1 0 01-.25 1.01l-2.2 2.21z"/></svg>
         </a>` : ''}
         <button class="review-btn-sm" onclick="openSellerReviewModal('${seller.id}')">✍️ Un avis</button>
@@ -797,7 +808,7 @@ async function openSellerProducts(sellerId, type, categoryId) {
 // prix (badge rouge), nom (bandeau bas), avis (bandeau bas)
 // ================================================================
 function _productCardHtml(p, showSeller) {
-  const isGrossiste = typeof TREE_A_IDS !== 'undefined' && TREE_A_IDS.has(p.seller_category);
+  const isGrossiste = (typeof TREE_A_IDS !== 'undefined' && TREE_A_IDS.has(p.seller_category)) || (p.sellers && p.sellers.account_type === 'fournisseur_export' && p.qte_min);
   const tierLine = isGrossiste ? renderQuantityTiersCompact(p) : '';
   const sellerLine = (showSeller && p.sellers)
     ? `<div class="product-seller-overlay" onclick="event.stopPropagation(); openSellerProducts('${p.sellers.id}', currentCategoryType || 'B', '${escapeHtml(p.seller_category || '')}')">🏪 ${escapeHtml(p.sellers.full_name)}</div>`
@@ -840,7 +851,7 @@ function renderProducts(products, type) {
   const list = document.getElementById('productsList');
 
   if (!products.length) {
-    list.innerHTML = '<p style="text-align:center;padding:20px;color:#888;">Aucune publication pour le moment.</p>';
+    list.innerHTML = '<p style="text-align:center;padding:20px;color:#6b7785;">Aucune publication pour le moment.</p>';
     return;
   }
   list.innerHTML = '';
@@ -886,7 +897,7 @@ function _appendProducts(type) {
   if (loaded < _productsAll.length) {
     list.insertAdjacentHTML('beforeend', `
       <div id="loadMoreProducts" style="text-align:center;padding:16px;">
-        <button onclick="loadMoreProducts()" style="background:#1677FF;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">
+        <button onclick="loadMoreProducts()" style="background:#0288c5;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">
           Voir plus
         </button>
       </div>
@@ -913,8 +924,8 @@ function _renderProductsGroupedBySeller() {
 list.innerHTML = groups.map(g => `
     <div class="seller-group" style="margin-bottom:24px;">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;flex-wrap:wrap;">
-        <h2 style="font-size:15px;font-weight:700;color:#222;margin:0;">${isMultiServices ? escapeHtml(g.seller.full_name) : '🏪 Boutique ' + escapeHtml(g.seller.full_name)}</h2>
-        ${g.seller.phone ? `<a href="tel:+${formatWhatsApp(g.seller.phone)}" class="call-btn call-btn-sm" title="Appeler">
+        <h2 style="font-size:15px;font-weight:700;color:#16222c;margin:0;">${isMultiServices ? escapeHtml(g.seller.full_name) : '🏪 Boutique ' + escapeHtml(g.seller.full_name)}</h2>
+        ${contactPhoneOf(g.seller) ? `<a href="tel:+${formatWhatsApp(contactPhoneOf(g.seller))}" class="call-btn call-btn-sm" title="Appeler">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.57.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.57 1 1 0 01-.25 1.01l-2.2 2.21z"/></svg>
         </a>` : ''}
         <button class="review-btn-sm" onclick="openSellerReviewModal('${g.seller.id}')">✍️ Un avis</button>
@@ -993,16 +1004,16 @@ async function loadSimilarSellers(sellerId, category, products) {
     if (!ranked.length) return _loadSimilarSellersByCategory(sellerId, category);
     block.innerHTML = `
       <div style="padding:4px 15px 30px;">
-        <div style="font-size:13px;font-weight:700;color:#555;margin-bottom:2px;">🏪 Vendeurs similaires</div>
-        <div style="font-size:11px;color:#888;margin-bottom:8px;">Ils publient les mêmes produits</div>
+        <div style="font-size:13px;font-weight:700;color:#44505c;margin-bottom:2px;">🏪 Vendeurs similaires</div>
+        <div style="font-size:11px;color:#6b7785;margin-bottom:8px;">Ils publient les mêmes produits</div>
         <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:12px 8px;">
           ${ranked.map(({ s }) => `
             <div style="text-align:center;cursor:pointer;" onclick="openSellerProducts('${s.id}', currentCategoryType || 'B', '${escapeHtml(topCat || '')}')">
               <img src="${escapeHtml(s.photo) || 'https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=200'}"
                 onerror="this.src='https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=200'"
                 style="width:70px;height:70px;border-radius:50%;object-fit:cover;">
-              <div style="font-size:11px;font-weight:600;color:#222;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(s.full_name)}</div>
-              <div style="font-size:10px;color:#888;">⭐ ${s.stars || 0}</div>
+              <div style="font-size:11px;font-weight:600;color:#16222c;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(s.full_name)}</div>
+              <div style="font-size:10px;color:#6b7785;">⭐ ${s.stars || 0}</div>
             </div>
           `).join('')}
         </div>
@@ -1032,15 +1043,15 @@ async function _loadSimilarSellersByCategory(sellerId, category) {
     if (error || !sellers || sellers.length === 0) { block.innerHTML = ''; return; }
     block.innerHTML = `
       <div style="padding:4px 15px 30px;">
-        <div style="font-size:13px;font-weight:700;color:#555;margin-bottom:8px;">🏪 Vendeurs similaires</div>
+        <div style="font-size:13px;font-weight:700;color:#44505c;margin-bottom:8px;">🏪 Vendeurs similaires</div>
         <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:12px 8px;">
           ${sellers.map(s => `
             <div style="text-align:center;cursor:pointer;" onclick="openSellerProducts('${s.id}', currentCategoryType || 'B', '${escapeHtml(category || '')}')">
               <img src="${escapeHtml(s.photo) || 'https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=200'}"
                 onerror="this.src='https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=200'"
                 style="width:70px;height:70px;border-radius:50%;object-fit:cover;">
-              <div style="font-size:11px;font-weight:600;color:#222;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(s.full_name)}</div>
-              <div style="font-size:10px;color:#888;">⭐ ${s.stars || 0}</div>
+              <div style="font-size:11px;font-weight:600;color:#16222c;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(s.full_name)}</div>
+              <div style="font-size:10px;color:#6b7785;">⭐ ${s.stars || 0}</div>
             </div>
           `).join('')}
         </div>
@@ -1323,7 +1334,7 @@ function _homeHasMore(st) {
 function _homeMoreButtonHtml() {
   return `<div id="homeMoreWrap" style="grid-column:1 / -1;text-align:center;padding:10px 0 8px;">
     <button onclick="homeLoadMore()"
-      style="background:#1677FF;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">
+      style="background:#0288c5;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">
       Voir plus
     </button>
   </div>`;
@@ -1374,7 +1385,7 @@ async function loadHomeFeed() {
 
       if (error) {
         console.error('loadHomeFeed error:', JSON.stringify(error));
-        list.innerHTML = '<p style="grid-column:1 / -1;text-align:center;padding:20px;color:#888;">Erreur de chargement.</p>';
+        list.innerHTML = '<p style="grid-column:1 / -1;text-align:center;padding:20px;color:#6b7785;">Erreur de chargement.</p>';
         return;
       }
       all = all.concat(data || []);
@@ -1385,7 +1396,7 @@ async function loadHomeFeed() {
 
     if (!all.length) {
       _homeState = null;
-      list.innerHTML = '<p style="grid-column:1 / -1;text-align:center;padding:20px;color:#888;">Aucune publication pour le moment.</p>';
+      list.innerHTML = '<p style="grid-column:1 / -1;text-align:center;padding:20px;color:#6b7785;">Aucune publication pour le moment.</p>';
       return;
     }
 
@@ -1397,7 +1408,7 @@ async function loadHomeFeed() {
     if (_sidebarContext === 'home') _populateHomeSidebarSellersFromProducts(_homeFeedProducts);
   } catch (e) {
     console.error('loadHomeFeed exception:', e);
-    list.innerHTML = '<p style="grid-column:1 / -1;text-align:center;padding:20px;color:#888;">Erreur de chargement.</p>';
+    list.innerHTML = '<p style="grid-column:1 / -1;text-align:center;padding:20px;color:#6b7785;">Erreur de chargement.</p>';
   }
 }
 window.loadHomeFeed = loadHomeFeed;
@@ -1430,7 +1441,7 @@ function _populateHomeSidebarSellersFromProducts(products) {
         </div>
       </div>
     `).join('')
-    : '<p style="font-size:12px;color:#888;padding:6px;">Aucun vendeur.</p>';
+    : '<p style="font-size:12px;color:#6b7785;padding:6px;">Aucun vendeur.</p>';
 }
 window._populateHomeSidebarSellersFromProducts = _populateHomeSidebarSellersFromProducts;
 
@@ -1787,8 +1798,8 @@ const TUTORIAL_SLIDES_VENDEUR = [
     title: 'Comment crée ton compte',
     text: "Cliquez sur COMPTE puis sur S'INSCRIRE. Un seul compte donne accès aux 3 sections ,.",
     mockup: `
-      <div class="tm-btn" style="background:linear-gradient(135deg,#1677FF,#0d5bd1);">🛒 Vendeur, Grossiste &amp; Service</div>
-      <div class="tm-btn" style="background:linear-gradient(135deg,#fa8c16,#d46b08);">🛵 Transport</div>
+      <div class="tm-btn" style="background:linear-gradient(135deg,#0288c5,#016a9b);">🛒 Vendeur, Grossiste &amp; Service</div>
+      <div class="tm-btn" style="background:linear-gradient(135deg,#f0950f, #de8008);">🛵 Transport</div>
       <div class="tutorial-mockup-caption">Page "Type de compte"</div>
     `
   },
@@ -1798,10 +1809,10 @@ const TUTORIAL_SLIDES_VENDEUR = [
     text: "Une fois inscrit, note bien ton code vendeur — il te servira, avec ton PIN, à te connecter à chaque fois.",
     mockup: `
       <div class="tm-card" style="text-align:center;padding:14px;">
-        <div style="font-size:12.5px;color:#389e0d;font-weight:700;">🎉 Compte créé avec succès !</div>
-        <div style="margin-top:10px;padding:10px;background:#f0f7ff;border-radius:10px;">
-          <div style="font-size:10.5px;color:#888;">Votre code vendeur :</div>
-          <div style="font-size:19px;letter-spacing:3px;font-weight:700;color:#1677FF;">MBR0001A</div>
+        <div style="font-size:12.5px;color:#23804a;font-weight:700;">🎉 Compte créé avec succès !</div>
+        <div style="margin-top:10px;padding:10px;background:#eef7fc;border-radius:10px;">
+          <div style="font-size:10.5px;color:#6b7785;">Votre code vendeur :</div>
+          <div style="font-size:19px;letter-spacing:3px;font-weight:700;color:#0288c5;">MBR0001A</div>
         </div>
       </div>
       <div class="tutorial-mockup-caption">Page de confirmation d'inscription</div>
@@ -1817,9 +1828,9 @@ const TUTORIAL_SLIDES_VENDEUR = [
     title: 'Choisis une section',
     text: "Chaque publication commence par ce choix : où veux-tu vendre ce produit ?",
     mockup: `
-      <div class="tm-btn" style="background:linear-gradient(135deg,#52c41a,#389e0d);">🛍️ Boutiques &amp; Vendeurs</div>
-      <div class="tm-btn" style="background:linear-gradient(135deg,#1677FF,#0d5bd1);">🏭 Grossiste</div>
-      <div class="tm-btn" style="background:linear-gradient(135deg,#fa8c16,#d46b08);">⭐ Service</div>
+      <div class="tm-btn" style="background:linear-gradient(135deg,#2e9e5b,#23804a);">🛍️ Boutiques &amp; Vendeurs</div>
+      <div class="tm-btn" style="background:linear-gradient(135deg,#0288c5,#016a9b);">🏭 Grossiste</div>
+      <div class="tm-btn" style="background:linear-gradient(135deg,#f0950f, #de8008);">⭐ Service</div>
     `
   },
   {
@@ -1830,7 +1841,7 @@ const TUTORIAL_SLIDES_VENDEUR = [
       <div class="tm-input">Nom du produit *</div>
       <div class="tm-input">💰 Prix (FCFA) *</div>
       <div class="tm-input">📂 Choisir une catégorie *</div>
-      <div class="tm-btn" style="background:#1677FF;margin-top:4px;">📷 Ajouter une photo</div>
+      <div class="tm-btn" style="background:#0288c5;margin-top:4px;">📷 Ajouter une photo</div>
     `
   },
   {
@@ -1843,8 +1854,8 @@ const TUTORIAL_SLIDES_VENDEUR = [
         <div class="tm-card-name">Mon produit</div>
         <div class="tm-card-price">15 000 FCFA</div>
         <div class="tm-row" style="margin-top:8px;">
-          <div class="tm-btn" style="background:#1677FF;font-size:11px;padding:7px;">✏️ Modifier</div>
-          <div class="tm-btn" style="background:#ff4d4f;font-size:11px;padding:7px;">🗑 Supprimer</div>
+          <div class="tm-btn" style="background:#0288c5;font-size:11px;padding:7px;">✏️ Modifier</div>
+          <div class="tm-btn" style="background:#d64545;font-size:11px;padding:7px;">🗑 Supprimer</div>
         </div>
       </div>
     `
@@ -1854,8 +1865,8 @@ const TUTORIAL_SLIDES_VENDEUR = [
     title: 'Modifie un prix',
     text: "Dans Modifier, change n'importe quelle information — le prix, le nom, la photo — puis enregistre.",
     mockup: `
-      <div class="tm-input" style="border-color:#1677FF;color:#333;">💰 15 000 → 12 000 FCFA</div>
-      <div class="tm-btn" style="background:#52c41a;">💾 Enregistrer</div>
+      <div class="tm-input" style="border-color:#0288c5;color:#26313b;">💰 15 000 → 12 000 FCFA</div>
+      <div class="tm-btn" style="background:#2e9e5b;">💾 Enregistrer</div>
     `
   },
   {
@@ -1863,7 +1874,7 @@ const TUTORIAL_SLIDES_VENDEUR = [
     title: 'Mets en promo',
     text: "Envoyer en promo pour booster tes ventes avec un prix temporaire réduit, suivi dans Mes promos.",
     mockup: `
-      <div class="tm-btn" style="background:linear-gradient(135deg,#ff4d4f,#d42020);">🔥 Envoyer en promo</div>
+      <div class="tm-btn" style="background:linear-gradient(135deg,#d64545,#c53030);">🔥 Envoyer en promo</div>
     `
   },
   {
@@ -1886,11 +1897,11 @@ const TUTORIAL_SLIDES_ACHETEUR = [
     text: "Chaque section a son propre catalogue — accessibles depuis la barre du bas.",
     mockup: `
       <div class="tm-section-header"><span>🛍️ Boutiques &amp; Vendeurs/ 🏠Acceuil</span></div>
-      <p style="font-size:11px;color:#888;text-align:left;margin:0 0 8px;">Vente au détail, tout type de produits</p>
+      <p style="font-size:11px;color:#6b7785;text-align:left;margin:0 0 8px;">Vente au détail, tout type de produits</p>
       <div class="tm-section-header"><span>🏭 Grossiste</span></div>
-      <p style="font-size:11px;color:#888;text-align:left;margin:0 0 8px;">Achats en grande quantité, prix de gros</p>
+      <p style="font-size:11px;color:#6b7785;text-align:left;margin:0 0 8px;">Achats en grande quantité, prix de gros</p>
       <div class="tm-section-header"><span>⭐ Service</span></div>
-      <p style="font-size:11px;color:#888;text-align:left;margin:0;">Prestataires : plombier, coiffeur, restaurant...</p>
+      <p style="font-size:11px;color:#6b7785;text-align:left;margin:0;">Prestataires : plombier, coiffeur, restaurant...</p>
     `
   },
   {
@@ -1923,8 +1934,8 @@ const TUTORIAL_SLIDES_ACHETEUR = [
         <div class="tm-card-price">15 000 FCFA</div>
         <div class="tm-row" style="margin-top:8px;justify-content:center;">
           <div class="tm-icon-btn" style="background:#25D366;">💬</div>
-          <div class="tm-icon-btn" style="background:#1677FF;">📞</div>
-          <div class="tm-icon-btn" style="background:#1677FF;">🛒</div>
+          <div class="tm-icon-btn" style="background:#0288c5;">📞</div>
+          <div class="tm-icon-btn" style="background:#0288c5;">🛒</div>
         </div>
       </div>
     `
@@ -1936,7 +1947,7 @@ const TUTORIAL_SLIDES_ACHETEUR = [
     mockup: `
       <div class="tm-card" style="text-align:center;">
         <div class="tm-stars">★★★★☆</div>
-        <div style="font-size:12px;color:#666;margin-top:4px;">4.2 (12 avis vérifiés)</div>
+        <div style="font-size:12px;color:#55616d;margin-top:4px;">4.2 (12 avis vérifiés)</div>
       </div>
     `
   },
@@ -1954,8 +1965,8 @@ const TUTORIAL_SLIDES_LIVREUR = [
     title: 'Comment créé ton compte pour le Taxi',
     text: "Cliquez sur COMPTE visible sur la barre en bas puis S'INSCRIRE en suite choisis � TRANSPORT pour rejoindre le réseau de Taxi sur Moboro.",
     mockup: `
-      <div class="tm-btn" style="background:linear-gradient(135deg,#1677FF,#0d5bd1);">🛒 Vendeur, Grossiste &amp; Service</div>
-      <div class="tm-btn" style="background:linear-gradient(135deg,#fa8c16,#d46b08);">🛵 Transport</div>
+      <div class="tm-btn" style="background:linear-gradient(135deg,#0288c5,#016a9b);">🛒 Vendeur, Grossiste &amp; Service</div>
+      <div class="tm-btn" style="background:linear-gradient(135deg,#f0950f, #de8008);">🛵 Transport</div>
       <div class="tutorial-mockup-caption">Page "Type de compte"</div>
     `
   },
@@ -1977,7 +1988,7 @@ const TUTORIAL_SLIDES_LIVREUR = [
     mockup: `
       <div class="tm-input">Ton PIN (minimum 4 chiffres)</div>
       <div class="tm-input">Confirmer ton PIN</div>
-      <div class="tm-btn" style="background:linear-gradient(135deg,#fa8c16,#d46b08);">🚚 Créer mon compte</div>
+      <div class="tm-btn" style="background:linear-gradient(135deg,#f0950f, #de8008);">🚚 Créer mon compte</div>
     `
   },
   {
@@ -1986,10 +1997,10 @@ const TUTORIAL_SLIDES_LIVREUR = [
     text: "Inscription réussie ! Note bien ton code livreur(capture d'écran)— il te servira, avec ton PIN, à te connecter.",
     mockup: `
       <div class="tm-card" style="text-align:center;padding:14px;">
-        <div style="font-size:12.5px;color:#389e0d;font-weight:700;">🎉 Inscription réussie !</div>
-        <div style="margin-top:10px;padding:10px;background:#fff7e6;border-radius:10px;">
-          <div style="font-size:10.5px;color:#888;">Votre code livreur :</div>
-          <div style="font-size:19px;letter-spacing:3px;font-weight:700;color:#fa8c16;">MBRL001A</div>
+        <div style="font-size:12.5px;color:#23804a;font-weight:700;">🎉 Inscription réussie !</div>
+        <div style="margin-top:10px;padding:10px;background:#fff6e6;border-radius:10px;">
+          <div style="font-size:10.5px;color:#6b7785;">Votre code livreur :</div>
+          <div style="font-size:19px;letter-spacing:3px;font-weight:700;color:#e8890c;">MBRL001A</div>
         </div>
       </div>
       <div class="tutorial-mockup-caption">Page de confirmation d'inscription</div>
@@ -2005,7 +2016,7 @@ const TUTORIAL_SLIDES_LIVREUR = [
         <div class="tm-input" style="margin:0;flex:1;">À...</div>
         <div class="tm-input" style="margin:0;width:56px;">FCFA</div>
       </div>
-      <div class="tm-btn" style="background:linear-gradient(135deg,#52c41a,#389e0d);margin-top:6px;">💾 Sauvegarder la grille</div>
+      <div class="tm-btn" style="background:linear-gradient(135deg,#2e9e5b,#23804a);margin-top:6px;">💾 Sauvegarder la grille</div>
     `
   },
   {
@@ -2223,7 +2234,7 @@ async function _openGroupPage(tree, title, ctx) {
     if (error) {
       console.error('_openGroupPage error:', JSON.stringify(error));
       document.getElementById('productsList').innerHTML =
-        '<p style="text-align:center;padding:20px;color:#888;">Erreur de chargement.</p>';
+        '<p style="text-align:center;padding:20px;color:#6b7785;">Erreur de chargement.</p>';
       return;
     }
 
@@ -2398,15 +2409,122 @@ function _mainCategories() {
   });
 }
 window._homeMainCats = [];
+var _catSliderTimers = [];
 function renderHomeCategories() {
   const box = document.getElementById('homeCatGrid');
   if (!box) return;
   window._homeMainCats = _mainCategories();
   box.innerHTML = window._homeMainCats.map((c, i) =>
     '<button type="button" class="home-cat-item" onclick="openMainCategory(' + i + ')">' +
-      '<span class="home-cat-ico">' + c.emoji + '</span>' +
+      '<span class="home-cat-ico" id="homeCatIco' + i + '">' + c.emoji + '</span>' +
       '<span class="home-cat-label">' + escapeHtml(c.label) + '</span></button>'
   ).join('');
+  _loadHomeCatPhotos();
+}
+
+// ---- Photos défilantes dans chaque tuile (5 dernières photos de produits de la catégorie) ----
+const CAT_PHOTOS_COUNT = 5;
+const CAT_PHOTOS_CACHE_KEY = 'mbr_cat_photos_v2';
+const CAT_PHOTOS_TTL = 15 * 60 * 1000;
+
+function _catThumb(url) {
+  url = String(url || '');
+  if (url.indexOf('ik.imagekit.io') > -1 && url.indexOf('tr=') < 0) {
+    return url + (url.indexOf('?') > -1 ? '&' : '?') + 'tr=w-220,h-220,c-at_max,q-70';
+  }
+  return url;
+}
+
+// Pour chaque catégorie : on prend les vendeurs les mieux classés (même règle que la page Vendeurs :
+// position manuelle de l'admin, sinon le plus de publications dans la catégorie),
+// puis la photo du premier produit de chacun des 5 premiers vendeurs.
+async function _fetchCatPhotos(cats) {
+  return Promise.all(cats.map(async (c) => {
+    try {
+      const { data: prods } = await db.from(TABLES.PRODUCTS)
+        .select('seller_id, image, images, created_at')
+        .in('seller_category', c.ids)
+        .eq('is_active', true)
+        .order('created_at', { ascending: false })
+        .limit(400);
+      if (!prods || !prods.length) return [];
+      const counts = {}, bySeller = {};
+      prods.forEach(p => {
+        let u = p.image || (Array.isArray(p.images) && p.images[0]) || '';
+        counts[p.seller_id] = (counts[p.seller_id] || 0) + 1;
+        if (typeof u === 'string' && /^https?:\/\//i.test(u)) (bySeller[p.seller_id] = bySeller[p.seller_id] || []).push(u);
+      });
+      const { data: sellers } = await db.from(TABLES.SELLERS)
+        .select('id, is_blocked, is_active, position_boutique')
+        .in('id', Object.keys(counts))
+        .eq('is_blocked', false)
+        .eq('is_active', true);
+      const ranked = (sellers || []).filter(s => bySeller[s.id]).sort((a, b) => {
+        const ah = a.position_boutique !== null && a.position_boutique !== undefined;
+        const bh = b.position_boutique !== null && b.position_boutique !== undefined;
+        if (ah && bh) return a.position_boutique - b.position_boutique;
+        if (ah) return -1;
+        if (bh) return 1;
+        return counts[b.id] - counts[a.id];
+      }).slice(0, CAT_PHOTOS_COUNT);
+      const out = [], seen = {};
+      for (let round = 0; out.length < CAT_PHOTOS_COUNT && round < CAT_PHOTOS_COUNT; round++) {
+        let added = false;
+        ranked.forEach(s => {
+          const u = bySeller[s.id][round];
+          if (u && !seen[u] && out.length < CAT_PHOTOS_COUNT) { seen[u] = 1; out.push(u); added = true; }
+        });
+        if (!added) break;
+      }
+      return out;
+    } catch (e) { return []; }
+  }));
+}
+
+function _stopCatSliders() { _catSliderTimers.forEach(t => { clearTimeout(t); clearInterval(t); }); _catSliderTimers = []; }
+
+function _applyCatPhotos(lists) {
+  _stopCatSliders();
+  lists.forEach((photos, i) => {
+    const ico = document.getElementById('homeCatIco' + i);
+    if (!ico || !photos || !photos.length) return;         // pas de photo : on garde l'icône
+    const imgs = photos.map(_catThumb);
+    const slides = imgs.length > 1 ? imgs.concat(imgs[0]) : imgs;
+    ico.classList.add('has-photos');
+    ico.innerHTML = '<span class="cat-track">' + slides.map((u, k) =>
+      '<img src="' + escapeHtml(u) + '" alt="" decoding="async"' + (k > 1 ? ' loading="lazy"' : '') + ' onerror="this.style.visibility=\'hidden\'">'
+    ).join('') + '</span>';
+    if (imgs.length < 2) return;
+    const track = ico.firstChild; let pos = 0; const n = imgs.length;
+    function step() {
+      if (document.hidden || !ico.offsetParent) return;     // en pause si la page n'est pas visible
+      pos++;
+      track.style.transition = 'transform .7s ease';
+      track.style.transform = 'translateX(-' + (pos * 100) + '%)';
+      if (pos === n) {                                      // dernière = copie de la 1re : on revient au début sans à-coup
+        _catSliderTimers.push(setTimeout(() => {
+          track.style.transition = 'none'; track.style.transform = 'translateX(0)'; pos = 0;
+        }, 750));
+      }
+    }
+    _catSliderTimers.push(setTimeout(() => { _catSliderTimers.push(setInterval(step, 2800)); }, (i % 6) * 450));
+  });
+}
+
+async function _loadHomeCatPhotos() {
+  const cats = window._homeMainCats || [];
+  if (!cats.length || typeof db === 'undefined') return;
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(CAT_PHOTOS_CACHE_KEY) || 'null'); } catch (e) {}
+  const sig = cats.map(c => c.ids.join(',')).join('|');
+  if (cached && cached.sig === sig && Array.isArray(cached.lists)) {
+    _applyCatPhotos(cached.lists);                          // affichage immédiat depuis le cache
+    if (Date.now() - cached.t < CAT_PHOTOS_TTL) return;
+  }
+  const lists = await _fetchCatPhotos(cats);
+  if (!lists.some(l => l.length)) return;
+  try { localStorage.setItem(CAT_PHOTOS_CACHE_KEY, JSON.stringify({ t: Date.now(), sig, lists })); } catch (e) {}
+  if (!cached || JSON.stringify(cached.lists) !== JSON.stringify(lists)) _applyCatPhotos(lists);
 }
 window.renderHomeCategories = renderHomeCategories;
 
@@ -2435,7 +2553,7 @@ async function openMainCategory(i) {
     if (villeFilter) query = query.ilike('sellers.ville', `%${villeFilter}%`);
     const { data, error } = await query.order('created_at', { ascending: false });
     if (error) {
-      document.getElementById('productsList').innerHTML = '<p style="text-align:center;padding:20px;color:#888;">Erreur de chargement.</p>';
+      document.getElementById('productsList').innerHTML = '<p style="text-align:center;padding:20px;color:#6b7785;">Erreur de chargement.</p>';
       return;
     }
     renderProducts(data || [], 'B');
@@ -2473,13 +2591,13 @@ async function openVendeursPage() {
     _vendeursShown = 0;
     list.innerHTML = '';
     if (!_vendeursAll.length) {
-      list.innerHTML = '<p style="text-align:center;padding:30px;color:#888;">Aucun vendeur pour le moment.</p>';
+      list.innerHTML = '<p style="text-align:center;padding:30px;color:#6b7785;">Aucun vendeur pour le moment.</p>';
       return;
     }
     _appendVendeurs();
   } catch (e) {
     console.error('openVendeursPage error:', e);
-    list.innerHTML = '<p style="text-align:center;padding:30px;color:#888;">Erreur de chargement.</p>';
+    list.innerHTML = '<p style="text-align:center;padding:30px;color:#6b7785;">Erreur de chargement.</p>';
   }
 }
 
@@ -2494,8 +2612,8 @@ function _appendVendeurs() {
     const r = _vendeursReviews[s.id];
     const avg = r && r.n ? r.sum / r.n : 0;
     const avis = r && r.n
-      ? `${typeof renderStarsReadonly === 'function' ? renderStarsReadonly(avg) : '⭐'} <span style="font-size:12px;color:#666;">${avg.toFixed(1)} (${r.n} avis)</span>`
-      : '<span style="font-size:12px;color:#999;">⭐ Aucun avis pour le moment</span>';
+      ? `${typeof renderStarsReadonly === 'function' ? renderStarsReadonly(avg) : '⭐'} <span style="font-size:12px;color:#55616d;">${avg.toFixed(1)} (${r.n} avis)</span>`
+      : '<span style="font-size:12px;color:#8b95a1;">⭐ Aucun avis pour le moment</span>';
     const where = [s.quartier, s.ville].filter(Boolean).join(', ');
     return `
     <div class="seller-card" style="margin-bottom:12px;">
@@ -2515,7 +2633,7 @@ function _appendVendeurs() {
   }).join(''));
   if (_vendeursShown < _vendeursAll.length) {
     list.insertAdjacentHTML('beforeend', `<div id="loadMoreVendeurs" style="text-align:center;padding:12px;">
-      <button onclick="_appendVendeurs()" style="background:#1677FF;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">Voir plus</button></div>`);
+      <button onclick="_appendVendeurs()" style="background:#0288c5;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">Voir plus</button></div>`);
   }
 }
 window.openVendeursPage = openVendeursPage;

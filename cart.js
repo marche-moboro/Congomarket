@@ -42,7 +42,7 @@ function addToCartQuick(product, seller) {
       quantity: 1,
       sellerId: seller.id,
       sellerName: seller.full_name || 'Vendeur',
-      sellerPhone: seller.phone || '',
+      sellerPhone: (typeof contactPhoneOf === 'function' ? contactPhoneOf(seller) : seller.phone) || '',
       sellerAccountType: seller.account_type || ''
     });
   }
@@ -191,11 +191,11 @@ function renderCartModal() {
     grandTotal += subTotal;
 
     return `
-      <div class="cart-seller-group" style="margin-bottom:16px;border:1px solid #eee;border-radius:12px;padding:10px;">
+      <div class="cart-seller-group" style="margin-bottom:16px;border:1px solid #e8ecf0;border-radius:12px;padding:10px;">
         <div style="font-weight:700;font-size:13px;margin-bottom:6px;">🏪 Boutique ${escapeHtml(g.sellerName)}</div>
         ${rows}
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
-          <strong style="font-size:13px;color:#1677FF;">${formatPrice(subTotal)} FCFA</strong>
+          <strong style="font-size:13px;color:#0288c5;">${formatPrice(subTotal)} FCFA</strong>
           <button class="command-btn" style="width:auto;padding:8px 18px;font-size:13px;margin:0;"
             onclick="confirmOrderForSeller('${g.sellerId}')">
             🛍️ Commander
@@ -386,7 +386,7 @@ async function submitQuickOrder() {
   }
 
   const message = `COMMANDE CLIENT 🛒%0A%0AClient: ${name}%0ATéléphone: ${phone}%0AQuartier: ${quartier}%0AAdresse: ${address}%0A%0AProduits:%0A• ${product.name} × ${qty} = ${formatPrice(total)} FCFA%0A%0ATOTAL: ${formatPrice(total)} FCFA`;
-  window.open(`https://wa.me/${formatWhatsApp(seller.phone)}?text=${message}`, '_blank');
+  window.open(`https://wa.me/${formatWhatsApp(typeof contactPhoneOf === 'function' ? contactPhoneOf(seller) : seller.phone)}?text=${message}`, '_blank');
   showToast('Commande envoyée !', 'success');
   goBack();
 }
@@ -413,7 +413,7 @@ async function trackMyOrders() {
     if (error) { showToast('Erreur recherche', 'error'); return; }
 
     if (!orders || orders.length === 0) {
-      container.innerHTML = `<p style="text-align:center;color:#888;padding:20px 0;">Aucune commande trouvée pour ce numéro.</p>`;
+      container.innerHTML = `<p style="text-align:center;color:#6b7785;padding:20px 0;">Aucune commande trouvée pour ce numéro.</p>`;
       return;
     }
 
@@ -426,9 +426,9 @@ async function trackMyOrders() {
     }
 
     const STATUS = {
-      en_preparation: { label: '🟡 En préparation', color: '#faad14' },
-      expedie:        { label: '🔵 Expédié',        color: '#1677FF' },
-      livre:          { label: '🟢 Livré',          color: '#52c41a' }
+      en_preparation: { label: '🟡 En préparation', color: '#f2a900' },
+      expedie:        { label: '🔵 Expédié',        color: '#0288c5' },
+      livre:          { label: '🟢 Livré',          color: '#2e9e5b' }
     };
 
     container.innerHTML = orders.map(o => {
@@ -437,15 +437,15 @@ async function trackMyOrders() {
       const sellerName  = sellersMap[o.seller_id] || 'Vendeur';
       const itemsList   = (o.items || []).map(it => `${it.quantity} x ${escapeHtml(it.name)}`).join(', ');
 
-      return `<div style="background:white;border:1px solid #eee;border-radius:12px;padding:12px 14px;margin-bottom:10px;">
+      return `<div style="background:white;border:1px solid #e8ecf0;border-radius:12px;padding:12px 14px;margin-bottom:10px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
           <strong style="font-size:13px;">${escapeHtml(sellerName)}</strong>
-          <span style="font-size:11px;color:#999;">${dateStr}</span>
+          <span style="font-size:11px;color:#8b95a1;">${dateStr}</span>
         </div>
-        <div style="font-size:12px;color:#666;margin-bottom:6px;">${itemsList}</div>
+        <div style="font-size:12px;color:#55616d;margin-bottom:6px;">${itemsList}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span style="font-size:12px;font-weight:700;color:${status.color};">${status.label}</span>
-          <strong style="font-size:13px;color:#1677FF;">${formatPrice(o.total)} FCFA</strong>
+          <strong style="font-size:13px;color:#0288c5;">${formatPrice(o.total)} FCFA</strong>
         </div>
       </div>`;
     }).join('');

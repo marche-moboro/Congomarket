@@ -44,24 +44,24 @@ function getBanniereAbonnement(seller) {
   const waLink = `https://wa.me/${ADMIN_PHONE}?text=${msg}`;
 
   if (statut === 'expire') {
-    return `<div style="background:#fff1f0;border:1.5px solid #ff4d4f;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13px;">
+    return `<div style="background:#fdf0f0;border:1.5px solid #d64545;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13px;">
       ⛔ <strong>Abonnement expiré le ${dateStr}</strong><br>
-      <span style="color:#666;">Votre compte a été suspendu. Contactez l'admin pour renouveler.</span><br>
+      <span style="color:#55616d;">Votre compte a été suspendu. Contactez l'admin pour renouveler.</span><br>
       <a href="${waLink}" target="_blank" style="display:inline-block;margin-top:8px;background:#25D366;color:white;padding:7px 14px;border-radius:8px;font-weight:700;font-size:13px;text-decoration:none;">
         📲 Renouveler via WhatsApp
       </a>
     </div>`;
   }
   if (statut === 'expire_bientot') {
-    return `<div style="background:#fffbe6;border:1.5px solid #faad14;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13px;">
+    return `<div style="background:#fffbe6;border:1.5px solid #f2a900;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13px;">
       ⚠️ <strong>Abonnement expire dans ${jours} jour${jours > 1 ? 's' : ''} (${dateStr})</strong><br>
-      <span style="color:#666;">Renouvelez maintenant pour éviter la suspension.</span><br>
-      <a href="${waLink}" target="_blank" style="display:inline-block;margin-top:8px;background:#faad14;color:white;padding:7px 14px;border-radius:8px;font-weight:700;font-size:13px;text-decoration:none;">
+      <span style="color:#55616d;">Renouvelez maintenant pour éviter la suspension.</span><br>
+      <a href="${waLink}" target="_blank" style="display:inline-block;margin-top:8px;background:#f2a900;color:white;padding:7px 14px;border-radius:8px;font-weight:700;font-size:13px;text-decoration:none;">
         📲 Renouveler via WhatsApp
       </a>
     </div>`;
   }
-  return `<div style="background:#f6ffed;border:1.5px solid #52c41a;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:#389e0d;">
+  return `<div style="background:#edf8f1;border:1.5px solid #2e9e5b;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:#23804a;">
     ✅ <strong>Abonnement actif jusqu'au ${dateStr}</strong>
   </div>`;
 }
@@ -140,6 +140,7 @@ function openProfile() {
   document.getElementById('profileName').innerText     = currentSeller.full_name;
   document.getElementById('profileCode').innerText     = currentSeller.code;
   document.getElementById('profilePhone').innerText    = currentSeller.phone;
+  const _phRow = document.getElementById('profilePhoneRow'); if (_phRow) _phRow.style.display = (currentSeller.account_type === 'fournisseur_export') ? 'none' : '';
   document.getElementById('profileQuartier').innerText = currentSeller.quartier;
   document.getElementById('profileVille').innerText    = currentSeller.ville;
   document.getElementById('profileCategory').innerText =
@@ -210,9 +211,9 @@ function openPublishProduct() {
 // Statut de commande — visible côté vendeur (Mes commandes)
 // ================================================================
 const ORDER_STATUS_LABELS = {
-  en_preparation: { label: '🟡 En préparation', color: '#faad14' },
-  expedie:        { label: '🔵 Expédié',        color: '#1677FF' },
-  livre:          { label: '🟢 Livré',          color: '#52c41a' }
+  en_preparation: { label: '🟡 En préparation', color: '#f2a900' },
+  expedie:        { label: '🔵 Expédié',        color: '#0288c5' },
+  livre:          { label: '🟢 Livré',          color: '#2e9e5b' }
 };
 
 async function viewMyOrders() {
@@ -227,7 +228,7 @@ async function viewMyOrders() {
     if (error) {
       console.error('viewMyOrders error:', JSON.stringify(error));
       const container = document.getElementById('myOrdersResults');
-      if (container) container.innerHTML = '<p style="text-align:center;padding:30px;color:#ff4d4f;">Erreur de chargement des commandes.</p>';
+      if (container) container.innerHTML = '<p style="text-align:center;padding:30px;color:#d64545;">Erreur de chargement des commandes.</p>';
       showPage('myOrdersPage');
       showToast('Erreur chargement commandes', 'error');
       return;
@@ -237,7 +238,7 @@ async function viewMyOrders() {
     if (!container) return;
 
     if (!orders || orders.length === 0) {
-      container.innerHTML = `<p style="text-align:center;color:#888;padding:30px 0;">Aucune commande pour le moment.</p>`;
+      container.innerHTML = `<p style="text-align:center;color:#6b7785;padding:30px 0;">Aucune commande pour le moment.</p>`;
       showPage('myOrdersPage');
       return;
     }
@@ -249,21 +250,21 @@ async function viewMyOrders() {
 
       let nextBtn = '';
       if ((o.status || 'en_preparation') === 'en_preparation') {
-        nextBtn = `<button class="action-btn" style="background:#1677FF;color:white;" onclick="updateOrderStatus('${o.id}','expedie')">🔵 Marquer expédié</button>`;
+        nextBtn = `<button class="action-btn" style="background:#0288c5;color:white;" onclick="updateOrderStatus('${o.id}','expedie')">🔵 Marquer expédié</button>`;
       } else if (o.status === 'expedie') {
-        nextBtn = `<button class="action-btn" style="background:#52c41a;color:white;" onclick="updateOrderStatus('${o.id}','livre')">🟢 Marquer livré</button>`;
+        nextBtn = `<button class="action-btn" style="background:#2e9e5b;color:white;" onclick="updateOrderStatus('${o.id}','livre')">🟢 Marquer livré</button>`;
       }
 
-      return `<div style="background:white;border:1px solid #eee;border-radius:12px;padding:12px 14px;margin-bottom:10px;">
+      return `<div style="background:white;border:1px solid #e8ecf0;border-radius:12px;padding:12px 14px;margin-bottom:10px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
           <strong style="font-size:14px;">${escapeHtml(o.client_name)}</strong>
-          <span style="font-size:11px;color:#999;">${dateStr}</span>
+          <span style="font-size:11px;color:#8b95a1;">${dateStr}</span>
         </div>
-        <div style="font-size:12px;color:#666;margin-bottom:4px;">📞 ${escapeHtml(o.client_phone)} · 📍 ${escapeHtml(o.client_quartier)}</div>
-        <div style="font-size:12px;color:#666;margin-bottom:6px;">${itemsList}</div>
+        <div style="font-size:12px;color:#55616d;margin-bottom:4px;">📞 ${escapeHtml(o.client_phone)} · 📍 ${escapeHtml(o.client_quartier)}</div>
+        <div style="font-size:12px;color:#55616d;margin-bottom:6px;">${itemsList}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span style="font-size:12px;font-weight:700;color:${status.color};">${status.label}</span>
-          <strong style="font-size:13px;color:#1677FF;">${formatPrice(o.total)} FCFA</strong>
+          <strong style="font-size:13px;color:#0288c5;">${formatPrice(o.total)} FCFA</strong>
         </div>
         ${nextBtn ? `<div style="margin-top:8px;">${nextBtn}</div>` : ''}
       </div>`;
@@ -364,7 +365,7 @@ const matiere     = document.getElementById('pubMatiere')?.value.trim() || null;
     // rangé dans "Sans catégorie" de la section choisie (window._pubSection),
     // ce qui le garde visible dans "Mes publications".
     const ownCatEl = document.getElementById('pubOwnCategory');
-    const DEFAULT_CATEGORY_BY_SECTION = { A: 'sans-categorie-a', B1: 'sans-categorie-b1', B2: 'sans-categorie-b2' };
+    const DEFAULT_CATEGORY_BY_SECTION = { A: 'sans-categorie-a', I: 'sans-categorie-a', B1: 'sans-categorie-b1', B2: 'sans-categorie-b2' };
     const sellerCategoryToUse = (ownCatEl && ownCatEl.value)
       ? ownCatEl.value
       : DEFAULT_CATEGORY_BY_SECTION[window._pubSection || 'B2'];
@@ -388,7 +389,7 @@ const matiere     = document.getElementById('pubMatiere')?.value.trim() || null;
     const { error } = await db.from(TABLES.PRODUCTS).insert({
   seller_id:       currentSeller.id,
   seller_name:     currentSeller.full_name,
-  seller_phone:    currentSeller.phone,
+  seller_phone:    (currentSeller.account_type === 'fournisseur_export') ? ADMIN_PHONE : currentSeller.phone,
   seller_category: sellerCategoryToUse,
   name,
   price:           Number(price),
@@ -445,7 +446,7 @@ const matiere     = document.getElementById('pubMatiere')?.value.trim() || null;
 const ownCatReset = document.getElementById('pubOwnCategory');
 if (ownCatReset) ownCatReset.value = '';
 const ownCatLabelReset = document.getElementById('pubOwnCategoryLabel');
-if (ownCatLabelReset) { ownCatLabelReset.textContent = 'Choisir une catégorie (facultatif)'; ownCatLabelReset.style.color = '#888'; }
+if (ownCatLabelReset) { ownCatLabelReset.textContent = 'Choisir une catégorie (facultatif)'; ownCatLabelReset.style.color = '#6b7785'; }
 if (typeof resetPricePicker === 'function') resetPricePicker('pub');
     const titlePreview = document.getElementById('pubTitlePreview');
     if (titlePreview) titlePreview.style.display = 'none';
@@ -480,7 +481,7 @@ async function viewMyProducts() {
   }
 
   const section = window._pubSection || 'B2';
-  const tree = section === 'A' ? TREE_A : (section === 'B1' ? TREE_B1 : TREE_B2);
+  const tree = (section === 'I' && window.mbrImportTree) ? window.mbrImportTree() : (section === 'A' ? TREE_A : (section === 'B1' ? TREE_B1 : TREE_B2));
   const catIds = (tree || []).map(c => c.id);
 
   const { data: products, error } = await db.from(TABLES.PRODUCTS)
@@ -498,7 +499,7 @@ async function viewMyProducts() {
   list.innerHTML  = '';
 
   if (!_myProductsAll.length) {
-    list.innerHTML = '<p style="text-align:center;padding:20px;color:#888;">Aucune publication dans cette section.</p>';
+    list.innerHTML = '<p style="text-align:center;padding:20px;color:#6b7785;">Aucune publication dans cette section.</p>';
   } else {
     _appendMyProducts();
   }
@@ -518,7 +519,7 @@ function _appendMyProducts() {
   if (oldBtn) oldBtn.remove();
 
   list.insertAdjacentHTML('beforeend', slice.map(p => {
-    const isGrossiste = typeof TREE_A_IDS !== 'undefined' && TREE_A_IDS.has(p.seller_category);
+    const isGrossiste = (typeof TREE_A_IDS !== 'undefined' && TREE_A_IDS.has(p.seller_category)) || (typeof _isImportSeller === 'function' && _isImportSeller());
     return `
     <div class="my-product-card">
       <img src="${escapeHtml(p.image)}"
@@ -541,7 +542,7 @@ function _appendMyProducts() {
   if (loaded < _myProductsAll.length) {
     list.insertAdjacentHTML('beforeend', `
       <div id="loadMoreMyProducts" style="text-align:center;padding:16px;">
-        <button onclick="loadMoreMyProducts()" style="background:#1677FF;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">
+        <button onclick="loadMoreMyProducts()" style="background:#0288c5;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">
           Voir plus 
         </button>
       </div>
@@ -593,7 +594,7 @@ async function openEditProduct(productId) {
       .select('*').eq('id', productId).maybeSingle();
     if (!p) { showToast('Produit introuvable', 'error'); return; }
 
-    const isGrossiste = typeof TREE_A_IDS !== 'undefined' && TREE_A_IDS.has(p.seller_category);
+    const isGrossiste = (typeof TREE_A_IDS !== 'undefined' && TREE_A_IDS.has(p.seller_category)) || (typeof _isImportSeller === 'function' && _isImportSeller());
 
     document.getElementById('editProductId').value      = p.id;
     document.getElementById('editProductCategory').value = p.seller_category || '';
@@ -654,8 +655,8 @@ async function saveEditProduct() {
       return;
     }
 
-    const isGrossiste = typeof TREE_A_IDS !== 'undefined' &&
-      TREE_A_IDS.has(document.getElementById('editProductCategory')?.value);
+    const isGrossiste = (typeof TREE_A_IDS !== 'undefined' &&
+      TREE_A_IDS.has(document.getElementById('editProductCategory')?.value)) || (typeof _isImportSeller === 'function' && _isImportSeller());
 
     const updateData = {
       name,
@@ -704,7 +705,7 @@ async function openSendToPromo() {
   }
 
   const section = window._pubSection || 'B2';
-  const tree = section === 'A' ? TREE_A : (section === 'B1' ? TREE_B1 : TREE_B2);
+  const tree = (section === 'I' && window.mbrImportTree) ? window.mbrImportTree() : (section === 'A' ? TREE_A : (section === 'B1' ? TREE_B1 : TREE_B2));
   const catIds = (tree || []).map(c => c.id);
 
 const { data: products } = await db.from(TABLES.PRODUCTS)
@@ -718,7 +719,7 @@ const { data: products } = await db.from(TABLES.PRODUCTS)
 
   if (!products || products.length === 0) {
     list.innerHTML =
-      '<p style="text-align:center;padding:20px;color:#888;">Aucune publication à promouvoir dans cette section.</p>';
+      '<p style="text-align:center;padding:20px;color:#6b7785;">Aucune publication à promouvoir dans cette section.</p>';
   } else {
 list.innerHTML = products.map(p => {
     // Produit "Prix négociable" (price = 0) : le vendeur saisit lui-même le prix d'avant
@@ -734,10 +735,10 @@ list.innerHTML = products.map(p => {
               <label>${negotiable ? 'Prix d\'avant (à saisir) :' : 'Prix unitaire original :'}</label>
               ${negotiable
                 ? `<input type="number" id="origPrice_${p.id}" value="" min="1" placeholder="Prix d'avant (FCFA)"
-                    style="border:1px solid #91caff;">`
+                    style="border:1px solid #8fd0ef;">`
                 : `<input type="number" id="origPrice_${p.id}" value="${p.price}" min="0"
                     readonly
-                    style="background:#f5f5f5;color:#888;cursor:not-allowed;border:1px solid #ddd;">`}
+                    style="background:#f1f4f7;color:#6b7785;cursor:not-allowed;border:1px solid #d5dce3;">`}
             </div>
             <div class="price-input-group">
               <label>Nouveau prix promo :</label>
@@ -745,11 +746,11 @@ list.innerHTML = products.map(p => {
                 oninput="recalcPromoGrid('${p.id}', ${p.qte_min || 'null'}, ${p.qte_max || 'null'})">
             </div>
           </div>
-          <p style="font-size:11px;color:#fa8c16;margin:2px 0 8px;">⚠️ Une promo doit être d'au moins -${PROMO_MIN_DISCOUNT}% par rapport au prix d'avant.</p>
+          <p style="font-size:11px;color:#e8890c;margin:2px 0 8px;">⚠️ Une promo doit être d'au moins -${PROMO_MIN_DISCOUNT}% par rapport au prix d'avant.</p>
           ${(p.qte_min || p.qte_max) ? `
-          <div id="promoGrid_${p.id}" style="margin:6px 0;padding:6px 8px;background:#f5f7fb;border-radius:8px;font-size:12px;">
-            ${p.qte_min ? `<div id="promoGridMin_${p.id}" style="color:#52c41a;font-weight:600;">Qté min : ${p.qte_min} → <span class="promoGridMinPrice_${p.id}">${formatPrice(p.prix_min)} FCFA</span></div>` : ''}
-            ${p.qte_max ? `<div id="promoGridMax_${p.id}" style="color:#1677FF;font-weight:600;">Qté max : ${p.qte_max} → <span class="promoGridMaxPrice_${p.id}">${formatPrice(p.prix_max)} FCFA</span></div>` : ''}
+          <div id="promoGrid_${p.id}" style="margin:6px 0;padding:6px 8px;background:#f3f6f9;border-radius:8px;font-size:12px;">
+            ${p.qte_min ? `<div id="promoGridMin_${p.id}" style="color:#2e9e5b;font-weight:600;">Qté min : ${p.qte_min} → <span class="promoGridMinPrice_${p.id}">${formatPrice(p.prix_min)} FCFA</span></div>` : ''}
+            ${p.qte_max ? `<div id="promoGridMax_${p.id}" style="color:#0288c5;font-weight:600;">Qté max : ${p.qte_max} → <span class="promoGridMaxPrice_${p.id}">${formatPrice(p.prix_max)} FCFA</span></div>` : ''}
           </div>` : ''}
           <button class="promo-transfer-btn"
             data-id="${p.id}"
@@ -825,7 +826,7 @@ const promoPrice      = promoPriceInput ? promoPriceInput.value : '';
   const { error } = await db.from(TABLES.PROMOS).insert({
     seller_id:           currentSeller.id,
     seller_name:         currentSeller.full_name,
-    seller_phone:        currentSeller.phone,
+    seller_phone:        (currentSeller.account_type === 'fournisseur_export') ? ADMIN_PHONE : currentSeller.phone,
     seller_category:     category,
     seller_account_type: currentSeller.account_type || 'independant_vendeur',
     promo_type:          type,
@@ -881,7 +882,7 @@ async function viewMyPromos() {
   }
 
   const section = window._pubSection || 'B2';
-  const tree = section === 'A' ? TREE_A : (section === 'B1' ? TREE_B1 : TREE_B2);
+  const tree = (section === 'I' && window.mbrImportTree) ? window.mbrImportTree() : (section === 'A' ? TREE_A : (section === 'B1' ? TREE_B1 : TREE_B2));
   const catIds = (tree || []).map(c => c.id);
 
   const { data: promos, error } = await db.from(TABLES.PROMOS)
@@ -897,7 +898,7 @@ async function viewMyPromos() {
   list.innerHTML = '';
 
   if (!_myPromosAll.length) {
-    list.innerHTML = '<p style="text-align:center;padding:20px;color:#888;">Aucune promotion dans cette section.</p>';
+    list.innerHTML = '<p style="text-align:center;padding:20px;color:#6b7785;">Aucune promotion dans cette section.</p>';
   } else {
     _appendMyPromos();
   }
@@ -922,10 +923,10 @@ function _appendMyPromos() {
         onerror="this.src='https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=400'">
       <div class="my-product-info">
         <strong>${escapeHtml(p.name)}</strong>
-        <span style="text-decoration:line-through;color:#999;">${formatPrice(p.original_price)} FCFA</span>
-        <span style="color:#ff4d4f;font-weight:700;">${formatPrice(p.promo_price)} FCFA</span>
-        ${p.qte_min ? `<span style="font-size:12px;color:#52c41a;font-weight:600;">Qté min : ${p.qte_min} → ${formatPrice(p.prix_min !== null ? p.prix_min : p.qte_min * p.promo_price)} FCFA</span>` : ''}
-        ${p.qte_max ? `<span style="font-size:12px;color:#1677FF;font-weight:600;">Qté max : ${p.qte_max} → ${formatPrice(p.prix_max !== null ? p.prix_max : p.qte_max * p.promo_price)} FCFA</span>` : ''}
+        <span style="text-decoration:line-through;color:#8b95a1;">${formatPrice(p.original_price)} FCFA</span>
+        <span style="color:#d64545;font-weight:700;">${formatPrice(p.promo_price)} FCFA</span>
+        ${p.qte_min ? `<span style="font-size:12px;color:#2e9e5b;font-weight:600;">Qté min : ${p.qte_min} → ${formatPrice(p.prix_min !== null ? p.prix_min : p.qte_min * p.promo_price)} FCFA</span>` : ''}
+        ${p.qte_max ? `<span style="font-size:12px;color:#0288c5;font-weight:600;">Qté max : ${p.qte_max} → ${formatPrice(p.prix_max !== null ? p.prix_max : p.qte_max * p.promo_price)} FCFA</span>` : ''}
         <button class="delete-btn" onclick="deletePromo('${p.id}')">🗑 Supprimer</button>
       </div>
     </div>
@@ -935,7 +936,7 @@ function _appendMyPromos() {
   if (loaded < _myPromosAll.length) {
     list.insertAdjacentHTML('beforeend', `
       <div id="loadMoreMyPromos" style="text-align:center;padding:16px;">
-        <button onclick="loadMoreMyPromos()" style="background:#fa8c16;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">
+        <button onclick="loadMoreMyPromos()" style="background:#e8890c;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">
           Voir plus 
         </button>
       </div>
@@ -991,7 +992,7 @@ async function loadPromos(type) {
     const list = document.getElementById('promosList');
 
     if (!_promosAll.length) {
-      list.innerHTML = '<p style="text-align:center;padding:20px;color:#888;">Aucune promotion.</p>';
+      list.innerHTML = '<p style="text-align:center;padding:20px;color:#6b7785;">Aucune promotion.</p>';
       return;
     }
     list.innerHTML = '';
@@ -1024,8 +1025,8 @@ function _appendPromos() {
             -${Math.round((1 - p.promo_price / p.original_price) * 100)}%
           </span>
        </div>
-        ${p.qte_min ? `<p style="font-size:12px;color:#52c41a;margin:4px 0;">Qté min : ${p.qte_min} → ${formatPrice(p.prix_min !== null ? p.prix_min : p.qte_min * p.promo_price)} FCFA</p>` : ''}
-        ${p.qte_max ? `<p style="font-size:12px;color:#1677FF;margin:4px 0;">Qté max : ${p.qte_max} → ${formatPrice(p.prix_max !== null ? p.prix_max : p.qte_max * p.promo_price)} FCFA</p>` : ''}
+        ${p.qte_min ? `<p style="font-size:12px;color:#2e9e5b;margin:4px 0;">Qté min : ${p.qte_min} → ${formatPrice(p.prix_min !== null ? p.prix_min : p.qte_min * p.promo_price)} FCFA</p>` : ''}
+        ${p.qte_max ? `<p style="font-size:12px;color:#0288c5;margin:4px 0;">Qté max : ${p.qte_max} → ${formatPrice(p.prix_max !== null ? p.prix_max : p.qte_max * p.promo_price)} FCFA</p>` : ''}
         <a href="https://wa.me/${p.seller_phone}?text=Bonjour, je suis intéressé(e) par: ${encodeURIComponent(p.name)}"
            target="_blank" class="whatsapp-promo-btn">
           Commander via WhatsApp
@@ -1038,7 +1039,7 @@ function _appendPromos() {
   if (loaded < _promosAll.length) {
     list.insertAdjacentHTML('beforeend', `
       <div id="loadMorePromos" style="text-align:center;padding:16px;">
-        <button onclick="loadMorePromos()" style="background:#fa8c16;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">
+        <button onclick="loadMorePromos()" style="background:#e8890c;color:white;border:none;padding:12px 32px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;">
           Voir plus
         </button>
       </div>

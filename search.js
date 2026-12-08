@@ -219,7 +219,7 @@ async function performSearch(query, villeFilter = '') {
   } catch (e) {
     console.error('performSearch exception:', e);
     document.getElementById('searchResults').innerHTML =
-      '<p style="text-align:center;padding:30px;color:#888;">Erreur de recherche. Réessayez.</p>';
+      '<p style="text-align:center;padding:30px;color:#6b7785;">Erreur de recherche. Réessayez.</p>';
   }
 }
 
@@ -236,7 +236,7 @@ function renderSearchResults(results, title) {
   const container = document.getElementById('searchResults');
 
   if (!results.sellers.length && !results.products.length) {
-    container.innerHTML = '<p style="text-align:center;padding:30px;color:#888;">Aucun résultat exact.<br>L\'assistant cherche des produits proches…</p>';
+    container.innerHTML = '<p style="text-align:center;padding:30px;color:#6b7785;">Aucun résultat exact.<br>L\'assistant cherche des produits proches…</p>';
     return;
   }
   container.innerHTML = '';
@@ -253,7 +253,7 @@ function _appendSearchSellers() {
   if (oldBtn) oldBtn.remove();
 
   if (_searchSellersPage === 0) {
-    container.insertAdjacentHTML('beforeend', `<h3 style="padding:10px 0;font-size:16px;color:#1677FF;">Vendeurs (${_searchResults.sellers.length})</h3>`);
+    container.insertAdjacentHTML('beforeend', `<h3 style="padding:10px 0;font-size:16px;color:#0288c5;">Vendeurs (${_searchResults.sellers.length})</h3>`);
   }
   container.insertAdjacentHTML('beforeend', slice.map(s => `
     <div class="seller-card" style="margin-bottom:12px;">
@@ -276,7 +276,7 @@ function _appendSearchSellers() {
   if (loaded < _searchResults.sellers.length) {
     container.insertAdjacentHTML('beforeend', `
       <div id="loadMoreSearchSellers" style="text-align:center;padding:8px;">
-        <button onclick="loadMoreSearchSellers()" style="background:#1677FF;color:white;border:none;padding:10px 28px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;">
+        <button onclick="loadMoreSearchSellers()" style="background:#0288c5;color:white;border:none;padding:10px 28px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;">
           Voir plus de vendeurs
         </button>
       </div>
@@ -292,7 +292,7 @@ function _appendSearchSellers() {
 function _searchProductCardHtml(p) {
   const sel      = p.sellers || {};
   const sName    = sel.full_name || p.seller_name || '';
-  const phone    = sel.phone || p.seller_phone || '';
+  const phone    = (typeof contactPhoneOf === 'function' ? contactPhoneOf(sel) : sel.phone) || p.seller_phone || '';
   const quartier = sel.quartier || p.quartier || '';
   const ville    = sel.ville || p.ville || '';
   const where    = [quartier, ville].filter(Boolean).join(', ');
@@ -315,7 +315,7 @@ function _searchProductCardHtml(p) {
         ${p.description ? `<p class="seller-desc" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(p.description)}</p>` : ''}
         <div id="reviews-search-${p.id}" style="margin:6px 0;">Chargement des avis...</div>
         <button onclick="openReviewModal('${p.id}','${p.seller_id}')"
-          style="background:none;border:1px solid #e8e8e8;color:#1677FF;font-size:11px;font-weight:600;
+          style="background:none;border:1px solid #e3e8ee;color:#0288c5;font-size:11px;font-weight:600;
                  padding:4px 10px;border-radius:20px;margin-bottom:6px;cursor:pointer;">
           ✍️ Laisser un avis vérifié
        </button>
@@ -336,7 +336,7 @@ function _appendSearchProducts() {
   if (oldBtn) oldBtn.remove();
 
   if (_searchProductsPage === 0) {
-    container.insertAdjacentHTML('beforeend', `<h3 style="padding:10px 0;font-size:16px;color:#1677FF;">Produits (${_searchResults.products.length})</h3>`);
+    container.insertAdjacentHTML('beforeend', `<h3 style="padding:10px 0;font-size:16px;color:#0288c5;">Produits (${_searchResults.products.length})</h3>`);
   }
   container.insertAdjacentHTML('beforeend', slice.map(_searchProductCardHtml).join(''));
 
@@ -348,7 +348,7 @@ function _appendSearchProducts() {
   if (loaded < _searchResults.products.length) {
     container.insertAdjacentHTML('beforeend', `
       <div id="loadMoreSearchProducts" style="text-align:center;padding:8px;">
-        <button onclick="loadMoreSearchProducts()" style="background:#1677FF;color:white;border:none;padding:10px 28px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;">
+        <button onclick="loadMoreSearchProducts()" style="background:#0288c5;color:white;border:none;padding:10px 28px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;">
           Voir plus de produits
         </button>
       </div>
