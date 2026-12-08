@@ -3,9 +3,9 @@
 // Cache optimisé — fichiers statiques + données réseau
 // ================================================================
 
-const CACHE_STATIC = 'moboro-static-v40';
-const CACHE_DYNAMIC = 'moboro-dynamic-v40';
-const CACHE_API     = 'moboro-api-v40';
+const CACHE_STATIC = 'moboro-static-v41';
+const CACHE_DYNAMIC = 'moboro-dynamic-v41';
+const CACHE_API     = 'moboro-api-v41';
 
 // Fichiers statiques — cachés à l'installation
 const ASSETS_TO_CACHE = [
