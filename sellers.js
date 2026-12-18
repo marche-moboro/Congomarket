@@ -19,7 +19,7 @@ const BADGE_GOLD   = 50;
 // Fournisseurs étrangers : c'est Moboro qui parle aux clients (le numéro du fournisseur reste privé)
 function contactPhoneOf(seller) {
   if (!seller) return '';
-  return seller.account_type === 'fournisseur_export' ? ADMIN_PHONE : (seller.phone || '');
+  return seller.account_type === 'fournisseur_export' ? exportPhoneFor(seller.id) : (seller.phone || '');
 }
 function contactRefOf(seller) {
   return seller && seller.account_type === 'fournisseur_export'

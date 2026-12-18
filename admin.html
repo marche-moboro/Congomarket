@@ -2798,6 +2798,11 @@ async function deleteVIPManager(id, name) {
     <div id="impAdmToggles"></div>
   </div>
   <div class="form-card">
+    <h2 style="font-size:15px;">📞 Numéros WhatsApp des fournisseurs</h2>
+    <p style="font-size:12px;color:#6b7785;margin-bottom:10px;">Les clients ne voient jamais le contact du fournisseur : ils écrivent au numéro ci-dessous. Vous pouvez en mettre un par défaut pour tous, et créer des groupes spécialisés avec un autre numéro.</p>
+    <div id="impContactsBox">…</div>
+  </div>
+  <div class="form-card">
     <h2 style="font-size:15px;">Fournisseurs (ordre d'affichage)</h2>
     <p style="font-size:12px;color:#6b7785;margin-bottom:10px;">Classement : position définie dans l'onglet Positions (grossiste), sinon nombre de produits. Les 5 premiers alimentent la carte « Importer ». Quantités min/max : renseignées par chaque fournisseur à la publication.</p>
     <div id="impAdmList" style="font-size:13px;">…</div>
@@ -2868,6 +2873,7 @@ function updateInscriptionUI(btnId, statusId, isOpen) {
 
 const IMP_KEYS=[['new_home','Nouvelle page d\'accueil (Achète au Congo / Importer)'],['import_section','Espace Importer']];
 async function loadImportTab(){
+  loadExportContactsAdmin();
   const box=document.getElementById('impAdmToggles');
   let h='';
   for(const [k,l] of IMP_KEYS){
@@ -2882,7 +2888,61 @@ async function loadImportTab(){
   const {data:prods}=await db.from('products').select('seller_id').in('seller_id',sel.map(x=>x.id)).limit(5000);
   const cnt={};(prods||[]).forEach(p=>cnt[p.seller_id]=(cnt[p.seller_id]||0)+1);
   sel.sort((a,b)=>((a.position_grossiste==null?1e9:a.position_grossiste)-(b.position_grossiste==null?1e9:b.position_grossiste))||((cnt[b.id]||0)-(cnt[a.id]||0)));
-  list.innerHTML=sel.map((x,i)=>`<div style="padding:8px 0;border-bottom:1px solid #e5eaef;">${i+1}. <b>${escapeHtml(x.full_name||'')}</b> · ${escapeHtml(x.pays||'')} · ${cnt[x.id]||0} produits ${x.is_approved?'':'(non approuvé)'}</div>`).join('');
+  list.innerHTML=sel.map((x,i)=>`<div style="padding:8px 0;border-bottom:1px solid #e5eaef;">${i+1}. <b>${escapeHtml(x.full_name||'')}</b> · ${escapeHtml(x.pays||'')} · ${cnt[x.id]||0} produits ${x.is_approved?'':'(non approuvé)'}<button type="button" onclick="showSupplierInfo('${x.id}')" style="margin-left:8px;border:0;background:#eef3fb;border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700;">ℹ️ Infos</button><div id="supInfo-${x.id}"></div></div>`).join('');
+}
+
+// ---------- Numéros WhatsApp fournisseurs export (réglage settings.export_contacts) ----------
+let _EC={default:'',groups:[]}, _ECsel=[];
+async function loadExportContactsAdmin(){
+  const {data}=await db.from('settings').select('value').eq('key','export_contacts').maybeSingle();
+  _EC={default:ADMIN_PHONE,groups:[]};
+  try{ if(data&&data.value){ let v=data.value; if(typeof v==='string') v=JSON.parse(v); _EC={default:String(v.default||ADMIN_PHONE),groups:Array.isArray(v.groups)?v.groups:[]}; } }catch(e){}
+  const {data:sel}=await db.from(TABLES.SELLERS).select('id,full_name,code,pays').eq('account_type','fournisseur_export');
+  _ECsel=sel||[];
+  renderExportContactsAdmin();
+}
+function renderExportContactsAdmin(){
+  const box=document.getElementById('impContactsBox'); if(!box) return;
+  const inp='width:100%;padding:10px;border:1.5px solid #e3e8ee;border-radius:10px;font-size:14px;margin-bottom:8px;';
+  let h=`<label style="font-size:12px;font-weight:700;">Numéro par défaut (tous les fournisseurs)</label>
+  <input id="ecDefault" type="tel" inputmode="numeric" style="${inp}" value="${escapeHtml(_EC.default||'')}" placeholder="Ex : 242050672009">`;
+  h+=_EC.groups.map((g,i)=>`<div style="border:1.5px solid #e3e8ee;border-radius:12px;padding:10px;margin-bottom:10px;background:#f8fafc;">
+    <input data-ec="name" data-i="${i}" style="${inp}" value="${escapeHtml(g.name||'')}" placeholder="Nom du groupe (ex : Chine, Électronique…)">
+    <input data-ec="phone" data-i="${i}" type="tel" inputmode="numeric" style="${inp}" value="${escapeHtml(g.phone||'')}" placeholder="Numéro WhatsApp du groupe">
+    <div style="font-size:12px;font-weight:700;margin-bottom:4px;">Fournisseurs du groupe</div>
+    <div style="max-height:150px;overflow:auto;background:white;border-radius:8px;padding:6px;">${_ECsel.length?_ECsel.map(x=>`<label style="display:flex;gap:8px;align-items:center;font-size:13px;padding:3px 0;"><input type="checkbox" data-ec="sel" data-i="${i}" value="${x.id}" ${(g.seller_ids||[]).includes(x.id)?'checked':''}> ${escapeHtml(x.full_name||'')} <span style="color:#6b7785;">· ${escapeHtml(x.pays||'')}</span></label>`).join(''):'Aucun fournisseur.'}</div>
+    <button type="button" onclick="ecDelGroup(${i})" style="margin-top:8px;background:#fde7e9;color:#d64545;border:0;border-radius:10px;padding:8px 12px;font-weight:700;">Supprimer ce groupe</button></div>`).join('');
+  h+=`<button type="button" onclick="ecAddGroup()" style="background:#eef3fb;border:0;border-radius:10px;padding:10px 14px;font-weight:700;margin-right:8px;">＋ Ajouter un groupe</button>
+  <button type="button" onclick="saveExportContacts()" style="background:#0e9aa7;color:white;border:0;border-radius:10px;padding:10px 14px;font-weight:700;">Enregistrer</button>`;
+  box.innerHTML=h;
+}
+function ecCollect(){
+  const d=(document.getElementById('ecDefault')||{}).value||'';
+  _EC.default=d.replace(/\D/g,'');
+  _EC.groups.forEach((g,i)=>{
+    const q=k=>document.querySelector(`[data-ec="${k}"][data-i="${i}"]`);
+    g.name=(q('name')||{}).value||''; g.phone=((q('phone')||{}).value||'').replace(/\D/g,'');
+    g.seller_ids=[...document.querySelectorAll(`[data-ec="sel"][data-i="${i}"]:checked`)].map(c=>c.value);
+  });
+}
+function ecAddGroup(){ ecCollect(); _EC.groups.push({name:'',phone:'',seller_ids:[]}); renderExportContactsAdmin(); }
+function ecDelGroup(i){ if(!confirm('Supprimer ce groupe ?')) return; ecCollect(); _EC.groups.splice(i,1); renderExportContactsAdmin(); }
+async function saveExportContacts(){
+  ecCollect();
+  if(_EC.default.length<8){ showToast('Numéro par défaut invalide','error'); return; }
+  for(const g of _EC.groups){ if(g.phone.length<8){ showToast('Numéro invalide dans le groupe « '+(g.name||'sans nom')+' »','error'); return; } }
+  const {error}=await db.from('settings').upsert({key:'export_contacts',value:JSON.stringify(_EC)},{onConflict:'key'});
+  if(error){ showToast('Erreur: '+error.message,'error'); return; }
+  try{ await logAdminAction('Numéros WhatsApp fournisseurs','settings','export_contacts','Défaut '+_EC.default+' · '+_EC.groups.length+' groupe(s)'); }catch(e){}
+  showToast('Numéros enregistrés ✓','success');
+}
+async function showSupplierInfo(id){
+  const el=document.getElementById('supInfo-'+id); if(!el) return;
+  if(el.dataset.open==='1'){ el.dataset.open='0'; el.innerHTML=''; return; }
+  const {data,error}=await db.from('supplier_infos').select('*').eq('seller_id',id).maybeSingle();
+  const r=(l,v)=>v?`<div><b>${l} :</b> ${escapeHtml(v)}</div>`:'';
+  el.dataset.open='1';
+  el.innerHTML=(error||!data)?'<i style="color:#6b7785;">Aucune information enregistrée.</i>':`<div style="background:#f8fafc;border-radius:10px;padding:8px;margin:6px 0;font-size:12px;line-height:1.6;">${r('Entreprise',data.company)}${r('Contact',data.contact)}${r('Type de produit',data.product_type)}${r('Expédition',data.ship_mode)}${r('Délais',[data.delay_min,data.delay_max].filter(Boolean).join(' à '))}${r('Agence de transit',data.agency_name)}${r('Contact agence',data.agency_contact)}</div>`;
 }
 async function toggleImpSetting(key){
   try{

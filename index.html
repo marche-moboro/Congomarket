@@ -1275,7 +1275,7 @@ header p { font-size: 12px; opacity: .80; }
     </div>
     <div class="form-card">
       <h2>Informations</h2>
-      <input type="text" id="exportFullName" placeholder="Nom de la boutique *">
+      <input type="text" id="exportFullName" placeholder="Nom de l'entreprise / société / usine *">
       <div style="display:flex;gap:8px;margin-bottom:10px;">
 <select id="exportCountryCode"
  style="width:145px;padding:13px 10px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:13px;outline:none;background:#f8fafc;">
@@ -1393,7 +1393,7 @@ header p { font-size: 12px; opacity: .80; }
       <option value="64">🇳🇿 +64 Nouvelle-Zélande</option>
     </optgroup>
   </select>
-  <input type="tel" id="exportPhone" placeholder="Numéro de service *" style="flex:1;padding:13px 14px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:14px;outline:none;background:#f8fafc;">
+  <input type="tel" id="exportPhone" placeholder="Contact (WhatsApp) *" style="flex:1;padding:13px 14px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:14px;outline:none;background:#f8fafc;">
 </div>
       <input type="text" id="exportQuartier" placeholder="Quartier / Zone *">
       <input type="text" id="exportAddress" placeholder="Adresse complète *">
@@ -1401,6 +1401,15 @@ header p { font-size: 12px; opacity: .80; }
   <input type="text" id="exportVille" placeholder="Votre ville *">
       <input type="text" id="exportCategory" placeholder="Vos produits sur le marché *">
       <textarea id="exportDescription" placeholder="Description de votre activité & produits proposés *"></textarea>
+      <div style="font-size:12px;color:#6b7785;margin:2px 0 8px;">🔒 Les informations ci-dessous ne sont jamais montrées aux clients : elles servent à Marché Moboro.</div>
+      <input type="text" id="exportProductType" placeholder="Type de produit *">
+      <input type="text" id="exportShipMode" placeholder="Moyen d'expédition (avion, bateau, camion…) *">
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="exportDelayMin" placeholder="Délai minimum (ex : 7 jours) *">
+        <input type="text" id="exportDelayMax" placeholder="Délai maximum (ex : 15 jours) *">
+      </div>
+      <input type="text" id="exportAgencyName" placeholder="Nom de l'agence de transit en collaboration (si vous en avez)">
+      <input type="text" id="exportAgencyContact" placeholder="Contact de l'agence (si vous en avez)">
       <div style="margin-bottom:12px;">
         <label style="font-size:13px;color:#44505c;font-weight:600;display:block;margin-bottom:8px;">📸 Photo / Logo</label>
         <label for="exportPhotoFile" style="display:flex;align-items:center;gap:6px;background:#edf8f1;border:2px dashed #0e9aa7;padding:12px;border-radius:12px;cursor:pointer;color:#0b7c86;font-weight:600;font-size:13px;justify-content:center;">
@@ -1634,7 +1643,7 @@ header p { font-size: 12px; opacity: .80; }
     </div>
     <div class="form-card">
       <input type="text" id="editFullName" placeholder="Nom de la boutique *">
-      <input type="tel" id="editPhone" placeholder="Numéro de service *">
+      <input type="tel" id="editPhone" placeholder="Contact (WhatsApp) *">
       <div id="editPhoneNote" style="display:none;font-size:12px;color:#6b7785;">Le numéro de contact est géré par Marché Moboro.</div>
       <input type="text" id="editQuartier" placeholder="Quartier *">
       <input type="text" id="editAddress" placeholder="Adresse *">
@@ -2125,7 +2134,7 @@ header p { font-size: 12px; opacity: .80; }
       <option value="64">🇳🇿 +64 Nouvelle-Zélande</option>
     </optgroup>
   </select>
-  <input type="tel" id="vipRegPhone" placeholder="Numéro de service *" style="flex:1;padding:13px 14px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:14px;outline:none;background:#f8fafc;">
+  <input type="tel" id="vipRegPhone" placeholder="Contact (WhatsApp) *" style="flex:1;padding:13px 14px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:14px;outline:none;background:#f8fafc;">
 </div>
       <input type="text" id="vipRegQuartier" placeholder="Quartier *">
       <input type="text" id="vipRegAddress" placeholder="Adresse *">
@@ -2405,7 +2414,7 @@ header p { font-size: 12px; opacity: .80; }
       <option value="64">🇳🇿 +64 Nouvelle-Zélande</option>
     </optgroup>
   </select>
-  <input type="tel" id="indepPhone" placeholder="Numéro de service *" style="flex:1;padding:13px 14px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:14px;outline:none;background:#f8fafc;">
+  <input type="tel" id="indepPhone" placeholder="Contact (WhatsApp) *" style="flex:1;padding:13px 14px;border-radius:12px;border:1.5px solid #e3e8ee;font-size:14px;outline:none;background:#f8fafc;">
 </div>
       <input type="text" id="indepQuartier" placeholder="Quartier *">
       <input type="text" id="indepAddress" placeholder="Adresse *">
@@ -3283,7 +3292,7 @@ const list = document.getElementById('promosList');
           <span class="discount">-${Math.round((1 - p.promo_price / p.original_price) * 100)}%</span>
         </div>
     ${renderQuantityTiers(p.promo_price, p.qte_min, p.prix_min, p.qte_max, p.prix_max)}
-        <a href="https://wa.me/${p.seller_phone}?text=Bonjour, je suis intéressé(e) par: ${encodeURIComponent(p.name)}"
+        <a href="https://wa.me/${phoneForProduct(p)}?text=Bonjour, je suis intéressé(e) par: ${encodeURIComponent(p.name)}"
            target="_blank" class="whatsapp-promo-btn">
           Commander via WhatsApp
         </a>
@@ -3802,9 +3811,14 @@ const ville       = document.getElementById('exportVille').value.trim();
     const description = document.getElementById('exportDescription').value.trim();
     const photoInput  = document.getElementById('exportPhotoFile');
     const photoFile   = photoInput && photoInput.files ? photoInput.files[0] : null;
+    const gv = id => (document.getElementById(id).value || '').trim();
+    const extra = { product_type: gv('exportProductType'), ship_mode: gv('exportShipMode'), delay_min: gv('exportDelayMin'), delay_max: gv('exportDelayMax'), agency_name: gv('exportAgencyName'), agency_contact: gv('exportAgencyContact') };
 
     if (!fullName || !phone || !quartier || !address || !pays || !ville || !category || !description) {
       showToast('Veuillez remplir tous les champs', 'error'); return;
+    }
+    if (!extra.product_type || !extra.ship_mode || !extra.delay_min || !extra.delay_max) {
+      showToast('Renseignez le type de produit, le moyen d\'expédition et les délais', 'error'); return;
     }
 
     const { data: blocked } = await db.from('blocked_phones')
@@ -3821,7 +3835,7 @@ const ville       = document.getElementById('exportVille').value.trim();
       photoUrl = await uploadPhoto(photoFile, 'sellers') || '';
     }
 
-    window._pendingExportData = { fullName, phone, quartier, address, pays, ville, category, description, photoUrl };
+    window._pendingExportData = { fullName, phone, quartier, address, pays, ville, category, description, photoUrl, extra };
     showPage('pinFournisseurExportPage');
 
   } catch(e) {
@@ -3869,6 +3883,14 @@ async function validateFournisseurExportPin() {
     const result = await res.json();
 
     if (!result.ok) { showToast(result.error || 'Erreur création du compte', 'error'); return; }
+
+    // infos complémentaires du fournisseur (privées, visibles par l'admin seulement)
+    try {
+      if (data.extra && result.account && result.account.id) {
+        const ins = await db.from('supplier_infos').insert(Object.assign({ seller_id: result.account.id, company: data.fullName, contact: data.phone }, data.extra));
+        if (ins.error) console.warn('supplier_infos:', ins.error.message);
+      }
+    } catch (e) { console.warn('supplier_infos:', e.message); }
 
     document.getElementById('notifName').innerText = data.fullName;
     document.getElementById('notifCode').innerText = result.account.code;
@@ -4291,7 +4313,7 @@ function _appendAllPromos() {
           <span class="discount">-${Math.round((1 - p.promo_price / p.original_price) * 100)}%</span>
         </div>
         ${renderQuantityTiers(p.promo_price, p.qte_min, p.prix_min, p.qte_max, p.prix_max)}
-        <a href="https://wa.me/${p.seller_phone}?text=Bonjour, je suis intéressé(e) par: ${encodeURIComponent(p.name)}"
+        <a href="https://wa.me/${phoneForProduct(p)}?text=Bonjour, je suis intéressé(e) par: ${encodeURIComponent(p.name)}"
            target="_blank" class="whatsapp-promo-btn">Commander via WhatsApp</a>
       </div>
     </div>

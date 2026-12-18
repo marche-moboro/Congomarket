@@ -1027,7 +1027,7 @@ function _appendPromos() {
        </div>
         ${p.qte_min ? `<p style="font-size:12px;color:#2e9e5b;margin:4px 0;">Qté min : ${p.qte_min} → ${formatPrice(p.prix_min !== null ? p.prix_min : p.qte_min * p.promo_price)} FCFA</p>` : ''}
         ${p.qte_max ? `<p style="font-size:12px;color:#0288c5;margin:4px 0;">Qté max : ${p.qte_max} → ${formatPrice(p.prix_max !== null ? p.prix_max : p.qte_max * p.promo_price)} FCFA</p>` : ''}
-        <a href="https://wa.me/${p.seller_phone}?text=Bonjour, je suis intéressé(e) par: ${encodeURIComponent(p.name)}"
+        <a href="https://wa.me/${phoneForProduct(p)}?text=Bonjour, je suis intéressé(e) par: ${encodeURIComponent(p.name)}"
            target="_blank" class="whatsapp-promo-btn">
           Commander via WhatsApp
         </a>

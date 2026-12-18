@@ -643,3 +643,33 @@ async function logAdminAction(action, targetTable, targetId = null, details = ''
     console.error('logAdminAction error:', e);
   }
 }
+
+// ================================================================
+// NUMÉROS WHATSAPP DES FOURNISSEURS EXPORT
+// Les clients ne voient jamais le contact du fournisseur : ils écrivent au numéro défini par
+// l'admin (onglet Importer) : un numéro par défaut + des groupes spécialisés (numéro + fournisseurs).
+// Réglage stocké dans la table settings, clé 'export_contacts'.
+// ================================================================
+let EXPORT_CONTACTS = { default: '', groups: [] };
+async function loadExportContacts() {
+  try {
+    const { data } = await db.from('settings').select('value').eq('key', 'export_contacts').maybeSingle();
+    if (data && data.value) {
+      let v = data.value; if (typeof v === 'string') v = JSON.parse(v);
+      EXPORT_CONTACTS = { default: String(v.default || '').replace(/\D/g, ''), groups: Array.isArray(v.groups) ? v.groups : [] };
+    }
+  } catch (e) { console.warn('loadExportContacts:', e.message); }
+}
+function exportPhoneFor(sellerId) {
+  const g = EXPORT_CONTACTS.groups.find(x => x && x.phone && (x.seller_ids || []).indexOf(sellerId) > -1);
+  return g ? String(g.phone).replace(/\D/g, '') : (EXPORT_CONTACTS.default || ADMIN_PHONE);
+}
+// numéro à utiliser pour un produit (les anciens produits export gardent ADMIN_PHONE enregistré : on le remplace)
+function phoneForProduct(p) {
+  if (!p) return '';
+  const g = EXPORT_CONTACTS.groups.find(x => x && x.phone && (x.seller_ids || []).indexOf(p.seller_id) > -1);
+  if (g) return String(g.phone).replace(/\D/g, '');
+  if (p.seller_phone === ADMIN_PHONE) return EXPORT_CONTACTS.default || ADMIN_PHONE;
+  return p.seller_phone;
+}
+loadExportContacts();

@@ -477,7 +477,7 @@
       return [s.full_name, s.description, s.ville, s.pays, s.category].join(' ').toLowerCase().indexOf(q) > -1;
     });
     $('impSuppliers').innerHTML = list.length ? list.map(function (s) {
-      var wa = typeof formatWhatsApp === 'function' ? formatWhatsApp(typeof ADMIN_PHONE !== 'undefined' ? ADMIN_PHONE : '') : '';
+      var wa = typeof formatWhatsApp === 'function' ? formatWhatsApp(typeof exportPhoneFor === 'function' ? exportPhoneFor(s.id) : (typeof ADMIN_PHONE !== 'undefined' ? ADMIN_PHONE : '')) : '';
       var where = [s.ville, s.pays].filter(Boolean).join(', ');
       return '<div class="imp-sup">' +
         '<img src="' + esc(s.photo || '') + '" alt="" onerror="this.style.visibility=\'hidden\'">' +
@@ -566,12 +566,18 @@
         '<div class="page-header"><button class="back-btn" onclick="showPage(\'adminDashboard\')">←</button>' +
         '<div><div class="section-title">Créer un fournisseur</div></div></div>' +
         '<div class="form-card" id="gestCreateForm"><h2>Informations</h2>' +
-          '<input type="text" id="gcName" placeholder="Nom de la boutique *">' +
+          '<input type="text" id="gcName" placeholder="Nom de l\'entreprise / société / usine *">' +
           '<input type="tel" id="gcPhone" placeholder="WhatsApp avec indicatif (ex : 8613800000000) *" inputmode="numeric">' +
           '<input type="text" id="gcPays" placeholder="Pays *">' +
           '<input type="text" id="gcVille" placeholder="Ville *">' +
           '<input type="text" id="gcAddress" placeholder="Adresse / quartier *">' +
           '<textarea id="gcDesc" placeholder="Description *" rows="3"></textarea>' +
+          '<input type="text" id="gcProductType" placeholder="Type de produit">' +
+          '<input type="text" id="gcShipMode" placeholder="Moyen d\'expédition">' +
+          '<input type="text" id="gcDelayMin" placeholder="Délai minimum (ex : 7 jours)">' +
+          '<input type="text" id="gcDelayMax" placeholder="Délai maximum (ex : 15 jours)">' +
+          '<input type="text" id="gcAgencyName" placeholder="Agence de transit en collaboration">' +
+          '<input type="text" id="gcAgencyContact" placeholder="Contact de l\'agence">' +
           '<input type="text" id="gcPin" placeholder="Code secret (4 chiffres min.)" maxlength="8" inputmode="numeric">' +
           '<button class="primary-btn" id="gcBtn" onclick="mbrGestSubmit()">Créer le compte</button>' +
         '</div>' +
@@ -581,7 +587,7 @@
   }
   window.mbrGestCreate = function () {
     buildGestCreate();
-    ['gcName', 'gcPhone', 'gcPays', 'gcVille', 'gcAddress', 'gcDesc'].forEach(function (i) { $(i).value = ''; });
+    ['gcName', 'gcPhone', 'gcPays', 'gcVille', 'gcAddress', 'gcDesc', 'gcProductType', 'gcShipMode', 'gcDelayMin', 'gcDelayMax', 'gcAgencyName', 'gcAgencyContact'].forEach(function (i) { $(i).value = ''; });
     $('gcPin').value = String(Math.floor(1000 + Math.random() * 9000));
     $('gestCreateForm').style.display = ''; $('gestCreateDone').style.display = 'none';
     showPage('gestCreatePage');
@@ -608,6 +614,7 @@
       });
       var r = await res.json();
       if (!r.ok) { showToast(r.error || 'Erreur création', 'error'); return; }
+      try { await db.from('supplier_infos').insert({ seller_id: r.account.id, company: name, contact: phone, product_type: v('gcProductType'), ship_mode: v('gcShipMode'), delay_min: v('gcDelayMin'), delay_max: v('gcDelayMax'), agency_name: v('gcAgencyName'), agency_contact: v('gcAgencyContact') }); } catch (e) {}
       var code = r.account.code, approved = false;
       try { if (r.account.id && typeof callAdminAction === 'function') { var ap = await callAdminAction('update_seller_admin', { id: r.account.id, is_approved: true }); approved = !!(ap && ap.ok); } } catch (e) {}
       var link = location.origin + location.pathname;
